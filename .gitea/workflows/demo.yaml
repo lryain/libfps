@@ -25,10 +25,9 @@ jobs:
           ls ${{ gitea.workspace }}
       - name: Preparing Godot
         working-directory: ./LiblastRefactor2024
-        run: |
-          wget ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip && echo " OK" || echo " ERROR"
-          unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip && echo " OK" || echo " ERROR"
-          mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "./godot" && echo " OK" || echo " ERROR"
+        run: wget ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
+        run: unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
+        run: mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "./godot"
           # echo -n "Going to project's dir..."
           # echo -n "Going to LiblastRefactor2024..."
           # cd "${{ gitea.workspace }}/LiblastRefactor2024/" && echo " OK" || echo " ERROR"
@@ -54,7 +53,7 @@ jobs:
           ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo " OK" || echo " ERROR"
           echo -n "Running Godot to evaluate the test scene #3..."
           ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo " OK" || echo " ERROR"
-          echo "\n\nFull log:\n\n"
+          echo "Full log:"
           cat $(cat log.txt)
 
       - run: echo "🍏 This job's status is ${{ job.status }}."
