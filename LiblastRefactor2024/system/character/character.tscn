@@ -1,3 +1,13 @@
-[gd_scene format=3 uid="uid://gwu3v8rpu63k"]
+[gd_scene load_steps=3 format=3 uid="uid://gwu3v8rpu63k"]
 
-[node name="Character" type="Node3D"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oolwd"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2n250"]
+
+[node name="Character" type="CharacterBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_oolwd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_2n250")

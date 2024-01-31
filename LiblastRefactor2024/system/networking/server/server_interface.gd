@@ -1,0 +1,63 @@
+class_name ServerInterface extends Node
+
+@export var address : String = "localhost"
+@export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
+
+#var poll_timer : SceneTreeTimer
+
+var custom_multiplayer : MultiplayerAPI
+var peer : ENetMultiplayerPeer
+
+
+func _physics_process(_delta) -> void:
+	return
+
+	# below is a low-level multiplayer approach
+	#if peer:
+		#peer.poll()
+		#match peer.get_connection_status():
+			#MultiplayerPeer.ConnectionStatus.CONNECTION_CONNECTED: on_connected()
+			#MultiplayerPeer.ConnectionStatus.CONNECTION_CONNECTING: print(".")
+			#MultiplayerPeer.ConnectionStatus.CONNECTION_DISCONNECTED: on_server_disconnected()
+#
+		#while peer.get_available_packet_count() > 0:
+			#var packet = peer.get_packet()
+			#print("Client recieved packet: ", packet)
+			##var status = network_peer.get_connection_status()
+			##print("Connection status: ", status)
+
+
+func on_connected():
+	print("Connected to server!")
+
+
+func on_connection_failed():
+	print("Connection to server failed")
+
+
+func on_server_disconnected():
+	print("Disconnected from server!")
+
+@rpc("any_peer", "reliable", "call_local")
+func server_message(message):
+	if multiplayer.is_server():
+		print("Sending a message to peers: ", message)
+	else:
+		print("Message from the server: ", message)
+
+
+
+func connect_to_server(network_peer: ENetMultiplayerPeer):
+	# creating network client
+	self.peer = network_peer
+	custom_multiplayer = SceneMultiplayer.new()
+	multiplayer.connected_to_server.connect(on_connected)
+	multiplayer.connection_failed.connect(on_connection_failed)
+	multiplayer.server_disconnected.connect(on_server_disconnected)
+	get_tree().set_multiplayer(custom_multiplayer, get_path())
+	var err = peer.create_client(address, port)
+	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
+	if err != OK:
+		print("Failed to create network client: ", error_string(err))
+		return
+	print("Created client!")

@@ -1,3 +1,11 @@
-[gd_scene format=3 uid="uid://bl8ju78xoadjd"]
+[gd_scene load_steps=3 format=3 uid="uid://bl8ju78xoadjd"]
 
-[node name="ServerInterface" type="Node"]
+[ext_resource type="Script" path="res://system/networking/server/server_interface.gd" id="1_jcxis"]
+[ext_resource type="PackedScene" uid="uid://bgki0yypq2iwo" path="res://system/game/game_state.tscn" id="2_dkosa"]
+
+[node name="Server" type="Node"]
+script = ExtResource("1_jcxis")
+
+[node name="GameState" parent="." instance=ExtResource("2_dkosa")]
+
+[editable path="GameState"]

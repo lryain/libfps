@@ -1,3 +1,6 @@
-[gd_scene format=3 uid="uid://bki0l6ekr6n4e"]
+[gd_scene load_steps=2 format=3 uid="uid://bki0l6ekr6n4e"]
+
+[ext_resource type="Script" path="res://system/game/game_mode.gd" id="1_blesj"]
 
 [node name="GameMode" type="Node"]
+script = ExtResource("1_blesj")
