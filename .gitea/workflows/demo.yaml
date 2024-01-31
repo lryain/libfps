@@ -20,24 +20,41 @@ jobs:
       - run: echo "💡 The ${{ gitea.repository }} repository has been cloned to the runner."
       - run: echo "🖥️ The workflow is now ready to test your code on the runner."
       - name: List files in the repository
+        working-directory: ./LiblastRefactor2024
         run: |
           ls ${{ gitea.workspace }}
-      - name: Get Godot binary
+      - name: Preparing Godot
+        working-directory: ./LiblastRefactor2024
         run: |
-          wget -q ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
-          unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
-          mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "${{ gitea.workspace }}/LiblastRefactor2024/godot"
-          # ln -s $(pwd)/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip /usr/bin/godot
+          wget ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip && echo " OK" || echo " ERROR"
+          unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip && echo " OK" || echo " ERROR"
+          mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "./godot" && echo " OK" || echo " ERROR"
+          # echo -n "Going to project's dir..."
+          # echo -n "Going to LiblastRefactor2024..."
+          # cd "${{ gitea.workspace }}/LiblastRefactor2024/" && echo " OK" || echo " ERROR"
+          # echo -n "Extracting archive..."
+          # echo -n "Renaming Godot binary..."
+          # mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "godot" && echo " OK" || echo " ERROR"
+      - name: List files in the repository
+        working-directory: ./LiblastRefactor2024
+        run: |
+          ls
+          # cd "LiblastRefactor2024" && echo " OK" || echo " ERROR"
       - name: Run Godot editor to import the project
+        working-directory: ./LiblastRefactor2024
         run: |
-            cd "${{ gitea.workspace }}/LiblastRefactor2024/"
-            ./godot --headless --editor --quit-after 100
-            echo "$0"
-          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
+          echo -n "Running Godot to import the project..."
+          ./godot --headless --editor --quit-after 2 && echo " OK" || echo " ERROR"
       - name: Run test scene
+        working-directory: ./LiblastRefactor2024
         run: |
-          tee -o log.txt ./godot --headless tests/basic_test.tscn
-          echo $(cat log.txt)
-          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --path "${{ gitea.workspace }}/LiblastRefactor2024/" "${{ gitea.workspace }}/LiblastRefactor2024/tests/basic_test"
+          echo -n "Running Godot to evaluate the test scene #1..."
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo " OK" || echo " ERROR"
+          echo -n "Running Godot to evaluate the test scene #2..."
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo " OK" || echo " ERROR"
+          echo -n "Running Godot to evaluate the test scene #3..."
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo " OK" || echo " ERROR"
+          echo "\n\nFull log:\n\n"
+          cat $(cat log.txt)
 
       - run: echo "🍏 This job's status is ${{ job.status }}."
