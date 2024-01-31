@@ -30,18 +30,18 @@ jobs:
       - name: Run Godot editor to import the project
         run: |
             cd "${{ gitea.workspace }}/LiblastRefactor2024/"
-            godot --headless --editor --quit-after 100
+            /usr/bin/godot --headless --editor --quit-after 100
           # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
       - name: Run test scene
         run: |
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
-          godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
+          /usr/bin/godot --headless tests/basic_test.tscn
           # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
 
       - run: echo "🍏 This job's status is ${{ job.status }}."

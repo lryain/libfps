@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://du04vv7b3kcxq"]
+
+[sub_resource type="GDScript" id="GDScript_k3dm7"]
+script/source = "extends Node
+
+func _ready() -> void:
+	print(\"There's 50% change of success!\")
+	randomize()
+	if randf() < 0.5:
+		print(\"SUCCESS!\")
+		get_tree().quit(0)
+	else:
+		print(\"FAILURE!\")
+		get_tree().quit(1)
+"
+
+[node name="BasicTest" type="Node"]
+script = SubResource("GDScript_k3dm7")
