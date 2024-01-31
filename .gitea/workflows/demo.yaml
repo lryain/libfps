@@ -26,22 +26,18 @@ jobs:
         run: |
           wget -q ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
           unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
-          ln -s $(pwd)/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip /usr/bin/godot
+          mv "Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64" "${{ gitea.workspace }}/LiblastRefactor2024/godot"
+          # ln -s $(pwd)/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip /usr/bin/godot
       - name: Run Godot editor to import the project
         run: |
             cd "${{ gitea.workspace }}/LiblastRefactor2024/"
-            /usr/bin/godot --headless --editor --quit-after 100
+            ./godot --headless --editor --quit-after 100
+            echo "$0"
           # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
       - name: Run test scene
         run: |
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          /usr/bin/godot --headless tests/basic_test.tscn
-          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
+          tee -o log.txt ./godot --headless tests/basic_test.tscn
+          echo $(cat log.txt)
+          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --path "${{ gitea.workspace }}/LiblastRefactor2024/" "${{ gitea.workspace }}/LiblastRefactor2024/tests/basic_test"
 
       - run: echo "🍏 This job's status is ${{ job.status }}."
