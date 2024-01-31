@@ -2,6 +2,12 @@ name: Gitea Actions Demo
 run-name: ${{ gitea.actor }} is testing out Gitea Actions 🚀
 on: [push]
 
+
+env:
+  GODOT_VERSION: 4.2
+  GODOT_SUB: stable
+  GODOT_DOWNLOAD_DIR: https://github.com/godotengine/godot-builds/releases/download/4.2-stable
+
 jobs:
   Explore-Gitea-Actions:
     runs-on: ubuntu-latest
@@ -16,7 +22,26 @@ jobs:
       - name: List files in the repository
         run: |
           ls ${{ gitea.workspace }}
+      - name: Get Godot binary
+        run: |
+          wget -q ${{ GODOT_DOWNLOAD_DIR }}/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
+          unzip Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip
+          ln -s $(pwd)/Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64.zip /usr/bin/godot
       - name: Run Godot editor to import the project
         run: |
-          /usr/bin/godot --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
+            cd "${{ gitea.workspace }}/LiblastRefactor2024/"
+            godot --headless --editor --quit-after 100
+          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
+      - name: Run test scene
+        run: |
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          godot --headless tests/basic_test.tscn
+          # ./Godot_v${{ GODOT_VERSION }}-${{ GODOT_SUB }}_linux.x86_64 --headless --editor --path "${{ gitea.workspace }}/LiblastRefactor2024/" --quit-after 100
+
       - run: echo "🍏 This job's status is ${{ job.status }}."
