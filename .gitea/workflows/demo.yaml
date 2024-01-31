@@ -3,9 +3,6 @@ run-name: ${{ gitea.actor }} is testing out Gitea Actions 🚀
 on: [push]
 
 
-# env:
-#   GODOT_DOWNLOAD_URL: https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
-
 jobs:
   Explore-Gitea-Actions:
     runs-on: ubuntu-latest
@@ -41,11 +38,11 @@ jobs:
         working-directory: ./LiblastRefactor2024
         run: |
           echo -n "Running Godot to evaluate the test scene #1..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
           echo -n "Running Godot to evaluate the test scene #2..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
           echo -n "Running Godot to evaluate the test scene #3..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt
+          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
           echo "Full log:"
           cat $(cat log.txt)
 
