@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://rkk6p4bnben7"]
+
+[ext_resource type="Script" path="res://tests/abstract_test_managers/test_manager.gd" id="1_gh4e1"]
+
+[node name="TestManager" type="Node"]
+script = ExtResource("1_gh4e1")

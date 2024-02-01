@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://jkwbpmgtj6qh"]
+
+[ext_resource type="PackedScene" uid="uid://c4pq16r7iyhp" path="res://tests/abstract_test_managers/prolongued_test_manager.tscn" id="1_xdwlg"]
+[ext_resource type="Script" path="res://tests/abstract_test_managers/networked_test_manager.gd" id="2_slfxq"]
+
+[node name="NetworkedTestManager" instance=ExtResource("1_xdwlg")]
+script = ExtResource("2_slfxq")
+port = 23681
+server_scene_path = null
+client_scene_path = null
