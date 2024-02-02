@@ -1,13 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://gwu3v8rpu63k"]
+[gd_scene load_steps=4 format=3 uid="uid://gwu3v8rpu63k"]
+
+[ext_resource type="Script" path="res://system/character/character.gd" id="1_mdqh7"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oolwd"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2n250"]
 
 [node name="Character" type="CharacterBody3D"]
+script = ExtResource("1_mdqh7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CylinderShape3D_oolwd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_2n250")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.762576, 0)
