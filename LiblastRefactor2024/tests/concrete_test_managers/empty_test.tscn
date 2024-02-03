@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cr6ragpevu826"]
+
+[ext_resource type="PackedScene" uid="uid://rkk6p4bnben7" path="res://tests/abstract_test_managers/test_manager.tscn" id="1_ienu7"]
+[ext_resource type="Script" path="res://tests/concrete_test_managers/empty_test.gd" id="2_v3w14"]
+
+[node name="TestManager" instance=ExtResource("1_ienu7")]
+script = ExtResource("2_v3w14")

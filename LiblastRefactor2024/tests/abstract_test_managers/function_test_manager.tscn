@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://ovab8sdwltcd"]
+
+[ext_resource type="PackedScene" uid="uid://076dlwnqe3re" path="res://tests/abstract_test_managers/instant_test_manager.tscn" id="1_s6l10"]
+[ext_resource type="Script" path="res://tests/abstract_test_managers/function_test_manager.gd" id="2_max6g"]
+
+[node name="FunctionTestManager" instance=ExtResource("1_s6l10")]
+script = ExtResource("2_max6g")
+packed_scene = null
+function_name = ""

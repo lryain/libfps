@@ -1,5 +1,37 @@
 extends Node
 
+var files = null
+var file_index = 0
+var test_scene = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	var dir = DirAccess.open("res://tests/concrete_test_managers/")
+	var all_files = dir.get_files()
+	
+	files = []
+	for i in range(len(all_files)):
+		if str(all_files[i]).ends_with(".tscn"):
+			files.append(dir.get_current_dir() + all_files[i])
+	
+	test_next_file()
+
+func test_next_file():
+	if len(files) > file_index:
+		var current_file = files[file_index]
+		file_index += 1
+		test_file(current_file)
+		return true
+	else:
+		return false
+
+func test_file(path):
+	test_scene = load(path).instantiate()
+	test_scene.test_complete.connect(process_test_result)
+	add_child(test_scene)
+
+func process_test_result(result):
+	print(str(result))
+	
+	if not test_next_file():
+		print("All tests complete.")
