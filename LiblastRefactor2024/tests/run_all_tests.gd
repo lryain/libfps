@@ -46,3 +46,7 @@ func process_test_result(result):
 	
 	if not test_next_file():
 		print("All tests complete. " + str(total_succeeded_tests) + "/" + str(total_tests) + " tests succeeded. ")
+		if total_succeeded_tests == total_tests:
+			get_tree().quit()
+		else:
+			get_tree().quit(1)
