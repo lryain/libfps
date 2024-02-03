@@ -37,9 +37,7 @@ jobs:
       - name: Run test scene
         working-directory: ./LiblastRefactor2024
         run: |
-          echo -n "Running Godot to evaluate the test scene #1..."
-          ./godot --headless tests/run_all_tests.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
-          echo "Full log:"
-          cat $(cat log.txt)
+          echo -n "Running Godot to evaluate test scenes"
+          ./godot --headless tests/run_all_tests.tscn
 
       - run: echo "🍏 This job's status is ${{ job.status }}."
