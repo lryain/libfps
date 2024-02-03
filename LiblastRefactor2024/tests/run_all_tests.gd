@@ -33,5 +33,9 @@ func test_file(path):
 func process_test_result(result):
 	print(str(result))
 	
+	remove_child(test_scene)
+	test_scene.free()
+	test_scene = null
+	
 	if not test_next_file():
 		print("All tests complete.")
