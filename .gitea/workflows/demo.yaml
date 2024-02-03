@@ -38,11 +38,7 @@ jobs:
         working-directory: ./LiblastRefactor2024
         run: |
           echo -n "Running Godot to evaluate the test scene #1..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
-          echo -n "Running Godot to evaluate the test scene #2..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
-          echo -n "Running Godot to evaluate the test scene #3..."
-          ./godot --headless tests/basic_test.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
+          ./godot --headless tests/run_all_tests.tscn | tee -a log.txt && echo "FINISHED OK" || echo "TEST FAILED"
           echo "Full log:"
           cat $(cat log.txt)
 
