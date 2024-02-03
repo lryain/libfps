@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bkx0fxbr3b7s8" path="res://system/game/game.tscn" id="1_xjx0b"]
 [ext_resource type="PackedScene" uid="uid://hjec4x7s1lp6" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
 [ext_resource type="PackedScene" uid="uid://bl8ju78xoadjd" path="res://system/networking/server/server_interface.tscn" id="3_fwjns"]
-[ext_resource type="PackedScene" uid="uid://bix6cb4ecgowo" path="res://data/maps/test/movement_test_map.tscn" id="4_37cjs"]
+[ext_resource type="PackedScene" uid="uid://bix6cb4ecgowo" path="res://data/development/maps/test/movement_test_map.tscn" id="4_37cjs"]
 [ext_resource type="PackedScene" uid="uid://gwu3v8rpu63k" path="res://system/character/character.tscn" id="5_13ur5"]
 [ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="7_c75kr"]
 

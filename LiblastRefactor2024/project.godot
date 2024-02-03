@@ -29,6 +29,7 @@ enabled=PackedStringArray("res://addons/liblast_tools/plugin.cfg", "res://addons
 folder_colors={
 "res://addons/": "yellow",
 "res://data/": "green",
+"res://data/development/": "gray",
 "res://system/": "red",
 "res://tests/": "purple"
 }
