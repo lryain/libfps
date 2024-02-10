@@ -40,11 +40,13 @@ func on_server_disconnected():
 
 
 @rpc("any_peer", "reliable", "call_local")
-func message(message):
-	if multiplayer.is_server():
+func send_message(message):
+	if multiplayer.get_remote_sender_id() == multiplayer.get_unique_id():
 		print("Sending a message to peers: ", message)
 	else:
 		print("Message from the server: ", message)
+		#create_tween().tween_interval(1)\
+		#.finished.connect(func(): send_message.rpc("I got your message, what's up"))
 
 
 func connect_to_server(network_peer := ENetMultiplayerPeer.new()):

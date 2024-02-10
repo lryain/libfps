@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://c5d8q8pcq8q31"]
+[gd_scene load_steps=11 format=3 uid="uid://c5d8q8pcq8q31"]
 
 [ext_resource type="PackedScene" uid="uid://bkx0fxbr3b7s8" path="res://system/game/game.tscn" id="1_xjx0b"]
-[ext_resource type="PackedScene" uid="uid://hjec4x7s1lp6" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
+[ext_resource type="PackedScene" uid="uid://ccma0h434t544" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
 [ext_resource type="PackedScene" uid="uid://bl8ju78xoadjd" path="res://system/networking/server/server_interface.tscn" id="3_fwjns"]
 [ext_resource type="PackedScene" uid="uid://bix6cb4ecgowo" path="res://data/development/maps/test/movement_test_map.tscn" id="4_37cjs"]
 [ext_resource type="PackedScene" uid="uid://gwu3v8rpu63k" path="res://system/character/character.tscn" id="5_13ur5"]
+[ext_resource type="PackedScene" uid="uid://diihec50d6dhe" path="res://system/networking/unreliable_network_bridge.tscn" id="6_5ca2m"]
 [ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="7_c75kr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ppdgk"]
@@ -66,9 +67,12 @@ server_interface = NodePath("../Server")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Server" parent="ClientSide/Game" instance=ExtResource("3_fwjns")]
+port = 28928
 
 [node name="GameState" parent="ClientSide/Game/Server" index="0" node_paths=PackedStringArray("map")]
 map = NodePath("../../MovementTestMap")
+
+[node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
 
 [node name="ServerSide" type="Node" parent="."]
 

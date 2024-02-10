@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://diihec50d6dhe"]
+
+[ext_resource type="Script" path="res://system/networking/unreliable_network_bridge.gd" id="1_ifu0u"]
+
+[node name="UnrealiableNetworkBridge" type="Node"]
+script = ExtResource("1_ifu0u")

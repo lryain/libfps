@@ -10,16 +10,18 @@ var peer : ENetMultiplayerPeer
 
 ## Simplest possible remote function.
 @rpc("any_peer", "reliable", "call_local")
-func message(message):
-	if multiplayer.is_server():
+func send_message(message):
+	if multiplayer.get_remote_sender_id() == 1:
 		print("Sending a message to peers: ", message)
 	else:
-		print("Message from the server: ", message)
+		print("Message from the client: ", message)
+		#create_tween().tween_interval(1)\
+		#.finished.connect(func(): send_message.rpc("Hi client, you ok?"))
 
 
 func on_client_connected(client_id : int):
 	print("Client %d connected!" % [client_id])
-	message.rpc("Welcome! Your client ID is " + str(client_id))
+	send_message.rpc("Welcome! Your client ID is " + str(client_id))
 
 
 func on_client_disconnected(client_id : int):
