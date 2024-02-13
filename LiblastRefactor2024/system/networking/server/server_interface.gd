@@ -3,28 +3,9 @@ class_name ServerInterface extends Node
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
 
-#var poll_timer : SceneTreeTimer
 
 var custom_multiplayer : MultiplayerAPI
 var peer : ENetMultiplayerPeer
-
-
-func _physics_process(_delta) -> void:
-	return
-
-	 #below is a low-level multiplayer approach
-	if peer:
-		peer.poll()
-		#match peer.get_connection_status():
-			#MultiplayerPeer.ConnectionStatus.CONNECTION_CONNECTED: on_connected()
-			#MultiplayerPeer.ConnectionStatus.CONNECTION_CONNECTING: print(".")
-			#MultiplayerPeer.ConnectionStatus.CONNECTION_DISCONNECTED: on_server_disconnected()
-
-		while peer.get_available_packet_count() > 0:
-			var packet = peer.get_packet()
-			print("Client recieved packet: ", packet)
-			#var status = network_peer.get_connection_status()
-			#print("Connection status: ", status)
 
 
 func on_connected():

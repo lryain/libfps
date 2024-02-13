@@ -32,6 +32,7 @@ func destroy_server():
 	peer.host.refuse_new_connections(true)
 	for client in peer.host.get_peers():
 		client.peer_disconnect_later()
+	peer.poll()
 	peer.host.flush()
 	peer.host.destroy()
 

@@ -1,6 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://gwu3v8rpu63k"]
+[gd_scene load_steps=5 format=3 uid="uid://gwu3v8rpu63k"]
 
 [ext_resource type="Script" path="res://system/character/character.gd" id="1_mdqh7"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g66r1"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oolwd"]
 
@@ -9,6 +14,9 @@
 [node name="Character" type="CharacterBody3D"]
 script = ExtResource("1_mdqh7")
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_g66r1")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CylinderShape3D_oolwd")
 
@@ -16,4 +24,4 @@ shape = SubResource("CylinderShape3D_oolwd")
 mesh = SubResource("CapsuleMesh_2n250")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.762576, 0)
+transform = Transform3D(1, 0, 0, 0, 0.872931, 0.487844, 0, -0.487844, 0.872931, 0, 5.90164, 9.43604)
