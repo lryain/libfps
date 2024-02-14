@@ -1,11 +1,20 @@
 class_name Server extends Node
 
-#@export var address : String = "*"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
-@export var game_state : Node
+
+var game_state_scene_path := "res://system/game/game_state.tscn"
+var game_state_scene : PackedScene
+var game_state : Node
 
 var custom_multiplayer : MultiplayerAPI
 var peer : ENetMultiplayerPeer
+
+
+func spawn_server_game_state() -> void:
+	game_state_scene = load(game_state_scene_path)
+	game_state = game_state_scene.instantiate()
+	game_state.is_server = false # we're the client
+	self.add_child(game_state)
 
 
 ## Simplest possible remote function.
@@ -46,3 +55,6 @@ func create_server(network_peer := ENetMultiplayerPeer.new()):
 	multiplayer.peer_connected.connect(on_client_connected)
 	multiplayer.peer_disconnected.connect(on_client_disconnected)
 	print("Server created")
+	print("Spawning GameState...")
+	spawn_server_game_state()
+	print("OK")

@@ -1,10 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://c5d8q8pcq8q31"]
+[gd_scene load_steps=7 format=3 uid="uid://c5d8q8pcq8q31"]
 
-[ext_resource type="PackedScene" uid="uid://bkx0fxbr3b7s8" path="res://system/game/game.tscn" id="1_xjx0b"]
 [ext_resource type="PackedScene" uid="uid://ccma0h434t544" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
-[ext_resource type="PackedScene" uid="uid://bl8ju78xoadjd" path="res://system/networking/server/server_interface.tscn" id="3_fwjns"]
-[ext_resource type="PackedScene" uid="uid://bix6cb4ecgowo" path="res://data/development/maps/test/movement_test_map.tscn" id="4_37cjs"]
-[ext_resource type="PackedScene" uid="uid://gwu3v8rpu63k" path="res://system/character/character.tscn" id="5_13ur5"]
 [ext_resource type="PackedScene" uid="uid://diihec50d6dhe" path="res://system/networking/unreliable_network_bridge.tscn" id="6_5ca2m"]
 [ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="7_c75kr"]
 
@@ -32,56 +28,40 @@ environment = SubResource("Environment_sj7hx")
 
 [node name="ControlPanel" type="Control" parent="."]
 layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 42.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ControlPanel"]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="ConnectCLientToServer" type="Button" parent="ControlPanel"]
-layout_mode = 0
-offset_left = 204.0
-offset_top = 267.0
-offset_right = 366.0
-offset_bottom = 331.0
+[node name="CreateServer" type="Button" parent="ControlPanel/HBoxContainer"]
+layout_mode = 2
+text = "Create server"
+
+[node name="ConnectCLientToServer" type="Button" parent="ControlPanel/HBoxContainer"]
+layout_mode = 2
 text = "Connect to server"
 
-[node name="CreateServer" type="Button" parent="ControlPanel"]
-layout_mode = 0
-offset_left = 445.0
-offset_top = 269.0
-offset_right = 607.0
-offset_bottom = 333.0
-text = "Create server"
+[node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
 
 [node name="ClientSide" type="Node" parent="."]
 
-[node name="Game" parent="ClientSide" instance=ExtResource("1_xjx0b")]
-
-[node name="Client" parent="ClientSide/Game" node_paths=PackedStringArray("server_interface") instance=ExtResource("2_2wwo8")]
-server_interface = NodePath("../Server")
-
-[node name="MovementTestMap" parent="ClientSide/Game" instance=ExtResource("4_37cjs")]
-
-[node name="Character" parent="ClientSide/Game" instance=ExtResource("5_13ur5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="Server" parent="ClientSide/Game" instance=ExtResource("3_fwjns")]
+[node name="Client" parent="ClientSide" instance=ExtResource("2_2wwo8")]
 port = 28928
-
-[node name="GameState" parent="ClientSide/Game/Server" index="0" node_paths=PackedStringArray("map")]
-map = NodePath("../../MovementTestMap")
-
-[node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
 
 [node name="ServerSide" type="Node" parent="."]
 
 [node name="Server" parent="ServerSide" instance=ExtResource("7_c75kr")]
 
-[connection signal="pressed" from="ControlPanel/ConnectCLientToServer" to="ClientSide/Game/Client" method="connect_to_server"]
-[connection signal="pressed" from="ControlPanel/CreateServer" to="ServerSide/Server" method="create_server"]
+[connection signal="pressed" from="ControlPanel/HBoxContainer/CreateServer" to="ServerSide/Server" method="create_server"]
+[connection signal="pressed" from="ControlPanel/HBoxContainer/ConnectCLientToServer" to="ClientSide/Client" method="connect_to_server"]
 
-[editable path="ClientSide/Game/Server"]
-[editable path="ClientSide/Game/Server/GameState"]
 [editable path="ServerSide/Server"]
-[editable path="ServerSide/Server/GameState"]
