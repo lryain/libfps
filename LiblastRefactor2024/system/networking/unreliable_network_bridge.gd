@@ -8,11 +8,11 @@ class_name UnrealiableNetworkBridge extends Node
 @export var fake_server_port : int = 28928 ## What port should the real client connect to?
 @export var fake_client_port : int = 28927 ## What port does the real server listen on?
 
-@export var packet_loss_ratio : float = 0.3 ## How many packets on average to drop. 0 means no packlet loss, 1 means 100% packet loss
-@export var latency_mean_msec : int = 250 ## Mean packet latency in miliseconds
-@export var latency_deviation_msec : int = 50 ## Deviationof the packet latency in miliseconds
+@export var packet_loss_ratio : float = 0 ## How many packets on average to drop. 0 means no packlet loss, 1 means 100% packet loss
+@export var latency_mean_msec : int = 250 ## Mean random packet latency in miliseconds
+@export var latency_deviation_msec : int = 50 ## Deviation of the random packet latency in miliseconds
 
-var fake_client_pid : int = -1 ## Stores the PID of the remote fake client
+var fake_client_pid : int = -1 ## Cached PID of the remote fake client
 
 
 func _fake_server_peer_connected(pid):
@@ -25,17 +25,17 @@ func _fake_server_peer_disconnected(_pid):
 
 
 func _ready() -> void:
-	fake_server_peer.create_server(fake_server_port, 1) # only accept on connection
+	fake_server_peer.create_server(fake_server_port, 1) # only accept one connection
 	fake_server_peer.peer_connected.connect(_fake_server_peer_connected)
 	fake_server_peer.peer_disconnected.connect(_fake_server_peer_disconnected)
 
 
-func fake_client_put_packet(buf: PackedByteArray, client_pid : int, delay_msec : int):
+func _fake_client_put_packet(buf: PackedByteArray, client_pid : int, delay_msec : int):
 	fake_client_peer.put_packet(buf)
 	print_rich("[i][color=406080]%d → server \t%4d bytes \tlatency %4d ms \tHEX: %s" % [client_pid, buf.size(), delay_msec, buf.hex_encode().left(64).to_upper()])
 
 
-func fake_server_put_packet(buf: PackedByteArray, client_pid : int, delay_msec : int):
+func _fake_server_put_packet(buf: PackedByteArray, client_pid : int, delay_msec : int):
 	fake_server_peer.put_packet(buf)
 	print_rich("[i][color=408040]server → %d \t%4d bytes \tlatency %4d ms \tHEX: %s" % [client_pid, buf.size(), delay_msec, buf.hex_encode().left(64).to_upper()])
 
@@ -54,7 +54,7 @@ func _process(_delta: float) -> void:
 			if randf() > packet_loss_ratio:
 				var delay_msec = roundi(randfn(latency_mean_msec, latency_deviation_msec))
 				create_tween().tween_interval(delay_msec as float / 1000).finished.connect(\
-				func(): fake_client_put_packet(buf_cl, fake_client_pid, delay_msec))
+				func(): _fake_client_put_packet(buf_cl, fake_client_pid, delay_msec))
 				#fake_client_peer.put_packet(buf_cl)
 			else:
 				print_rich("[i][color=406080] %d → server \t%d bytes \t[color=804020]dropped" % [fake_client_pid, buf_cl.size()])
@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 			if randf() > packet_loss_ratio:
 				var delay_msec = roundi(randfn(latency_mean_msec, latency_deviation_msec))
 				create_tween().tween_interval(delay_msec as float / 1000).finished.connect(\
-				func(): fake_server_put_packet(buf_sv, fake_client_pid, delay_msec))
+				func(): _fake_server_put_packet(buf_sv, fake_client_pid, delay_msec))
 
 			else:
 				print_rich("[i][color=408040]server → %d \t%d bytes \t[color=804020]dropped" % [fake_client_pid, buf_sv.size()])
