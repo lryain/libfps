@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 		fake_client_peer.poll()
 
 	if fake_server_peer.get_connection_status() == ENetMultiplayerPeer.CONNECTION_CONNECTED:
-		if fake_server_peer.get_available_packet_count() > 0:
+		while fake_server_peer.get_available_packet_count() > 0:
 			var buf_cl = fake_server_peer.get_packet()
 			if randf() > packet_loss_ratio:
 				var delay_msec = roundi(randfn(latency_mean_msec, latency_deviation_msec))
@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 				print_rich("[i][color=406080] %d → server \t%d bytes \t[color=804020]dropped" % [fake_client_pid, buf_cl.size()])
 
 	if fake_client_peer.get_connection_status() == ENetMultiplayerPeer.CONNECTION_CONNECTED:
-		if fake_client_peer.get_available_packet_count() > 0:
+		while fake_client_peer.get_available_packet_count() > 0:
 			var buf_sv = fake_client_peer.get_packet()
 			if randf() > packet_loss_ratio:
 				var delay_msec = roundi(randfn(latency_mean_msec, latency_deviation_msec))

@@ -6,7 +6,7 @@ class_name Client extends Node
 var game_state_scene_path := "res://system/game/game_state.tscn"
 var game_state_scene : PackedScene
 var game_state : Node
-
+#var game_config : GameConfig
 
 var custom_multiplayer : MultiplayerAPI
 var peer : ENetMultiplayerPeer
@@ -38,10 +38,20 @@ func on_server_disconnected():
 func send_message(message):
 	if multiplayer.get_remote_sender_id() == multiplayer.get_unique_id():
 		print("Sending a message to peers: ", message)
-	else:
+	elif multiplayer.get_remote_sender_id() == 1:
 		print("Message from the server: ", message)
+	else:
+		print("Message from a peer: ", message)
 		#create_tween().tween_interval(1)\
 		#.finished.connect(func(): send_message.rpc("I got your message, what's up"))
+
+
+@rpc("authority", "reliable", "call_remote")
+func update_game_config(update : Dictionary):
+	print("Recieved server's game config update")
+	game_state.game_config = dict_to_inst(update)
+	game_state.load_map()
+	await(game_state.map_ready)
 
 
 func connect_to_server(network_peer := ENetMultiplayerPeer.new()):
