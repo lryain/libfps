@@ -7,6 +7,7 @@ extends "res://tests/abstract_test_managers/instant_test_manager.gd"
 
 var scene = null
 
+
 func run_test():
 	scene = packed_scene.instantiate()
 	add_child(scene)

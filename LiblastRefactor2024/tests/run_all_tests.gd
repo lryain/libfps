@@ -7,6 +7,7 @@ var test_scene = null
 var total_succeeded_tests = 0
 var total_tests = 0
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var dir = DirAccess.open("res://tests/concrete_test_managers/")
@@ -19,6 +20,7 @@ func _ready():
 	
 	test_next_file()
 
+
 func test_next_file():
 	if len(files) > file_index:
 		var current_file = files[file_index]
@@ -28,10 +30,12 @@ func test_next_file():
 	else:
 		return false
 
+
 func test_file(path):
 	test_scene = load(path).instantiate()
-	test_scene.test_complete.connect(process_test_result)
+	test_scene.on_test_completed.connect(process_test_result)
 	add_child(test_scene)
+
 
 func process_test_result(result):
 	print(str(result))
