@@ -14,7 +14,7 @@ func _ready():
 	
 	files = []
 	for i in range(len(all_files)):
-		if str(all_files[i]).ends_with(".tscn"):
+		if str(all_files[i]).ends_with("manager.tscn"):
 			files.append(dir.get_current_dir() + all_files[i])
 	
 	test_next_file()

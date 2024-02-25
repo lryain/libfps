@@ -1,9 +1,9 @@
 extends "res://tests/abstract_test_managers/instant_test_manager.gd"
 
 @export var packed_scene : PackedScene
-@export var function_name : String
 
-var expected_output = null
+@export var function_call : String
+@export var expected_output : OutputExpectation
 
 var scene = null
 

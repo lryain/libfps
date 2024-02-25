@@ -46,7 +46,10 @@ func send_message(message):
 func on_client_connected(client_id : int):
 	print("Client %d connected!" % [client_id])
 	send_message.rpc_id(client_id, "Welcome! Your client ID is " + str(client_id))
-	update_game_config.rpc_id(client_id, inst_to_dict(game_config))
+	if is_instance_valid(game_config):
+		update_game_config.rpc_id(client_id, inst_to_dict(game_config))
+	else:
+		push_warning("Server spawned with no game_config. Skipping update to clients")		
 
 
 ## Server uses this to update clients
@@ -79,5 +82,8 @@ func create_server(network_peer := ENetMultiplayerPeer.new()):
 	multiplayer.peer_disconnected.connect(on_client_disconnected)
 	print("Server created")
 	print("Spawning GameState...")
-	spawn_server_game_state()
+	if is_instance_valid(game_state):
+		spawn_server_game_state()
+	else:
+		print("No game state. If this is not a test, this is incorrect behavior.")
 	print("OK")

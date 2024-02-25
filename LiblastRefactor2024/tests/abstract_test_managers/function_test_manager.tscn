@@ -6,4 +6,5 @@
 [node name="FunctionTestManager" instance=ExtResource("1_s6l10")]
 script = ExtResource("2_max6g")
 packed_scene = null
-function_name = ""
+function_call = ""
+expected_output = null
