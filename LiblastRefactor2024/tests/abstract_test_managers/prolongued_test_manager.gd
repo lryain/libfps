@@ -10,5 +10,6 @@ func add_test_scene(packed_scene):
 	return scene
 
 func _on_timeout():
-	print(test_complete.get_connections())
-	test_complete.emit(false)
+	var failure = TestResult.new()
+	failure.success = false
+	test_complete.emit(failure)
