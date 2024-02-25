@@ -1,12 +1,22 @@
 ## Keeps complete information about the currently running game
 class_name GameState extends Node
 
-signal map_ready()
+signal map_ready
 
 @export var is_server : bool = false
 @export var game_config : GameConfig
 
+@export var spatial_origin_position : Vector3
+
 var map : Node3D
+
+
+func _ready() -> void:
+	# only the server is allowed so spawn or despawn characters
+	%CharacterSpawner.set_multiplayer_authority(1)
+	%CharacterSpawner.spawn_function = _spawn_function
+	%Characters.set_multiplayer_authority(1)
+
 
 @rpc("authority", "reliable", "call_remote")
 func load_map():
@@ -17,6 +27,36 @@ func load_map():
 	var map_instance = map_scene.instantiate()
 	map_instance.name = "Map"
 	add_child(map_instance)
+	map_instance.global_position = spatial_origin_position
 	map = map_instance
 	print("Map spawned")
 	map_ready.emit()
+
+
+@rpc("authority", "reliable", "call_local")
+func spawn_character(client_id) -> void:
+	var position = get_tree().get_nodes_in_group(&"character_spawners").pick_random().get_global_position()
+	%CharacterSpawner.spawn({
+		"client_id" = client_id,
+		"position" = position,
+		})
+	print("Spawned character %d on peer %d." % [client_id, multiplayer.get_unique_id()])
+
+
+@rpc("authority", "reliable", "call_local")
+func destroy_character(client_id : int) -> void:
+	var character = %Characters.get_node_or_null(str(client_id))
+	if is_instance_valid(character):
+		character.queue_free()
+		print("Destroyed character %d on peer %d." % [client_id, multiplayer.get_unique_id()])
+	else:
+		var data = [client_id, str(character)]
+		push_error("Attempted to destroy character %d, but the character is %s" % data)
+
+
+func _spawn_function(data : Dictionary) -> Node:
+	var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
+	character.name = str(data.client_id)
+	character.set_multiplayer_authority(data.client_id)
+	character.global_position = data.position
+	return character

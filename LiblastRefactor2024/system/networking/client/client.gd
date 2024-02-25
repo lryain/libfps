@@ -3,6 +3,8 @@ class_name Client extends Node
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
 
+@export var spatial_origin_position : Vector3
+
 var game_state_scene_path := "res://system/game/game_state.tscn"
 var game_state_scene : PackedScene
 var game_state : Node
@@ -16,6 +18,7 @@ func spawn_client_game_state() -> void:
 	game_state_scene = load(game_state_scene_path)
 	game_state = game_state_scene.instantiate()
 	game_state.is_server = false # we're the client
+	game_state.spatial_origin_position = spatial_origin_position
 	self.add_child(game_state)
 
 
@@ -51,7 +54,16 @@ func update_game_config(update : Dictionary):
 	print("Recieved server's game config update")
 	game_state.game_config = dict_to_inst(update)
 	game_state.load_map()
-	await(game_state.map_ready)
+	spawn_client_character.rpc_id(1)
+
+
+## peers use this to request joing the game
+@rpc("any_peer", "reliable", "call_local")
+func spawn_client_character() -> void:
+	print("Client %d requests spawning a character" % [multiplayer.get_unique_id()])
+	#if not multiplayer.is_server():
+		#return
+	#game_state.spawn_character(multiplayer.get_remote_sender_id())
 
 
 func connect_to_server(network_peer := ENetMultiplayerPeer.new()):
