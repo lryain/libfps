@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://c5d8q8pcq8q31"]
+[gd_scene load_steps=9 format=3 uid="uid://c5d8q8pcq8q31"]
 
 [ext_resource type="PackedScene" uid="uid://ccma0h434t544" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
+[ext_resource type="Script" path="res://system/game/game_config.gd" id="4_evf74"]
 [ext_resource type="PackedScene" uid="uid://diihec50d6dhe" path="res://system/networking/unreliable_network_bridge.tscn" id="6_5ca2m"]
 [ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="7_c75kr"]
 
@@ -16,6 +17,10 @@ background_mode = 2
 sky = SubResource("Sky_07itw")
 tonemap_mode = 2
 glow_enabled = true
+
+[sub_resource type="Resource" id="Resource_v7nt4"]
+script = ExtResource("4_evf74")
+map_scene_path = "res://data/development/prototypes/environment_art/environment_art_prototype_01.tscn"
 
 [node name="Main" type="Node"]
 
@@ -44,10 +49,12 @@ alignment = 1
 
 [node name="CreateServer" type="Button" parent="ControlPanel/HBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 text = "Create server"
 
 [node name="ConnectCLientToServer" type="Button" parent="ControlPanel/HBoxContainer"]
 layout_mode = 2
+focus_mode = 0
 text = "Connect to server"
 
 [node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
@@ -56,10 +63,12 @@ text = "Connect to server"
 
 [node name="Client" parent="ClientSide" instance=ExtResource("2_2wwo8")]
 port = 28928
+spatial_origin_position = Vector3(-18, 0, 18)
 
 [node name="ServerSide" type="Node" parent="."]
 
 [node name="Server" parent="ServerSide" instance=ExtResource("7_c75kr")]
+game_config = SubResource("Resource_v7nt4")
 
 [connection signal="pressed" from="ControlPanel/HBoxContainer/CreateServer" to="ServerSide/Server" method="create_server"]
 [connection signal="pressed" from="ControlPanel/HBoxContainer/ConnectCLientToServer" to="ClientSide/Client" method="connect_to_server"]
