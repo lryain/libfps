@@ -12,12 +12,12 @@ var total_tests = 0
 func _ready():
 	var dir = DirAccess.open("res://tests/concrete_test_managers/")
 	var all_files = dir.get_files()
-	
+
 	files = []
 	for i in range(len(all_files)):
 		if str(all_files[i]).ends_with("manager.tscn"):
 			files.append(dir.get_current_dir() + all_files[i])
-	
+
 	test_next_file()
 
 
@@ -39,15 +39,15 @@ func test_file(path):
 
 func process_test_result(result):
 	print(str(result))
-	
+
 	if result.success:
 		total_succeeded_tests += 1
 	total_tests += 1
-	
+
 	remove_child(test_scene)
 	test_scene.queue_free()
 	test_scene = null
-	
+
 	if not test_next_file():
 		print("All tests complete. " + str(total_succeeded_tests) + "/" + str(total_tests) + " tests succeeded. ")
 		if total_succeeded_tests == total_tests:

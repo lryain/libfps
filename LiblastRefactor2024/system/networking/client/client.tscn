@@ -2,5 +2,6 @@
 
 [ext_resource type="Script" path="res://system/networking/client/client.gd" id="1_nr8d8"]
 
-[node name="Client" type="Node"]
+[node name="Client" type="SubViewport"]
+own_world_3d = true
 script = ExtResource("1_nr8d8")

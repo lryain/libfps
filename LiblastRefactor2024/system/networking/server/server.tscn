@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://system/networking/server/server.gd" id="1_ed8ut"]
 
-[node name="Server" type="Node"]
+[node name="Server" type="SubViewport"]
 script = ExtResource("1_ed8ut")

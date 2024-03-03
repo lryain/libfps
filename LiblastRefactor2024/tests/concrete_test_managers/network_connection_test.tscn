@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6oqa4qtfgteh"]
+
+[ext_resource type="Script" path="res://tests/concrete_test_managers/network_connection_test.gd" id="1_lkroe"]
+[ext_resource type="PackedScene" uid="uid://ccma0h434t544" path="res://system/networking/client/client.tscn" id="2_dq2ny"]
+[ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="3_wifmq"]
+
+[node name="NetworkConnectionTest" type="Node"]
+script = ExtResource("1_lkroe")
+
+[node name="ClientSide" type="Node" parent="."]
+
+[node name="Client" parent="ClientSide" instance=ExtResource("2_dq2ny")]
+
+[node name="ServerSide" type="Node" parent="."]
+
+[node name="Server" parent="ServerSide" instance=ExtResource("3_wifmq")]
+
+[editable path="ServerSide/Server"]

@@ -1,4 +1,4 @@
-class_name Client extends Node
+class_name Client extends SubViewport
 
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
@@ -12,6 +12,20 @@ var game_state : Node
 
 var custom_multiplayer : MultiplayerAPI
 var peer : ENetMultiplayerPeer
+
+
+# lower FPS to save resources when a game client is not actively viewed
+#func _notification(what: int) -> void:
+	#return
+	## only if the client is active. Don't want to affect a server
+	#if not is_instance_valid(game_state):
+		#return
+#
+	#match what:
+		#NOTIFICATION_APPLICATION_FOCUS_OUT:
+			#Engine.max_fps  = 30
+		#NOTIFICATION_APPLICATION_FOCUS_IN:
+			#Engine.max_fps  = 60
 
 
 func spawn_client_game_state() -> void:

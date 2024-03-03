@@ -8,6 +8,7 @@ properties/0/spawn = true
 properties/0/replication_mode = 2
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oolwd"]
+radius = 0.45
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2n250"]
 
@@ -23,5 +24,14 @@ shape = SubResource("CylinderShape3D_oolwd")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_2n250")
 
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.956, 0)
+pixel_size = 0.008
+offset = Vector2(32, 0)
+billboard = 1
+no_depth_test = true
+text = "CHARACTER"
+horizontal_alignment = 0
+
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.872931, 0.487844, 0, -0.487844, 0.872931, 0, 5.90164, 9.43604)
+transform = Transform3D(1, 0, 0, 0, 0.512058, 0.858951, 0, -0.858951, 0.512058, 0, 6.34473, 3.06142)
