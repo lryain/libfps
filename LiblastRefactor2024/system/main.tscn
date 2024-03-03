@@ -62,7 +62,6 @@ text = "Connect to server"
 [node name="ClientSide" type="Node" parent="."]
 
 [node name="Client" parent="ClientSide" instance=ExtResource("2_2wwo8")]
-port = 28928
 spatial_origin_position = Vector3(-18, 0, 18)
 
 [node name="ServerSide" type="Node" parent="."]

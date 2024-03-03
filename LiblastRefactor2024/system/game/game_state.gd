@@ -16,6 +16,7 @@ func _ready() -> void:
 	%CharacterSpawner.set_multiplayer_authority(1)
 	%CharacterSpawner.spawn_function = _spawn_function
 	%Characters.set_multiplayer_authority(1)
+	%Characters.position = spatial_origin_position
 
 
 @rpc("authority", "reliable", "call_remote")

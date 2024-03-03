@@ -10,5 +10,5 @@ unique_name_in_owner = true
 _spawnable_scenes = PackedStringArray("res://system/character/character.tscn")
 spawn_path = NodePath("../Characters")
 
-[node name="Characters" type="Node" parent="."]
+[node name="Characters" type="Node3D" parent="."]
 unique_name_in_owner = true
