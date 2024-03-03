@@ -68,6 +68,7 @@ focus_mode = 0
 text = " Create client 2"
 
 [node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
+enabled = false
 
 [node name="ClientSide" type="Node" parent="."]
 

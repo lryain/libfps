@@ -2,6 +2,8 @@ class_name UnrealiableNetworkBridge extends Node
 
 ## Provides a fake local network bridge that can be inserted between a client and server to simulate unreliable packet delivery and varying latency
 
+@export var enabled := true
+
 @onready var fake_server_peer := ENetMultiplayerPeer.new() ## Peer that will pretend to be the client
 @onready var fake_client_peer := ENetMultiplayerPeer.new() ## Peer that will pretend to be the server
 
@@ -25,6 +27,10 @@ func _fake_server_peer_disconnected(_pid):
 
 
 func _ready() -> void:
+	if not enabled:
+		queue_free()
+		return
+
 	fake_server_peer.create_server(fake_server_port, 1) # only accept one connection
 	fake_server_peer.peer_connected.connect(_fake_server_peer_connected)
 	fake_server_peer.peer_disconnected.connect(_fake_server_peer_disconnected)
