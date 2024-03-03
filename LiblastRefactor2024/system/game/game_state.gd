@@ -62,5 +62,5 @@ func _spawn_function(data : Dictionary) -> Node:
 	var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
 	character.name = str(data.client_id)
 	character.set_multiplayer_authority(data.client_id)
-	character.global_position = data.position
+	character.position = data.position
 	return character
