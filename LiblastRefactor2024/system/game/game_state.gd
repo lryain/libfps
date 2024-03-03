@@ -36,7 +36,10 @@ func load_map():
 
 @rpc("authority", "reliable", "call_local")
 func spawn_character(client_id) -> void:
-	var position = get_tree().get_nodes_in_group(&"character_spawners").pick_random().get_global_position()
+	# TEST using fixed spawn position for now
+	var position = Vector3(0,12,0)
+	# TODO Replace with asking the map for a spawnpoint matching constraints
+	#var position = get_tree().get_nodes_in_group(&"character_spawners").pick_random().get_global_position()
 	%CharacterSpawner.spawn({
 		"client_id" = client_id,
 		"position" = position,
