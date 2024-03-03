@@ -60,7 +60,12 @@ text = "Create server"
 [node name="ConnectCLientToServer" type="Button" parent="ControlPanel/HBoxContainer"]
 layout_mode = 2
 focus_mode = 0
-text = "Connect to server"
+text = " Create client 1"
+
+[node name="ConnectCLientToServer2" type="Button" parent="ControlPanel/HBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+text = " Create client 2"
 
 [node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
 
@@ -69,6 +74,11 @@ text = "Connect to server"
 [node name="Client" parent="ClientSide" instance=ExtResource("2_2wwo8")]
 spatial_origin_position = Vector3(-18, 0, 18)
 
+[node name="ClientSide2" type="Node" parent="."]
+
+[node name="Client" parent="ClientSide2" instance=ExtResource("2_2wwo8")]
+spatial_origin_position = Vector3(-36, 0, 0)
+
 [node name="ServerSide" type="Node" parent="."]
 
 [node name="Server" parent="ServerSide" instance=ExtResource("7_c75kr")]
@@ -76,5 +86,6 @@ game_config = SubResource("Resource_v7nt4")
 
 [connection signal="pressed" from="ControlPanel/HBoxContainer/CreateServer" to="ServerSide/Server" method="create_server"]
 [connection signal="pressed" from="ControlPanel/HBoxContainer/ConnectCLientToServer" to="ClientSide/Client" method="connect_to_server"]
+[connection signal="pressed" from="ControlPanel/HBoxContainer/ConnectCLientToServer2" to="ClientSide2/Client" method="connect_to_server"]
 
 [editable path="ServerSide/Server"]
