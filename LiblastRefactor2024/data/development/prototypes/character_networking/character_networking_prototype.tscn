@@ -1,0 +1,571 @@
+[gd_scene load_steps=14 format=3 uid="uid://bs8p53lo8aqac"]
+
+[ext_resource type="Script" path="res://data/development/prototypes/character_networking/character_networking_prototype.gd" id="1_m16m3"]
+[ext_resource type="Script" path="res://data/development/prototypes/character_networking/player_character.gd" id="2_dthjf"]
+[ext_resource type="Material" uid="uid://w2aaskxbtt4l" path="res://data/development/materials/environment/material_dev_glass.tres" id="2_fs0jw"]
+[ext_resource type="Material" uid="uid://bb40u3ewa3v64" path="res://data/development/materials/environment/material_dev_blue.tres" id="2_pjqls"]
+[ext_resource type="Script" path="res://data/development/prototypes/character_networking/ServerCharacter.gd" id="3_odw8d"]
+[ext_resource type="Material" uid="uid://2uodigvvter" path="res://data/development/materials/environment/material_dev_orange.tres" id="4_6abbk"]
+[ext_resource type="Script" path="res://data/development/prototypes/character_networking/PeerCharacter.gd" id="4_t6eir"]
+[ext_resource type="Material" uid="uid://g5pdptgsxd2i" path="res://data/development/materials/environment/material_dev_green.tres" id="6_6lwns"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qlkvd"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_8d7jn"]
+sky_material = SubResource("ProceduralSkyMaterial_qlkvd")
+
+[sub_resource type="Environment" id="Environment_idpbn"]
+background_mode = 2
+sky = SubResource("Sky_8d7jn")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8ry1y"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uetb3"]
+
+[node name="CharacterNetworkingPrototype" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m16m3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_idpbn")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -248.5
+offset_bottom = 248.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerSide" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ControlPanel" type="HBoxContainer" parent="Panel/VBoxContainer/PlayerSide"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+layout_mode = 2
+text = "PLAYER"
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Latency" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Latency"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ping"
+
+[node name="PlayerPing" type="LineEdit" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Latency/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "300"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_type = 3
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ms
+"
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="StdDeviation" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/StdDeviation"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/StdDeviation/HBoxContainer3"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/StdDeviation/HBoxContainer3"]
+layout_mode = 2
+text = "variance"
+
+[node name="PlayerStdDeviation" type="LineEdit" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/StdDeviation/HBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "300"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_type = 3
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/StdDeviation/HBoxContainer3"]
+layout_mode = 2
+text = "ms
+"
+
+[node name="VSeparator3" type="VSeparator" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Loss" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Loss"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "packet loss"
+
+[node name="PlayerLoss" type="LineEdit" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Loss/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "75"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_type = 3
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PlayerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "%"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Panel/VBoxContainer/PlayerSide"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1150, 128)
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(46, 1, 6)
+material = ExtResource("2_pjqls")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("2_pjqls")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("2_pjqls")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("2_pjqls")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("2_fs0jw")
+
+[node name="Camera3D" type="Camera3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.862514, 0.506034, 0, -0.506034, 0.862514, 0, 22.35, 37.752)
+fov = 8.2
+
+[node name="PlayerCharacter" type="CharacterBody3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D"]
+unique_name_in_owner = true
+wall_min_slide_angle = 0.191986
+script = ExtResource("2_dthjf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D/PlayerCharacter"]
+mesh = SubResource("CapsuleMesh_8ry1y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel/VBoxContainer/PlayerSide/SubViewportContainer/SubViewport/Node3D/PlayerCharacter"]
+shape = SubResource("CapsuleShape3D_uetb3")
+
+[node name="ServerSide" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ControlPanel" type="HBoxContainer" parent="Panel/VBoxContainer/ServerSide"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+layout_mode = 2
+text = "SERVER"
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="ServerMode" type="TabContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1000, 150)
+layout_mode = 2
+tab_focus_mode = 1
+
+[node name="Passive" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Passive"]
+layout_mode = 2
+text = "SERVER simply applies position recieved from PLAYER and passes the packets verbatim to other PEERs"
+
+[node name="ServerOrdered" type="CheckBox" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Passive"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "this makes the server track the order of recieved packets to discard ones that arrive in wrong order (which will happen if variance is higher than zero)"
+focus_mode = 0
+text = "ordered - SERVER tracks packet timing and skips packets arriving out of order
+(which can happen if variance is close to or higher than average ping)"
+
+[node name="Active" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Active"]
+layout_mode = 2
+text = "SERVER computes physics locally based on velocity and inputs provided by the PLAYER"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Active"]
+layout_mode = 2
+
+[node name="ServerSimulation" type="CheckBox" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Active/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "the server side character follows player's velocity and controls in order to fill in the gaps between missing packets. without this the server will just update character position according to the last packet it receives"
+focus_mode = 0
+text = "snap position"
+
+[node name="Authoritative" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
+visible = false
+layout_mode = 2
+
+[node name="Latency" type="PanelContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Latency"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ping"
+
+[node name="LineEdit" type="LineEdit" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "0"
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ms
+"
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+visible = false
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Loss" type="PanelContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Loss"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "packet loss"
+
+[node name="LineEdit" type="LineEdit" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+focus_mode = 1
+text = "0"
+virtual_keyboard_type = 3
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "%"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Panel/VBoxContainer/ServerSide"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1150, 128)
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.862514, 0.506034, 0, -0.506034, 0.862514, 0, 22.35, 37.752)
+fov = 8.2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(46, 1, 6)
+material = ExtResource("4_6abbk")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("4_6abbk")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("4_6abbk")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("4_6abbk")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("2_fs0jw")
+
+[node name="ServerCharacter" type="CharacterBody3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D"]
+unique_name_in_owner = true
+wall_min_slide_angle = 0.191986
+script = ExtResource("3_odw8d")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D/ServerCharacter"]
+mesh = SubResource("CapsuleMesh_8ry1y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel/VBoxContainer/ServerSide/SubViewportContainer/SubViewport/Node3D/ServerCharacter"]
+shape = SubResource("CapsuleShape3D_uetb3")
+
+[node name="PeerSide" type="VBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ControlPanel" type="HBoxContainer" parent="Panel/VBoxContainer/PeerSide"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+layout_mode = 2
+text = "PEER   "
+
+[node name="VSeparator2" type="VSeparator" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Latency" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Latency"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ping"
+
+[node name="PeerPing" type="LineEdit" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Latency/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "200"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_type = 3
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Latency/HBoxContainer2"]
+layout_mode = 2
+text = "ms
+"
+
+[node name="VSeparator" type="VSeparator" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="StdDeviation" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/StdDeviation"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/StdDeviation/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/StdDeviation/HBoxContainer2"]
+layout_mode = 2
+text = "variance"
+
+[node name="PeerStdDeviation" type="LineEdit" parent="Panel/VBoxContainer/PeerSide/ControlPanel/StdDeviation/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "25"
+context_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_type = 3
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/StdDeviation/HBoxContainer2"]
+layout_mode = 2
+text = "ms
+"
+
+[node name="VSeparator3" type="VSeparator" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+
+[node name="Loss" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Loss"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "packet loss"
+
+[node name="PeerLoss" type="LineEdit" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Loss/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 1
+text = "50"
+virtual_keyboard_type = 3
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer/PeerSide/ControlPanel/Loss/HBoxContainer2"]
+layout_mode = 2
+text = "%"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Panel/VBoxContainer/PeerSide"]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1150, 128)
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.862514, 0.506034, 0, -0.506034, 0.862514, 0, 22.35, 37.752)
+fov = 8.2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+use_collision = true
+size = Vector3(46, 1, 6)
+material = ExtResource("6_6lwns")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("6_6lwns")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("6_6lwns")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.5, 0)
+use_collision = true
+size = Vector3(3, 4, 6)
+material = ExtResource("6_6lwns")
+
+[node name="f" type="CSGBox3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+use_collision = true
+size = Vector3(46, 5, 1)
+material = ExtResource("2_fs0jw")
+
+[node name="PeerCharacter" type="CharacterBody3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D"]
+unique_name_in_owner = true
+wall_min_slide_angle = 0.191986
+script = ExtResource("4_t6eir")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D/PeerCharacter"]
+mesh = SubResource("CapsuleMesh_8ry1y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Panel/VBoxContainer/PeerSide/SubViewportContainer/SubViewport/Node3D/PeerCharacter"]
+shape = SubResource("CapsuleShape3D_uetb3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.594823, -0.387261, 0.704425, 0, 0.876307, 0.481754, -0.803857, -0.286558, 0.521247, 0, 0, 0)
+shadow_enabled = true

@@ -1,0 +1,12 @@
+[gd_resource type="ORMMaterial3D" load_steps=3 format=3 uid="uid://4gg420ccngph"]
+
+[ext_resource type="Texture2D" uid="uid://btvvwosnhqg4i" path="res://data/development/textures/environment/dev_textures_albedo.png" id="1_qiecg"]
+[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/development/textures/environment/dev_textures_orm.png" id="2_y3x4f"]
+
+[resource]
+albedo_color = Color(0.788235, 0, 1, 1)
+albedo_texture = ExtResource("1_qiecg")
+orm_texture = ExtResource("2_y3x4f")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 150.0
