@@ -1,0 +1,44 @@
+[gd_resource type="VisualShader" load_steps=4 format=3 uid="uid://bs8fl5ym8ovpx"]
+
+[sub_resource type="VisualShaderNodeBillboard" id="VisualShaderNodeBillboard_njhfw"]
+keep_scale = true
+
+[sub_resource type="VisualShaderNodeParameterRef" id="VisualShaderNodeParameterRef_tfbwe"]
+
+[sub_resource type="VisualShaderNodeVaryingSetter" id="VisualShaderNodeVaryingSetter_w8ofa"]
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx, unshaded, shadows_disabled, fog_disabled;
+
+
+
+
+void vertex() {
+	mat4 n_out2p0;
+// GetBillboardMatrix:2
+	{
+		mat4 __mvm = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+		__mvm = __mvm * mat4(vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0), vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0), vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0), vec4(0.0, 0.0, 0.0, 1.0));
+		n_out2p0 = __mvm;
+	}
+
+
+// Output:0
+	MODELVIEW_MATRIX = n_out2p0;
+
+
+}
+"
+flags/unshaded = true
+flags/shadows_disabled = true
+flags/fog_disabled = true
+nodes/vertex/0/position = Vector2(240, 140)
+nodes/vertex/2/node = SubResource("VisualShaderNodeBillboard_njhfw")
+nodes/vertex/2/position = Vector2(-260, 260)
+nodes/vertex/3/node = SubResource("VisualShaderNodeParameterRef_tfbwe")
+nodes/vertex/3/position = Vector2(-180, 500)
+nodes/vertex/4/node = SubResource("VisualShaderNodeVaryingSetter_w8ofa")
+nodes/vertex/4/position = Vector2(40, 500)
+nodes/vertex/connections = PackedInt32Array(2, 0, 0, 10)
+nodes/fragment/0/position = Vector2(560, 120)
