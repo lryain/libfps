@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cicwjmll41cbw"]
 
-[ext_resource type="Script" path="res://character_components/scripts/velocity_debug_character_component.gd" id="1_jxo12"]
-[ext_resource type="Script" path="res://character_component/scripts/character_component_connector.gd" id="2_2ttwm"]
+[ext_resource type="Script" path="res://system/character_controller/character_components/scripts/velocity_debug_character_component.gd" id="1_jxo12"]
+[ext_resource type="Script" path="res://system/character_controller/character_component/scripts/character_component_connector.gd" id="2_2ttwm"]
 
 [node name="CharacterDebugCharacterComponent" type="Control"]
 layout_mode = 3
