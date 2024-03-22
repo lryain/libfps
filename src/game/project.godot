@@ -10,19 +10,14 @@ config_version=5
 
 [application]
 
-config/name="LiblastRefactor2024"
+config/name="Liblast"
 run/main_scene="res://system/main.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-SoundManager="*res://addons/resonate/sound_manager/sound_manager.gd"
-MusicManager="*res://addons/resonate/music_manager/music_manager.gd"
-
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast_tools/plugin.cfg", "res://addons/resonate/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg")
 
 [file_customization]
 
@@ -33,3 +28,7 @@ folder_colors={
 "res://system/": "red",
 "res://tests/": "purple"
 }
+
+[physics]
+
+3d/physics_engine="JoltPhysics3D"
