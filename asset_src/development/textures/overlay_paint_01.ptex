@@ -1,0 +1,2788 @@
+{
+	"connections": [
+		{
+			"from": "voronoi2",
+			"from_port": 1,
+			"to": "shape",
+			"to_port": 0
+		},
+		{
+			"from": "shape",
+			"from_port": 0,
+			"to": "tiler",
+			"to_port": 0
+		},
+		{
+			"from": "tiler",
+			"from_port": 0,
+			"to": "graph_6",
+			"to_port": 0
+		},
+		{
+			"from": "tiler",
+			"from_port": 1,
+			"to": "colorize",
+			"to_port": 0
+		},
+		{
+			"from": "tiler",
+			"from_port": 0,
+			"to": "normal_map2",
+			"to_port": 0
+		},
+		{
+			"from": "tiler",
+			"from_port": 0,
+			"to": "colorize_2",
+			"to_port": 0
+		},
+		{
+			"from": "graph_6",
+			"from_port": 0,
+			"to": "invert",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_2",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 0
+		},
+		{
+			"from": "invert",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 1
+		},
+		{
+			"from": "colorize",
+			"from_port": 0,
+			"to": "graph_11",
+			"to_port": 0
+		},
+		{
+			"from": "blend2",
+			"from_port": 0,
+			"to": "graph_11",
+			"to_port": 2
+		},
+		{
+			"from": "normal_map2",
+			"from_port": 0,
+			"to": "graph_11",
+			"to_port": 4
+		},
+		{
+			"from": "graph_6",
+			"from_port": 0,
+			"to": "graph_11",
+			"to_port": 5
+		},
+		{
+			"from": "tiler",
+			"from_port": 0,
+			"to": "graph_11",
+			"to_port": 6
+		},
+		{
+			"from": "graph_11",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "graph_11",
+			"from_port": 2,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "graph_11",
+			"from_port": 4,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "graph_11",
+			"from_port": 5,
+			"to": "Material",
+			"to_port": 5
+		},
+		{
+			"from": "graph_11",
+			"from_port": 6,
+			"to": "Material",
+			"to_port": 6
+		},
+		{
+			"from": "uniform_greyscale",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 1
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "@@3436",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"export_last_target": "Godot/Godot 4 ORM",
+			"export_paths": {
+				"Godot/Godot 4 ORM": "/data/Projects/Games/Liblast/Repo/src/game/data/development/prototypes/enviro_ubershader/textures/overlay_paint_01"
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 1206.495605,
+				"y": -450.406677
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"ao": 1,
+				"depth_scale": -0.02,
+				"emission_energy": 1,
+				"flags_transparent": true,
+				"metallic": 0,
+				"normal": 1,
+				"roughness": 1,
+				"size": 10,
+				"sss": 1
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "voronoi2",
+			"node_position": {
+				"x": -943.555481,
+				"y": -93.833336
+			},
+			"parameters": {
+				"intensity": 1,
+				"randomness": 0.92,
+				"scale_x": 172,
+				"scale_y": 1,
+				"stretch_x": 1,
+				"stretch_y": 1
+			},
+			"seed_int": 2146301184,
+			"type": "voronoi2"
+		},
+		{
+			"name": "shape",
+			"node_position": {
+				"x": -573.805603,
+				"y": -177.277786
+			},
+			"parameters": {
+				"edge": 1,
+				"radius": 0.906667,
+				"shape": 0,
+				"sides": 2
+			},
+			"seed_int": 0,
+			"type": "shape"
+		},
+		{
+			"name": "tiler",
+			"node_position": {
+				"x": -233.090073,
+				"y": -173.692139
+			},
+			"parameters": {
+				"fixed_offset": 0,
+				"inputs": 0,
+				"offset": 0.25,
+				"overlap": 3,
+				"rotate": 1.5,
+				"scale": 0.15,
+				"scale_x": 0.49,
+				"scale_y": 1.85,
+				"tx": 32,
+				"ty": 12,
+				"value": 1.41,
+				"variations": true
+			},
+			"seed_int": 0,
+			"type": "tiler"
+		},
+		{
+			"connections": [
+				{
+					"from": "voronoi_3",
+					"from_port": 0,
+					"to": "buffer_5",
+					"to_port": 0
+				},
+				{
+					"from": "voronoi_2",
+					"from_port": 0,
+					"to": "buffer_7",
+					"to_port": 0
+				},
+				{
+					"from": "buffer_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "buffer_2",
+					"to_port": 0
+				},
+				{
+					"from": "buffer_2",
+					"from_port": 0,
+					"to": "voronoi_3",
+					"to_port": 0
+				},
+				{
+					"from": "buffer_5",
+					"from_port": 0,
+					"to": "voronoi_2",
+					"to_port": 0
+				}
+			],
+			"label": "HBAO",
+			"longdesc": "",
+			"name": "graph_6",
+			"node_position": {
+				"x": 70.725426,
+				"y": 93.263435
+			},
+			"nodes": [
+				{
+					"name": "voronoi_3",
+					"node_position": {
+						"x": -600.80072,
+						"y": -894.601807
+					},
+					"parameters": {
+						"angleBiasDeg": 11,
+						"depth_scale": 0.51,
+						"intensity": 0,
+						"quality": 16,
+						"radius": 0.005
+					},
+					"seed": 49449,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "0.0",
+								"function": true,
+								"label": "",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "//inspired by:\n//http://developer.download.nvidia.com/presentations/2008/SIGGRAPH/HBAO_SIG08b.pdf\n//https://gist.github.com/dotModded/981206ae1f4e760b7348\n//https://github.com/scanberg/hbao/blob/master/resources/shaders/hbao_full_frag.glsl\n//radius - radius of influence in screen space\n//angleBiasDeg - ~minimum angle for AO\n//intensity - increase strength of caclulated AO\n//noiseScale - for randomization values\nfloat $(name)_hbao(vec2 uv, float radius, float angleBiasDeg, float intensity, vec2 noiseScale) {\n  int samplig_directions = 8;\n  int steps = int($quality);\n\n  float angleBias = 0.0174532925 * angleBiasDeg;\n\n  vec3 c_point = vec3(uv*2.0 - 1.0, $in(uv)*$depth_scale);\n  //fun with dfdx & dfdy - https://community.khronos.org/t/getting-the-normal-with-dfdx-and-dfdy/70177\n  vec3 c_normal = normalize(cross(dFdx(c_point), dFdy(c_point)));\n\n\n  float cosMaxRot = cos(6.28318530718 / float(samplig_directions));\n  float sinMaxROt = sin(6.28318530718 / float(samplig_directions));\n  \n  // it should be faster than standard rotation in each iteartion\n  mat2 deltaRotationMatrix = mat2(\n\tvec2(cosMaxRot, -sinMaxROt),\n\tvec2(sinMaxROt, cosMaxRot)\n  );\n  \n  // calculate starting offset, as the smallest step\n  vec2 offset_uv = vec2(1.0, 0.0) * (radius /float(steps));\n\n  //randomize angle\n  vec3 sampleNoise\t= rand3(uv * noiseScale);\n  sampleNoise.xy\t  = sampleNoise.xy * 2.0 - vec2(1.0);\n  mat2 rotationMatrix = mat2(vec2(sampleNoise.x, -sampleNoise.y), \n\t\t\t\t\t\t\t vec2(sampleNoise.y,  sampleNoise.x));\n  \n  // apply a random rotation to the base step vector\n  offset_uv = rotationMatrix * offset_uv;\n  \n  float jitter = sampleNoise.z;\n  float occlusion = 0.0;\n  \n  for (int i = 0; i < samplig_directions; ++i) {\n\t// incrementally rotate sample direction\n\toffset_uv = deltaRotationMatrix * offset_uv;\n\tfloat oldAngle   = angleBias;\n\tfor (int j = 0; j < steps; ++j) {\n\t  //add jitter & distance to offset UV\n\t  vec2 sample_uv\t = uv + (jitter + float(j)) * offset_uv;\n\t  vec3 s_point\t = vec3(sample_uv*2.0 - 1.0, $in(sample_uv)*$depth_scale);\n\t  vec3 sample_tan  = (s_point - c_point); //not sure if correct, but looks ok\n\t  // 90 deg - (angle between normal from current point &  sampled tangent)\n\t  //https://math.stackexchange.com/questions/654315/how-to-convert-a-dot-product-of-two-vectors-to-the-angle-between-the-vectors\n\t  float gamma = 1.57079632679 - acos(dot(c_normal, normalize(sample_tan)));\n\t  \n\t  if (gamma > oldAngle) {\n\t\tfloat value = sin(gamma) - sin(oldAngle);\n\t\tfloat attenuation = clamp(1.0 - pow(length(sample_tan.xy)/radius, 2.0), 0.0, 1.0);\n\t\tocclusion += attenuation * value;\n\t\t//occlusion += value;\n\t\toldAngle = gamma;\n\t  }\n\t}\n  }\n  \n  occlusion = 1.0 - occlusion / float(samplig_directions);\n  return clamp(pow(occlusion, 1.0 + intensity), 0.0, 1.0);\n}",
+						"longdesc": "A node that generates several images from a tileable voronoi noise",
+						"name": "HBAO",
+						"outputs": [
+							{
+								"f": "$(name)_hbao($uv,$radius, $angleBiasDeg, $intensity, vec2(16.0,16.0))",
+								"longdesc": "A color pattern that assigns a random color to each cell",
+								"shortdesc": "Random color",
+								"type": "f"
+							}
+						],
+						"parameters": [
+							{
+								"control": "None",
+								"default": 0.01,
+								"label": "Radius",
+								"longdesc": "The scale along the X axis",
+								"max": 1,
+								"min": 0,
+								"name": "radius",
+								"shortdesc": "Scale.x",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 30,
+								"label": "Angle Bias",
+								"longdesc": "Angle bias for AO",
+								"max": 90,
+								"min": 0,
+								"name": "angleBiasDeg",
+								"shortdesc": "Angle Bias",
+								"step": 1,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.2,
+								"label": "Intensity",
+								"longdesc": "Change intensity of AO",
+								"max": 5,
+								"min": 0,
+								"name": "intensity",
+								"shortdesc": "Intensity",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 1,
+								"label": "Depth Scale",
+								"longdesc": "Lineary scales depth values afecting  cacluated normals & tangents",
+								"max": 1,
+								"min": 0,
+								"name": "depth_scale",
+								"shortdesc": "Depth Scale",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 4,
+								"label": "Steps",
+								"longdesc": "Steps in given direction per ray",
+								"max": 12,
+								"min": 1,
+								"name": "quality",
+								"shortdesc": "Quality",
+								"step": 1,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Voronoi Noise"
+					},
+					"type": "shader"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -1338.030762,
+						"y": -788.080872
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 0,
+							"longdesc": "Greyscale heightmap",
+							"name": "input",
+							"shortdesc": "Input",
+							"type": "f"
+						}
+					],
+					"seed": 43798,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": -902.684204,
+						"y": -327.282288
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "port0",
+							"shortdesc": "AO",
+							"type": "f"
+						}
+					],
+					"seed": 42623,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": -1488.979004,
+						"y": -561.71167
+					},
+					"parameters": {
+						"param0": 12,
+						"param1": 0.005,
+						"param2": 11,
+						"param3": 0.51,
+						"param4": 16,
+						"param5": 0
+					},
+					"seed": 58911,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Size",
+							"linked_widgets": [
+								{
+									"node": "voronoi_2",
+									"widget": "size"
+								},
+								{
+									"node": "buffer_2",
+									"widget": "size"
+								},
+								{
+									"node": "buffer_5",
+									"widget": "size"
+								},
+								{
+									"node": "buffer_7",
+									"widget": "size"
+								}
+							],
+							"name": "param0",
+							"shortdesc": "Size",
+							"type": "linked_control"
+						},
+						{
+							"label": "Radius",
+							"linked_widgets": [
+								{
+									"node": "voronoi_3",
+									"widget": "radius"
+								}
+							],
+							"longdesc": "Affected radius of point in UV size",
+							"name": "param1",
+							"shortdesc": "Radius",
+							"type": "linked_control"
+						},
+						{
+							"label": "Angle Bias",
+							"linked_widgets": [
+								{
+									"node": "voronoi_3",
+									"widget": "angleBiasDeg"
+								}
+							],
+							"longdesc": "Minimum angle on heightmap for AO to occur. Angle is calculated in UV space, where depth (grayscale input) is scaled by \"Depth Scale\" parameter",
+							"name": "param2",
+							"shortdesc": "Angle bias",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth Scale",
+							"linked_widgets": [
+								{
+									"node": "voronoi_3",
+									"widget": "depth_scale"
+								}
+							],
+							"longdesc": "Lineary scales depth values afecting  cacluated normals & tangents",
+							"name": "param3",
+							"shortdesc": "Depth Scale",
+							"type": "linked_control"
+						},
+						{
+							"label": "Quality",
+							"linked_widgets": [
+								{
+									"node": "voronoi_3",
+									"widget": "quality"
+								}
+							],
+							"longdesc": "Number of steps per direction sampling",
+							"name": "param4",
+							"shortdesc": "Quality",
+							"type": "linked_control"
+						},
+						{
+							"label": "Intensity",
+							"linked_widgets": [
+								{
+									"node": "voronoi_3",
+									"widget": "intensity"
+								}
+							],
+							"longdesc": "Change intensity of calculated AO",
+							"name": "param5",
+							"shortdesc": "Intensity",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "voronoi_2",
+					"node_position": {
+						"x": -710.111145,
+						"y": -596.459534
+					},
+					"parameters": {
+						"ksigma": 4,
+						"sigma": 3,
+						"size": 12,
+						"threshold": 0.7
+					},
+					"seed": 38722,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "0.0",
+								"function": true,
+								"label": "",
+								"name": "in",
+								"type": "rgba"
+							}
+						],
+						"instance": "//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n//  Copyright (c) 2018-2019 Michele Morrone\n//  All rights reserved.\n//\n//  https://michelemorrone.eu - https://BrutPitt.com\n//\n//  me@michelemorrone.eu - brutpitt@gmail.com\n//  twitter: @BrutPitt - github: BrutPitt\n//  \n//  https://github.com/BrutPitt/glslSmartDeNoise/\n//\n//  This software is distributed under the terms of the BSD 2-Clause license\n//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n//  smartDeNoise - parameters\n//~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n//\n//  sampler2D tex\t - sampler image / texture\n//  vec2 uv\t\t   - actual fragment coord\n//  float sigma  >  0 - sigma Standard Deviation\n//  float kSigma >= 0 - sigma coefficient \n//\t  kSigma * sigma  -->  radius of the circular kernel\n//  float threshold   - edge sharpening threshold \nvec4 $(name)_smartDeNoise(vec2 uv, float sigma, float kSigma, float threshold)\n{\n\tfloat INV_SQRT_OF_2PI = 0.39894228040143267793994605993439; // 1.0/SQRT_OF_2PI\n\tfloat INV_PI = 0.31830988618379067153776752674503;\n\tfloat radius = round(kSigma*sigma);\n\tfloat radQ = radius * radius;\n\n\tfloat invSigmaQx2 = .5 / (sigma * sigma);\t  // 1.0 / (sigma^2 * 2.0)\n\tfloat invSigmaQx2PI = INV_PI * invSigmaQx2;\t// 1/(2 * PI * sigma^2)\n\n\tfloat invThresholdSqx2 = .5 / (threshold * threshold);\t // 1.0 / (sigma^2 * 2.0)\n\tfloat invThresholdSqrt2PI = INV_SQRT_OF_2PI / threshold;   // 1.0 / (sqrt(2*PI) * sigma^2)\n\n\tvec4 centrPx = $in(uv); \n\n\tfloat zBuff = 0.0;\n\tvec4 aBuff = vec4(0.0);\n\tvec2 size = vec2($size, $size);\n\n\tvec2 d;\n\tfor (d.x=-radius; d.x <= radius; d.x++) {\n\t\tfloat pt = sqrt(radQ-d.x*d.x);\t   // pt = yRadius: have circular trend\n\t\tfor (d.y=-pt; d.y <= pt; d.y++) {\n\t\t\tfloat blurFactor = exp( -dot(d , d) * invSigmaQx2 ) * invSigmaQx2PI;\n\n\t\t\tvec4 walkPx =  $in(uv+d/size);\n\t\t\tvec4 dC = walkPx-centrPx;\n\t\t\tfloat deltaFactor = exp( -dot(dC, dC) * invThresholdSqx2) * invThresholdSqrt2PI * blurFactor;\n\n\t\t\tzBuff += deltaFactor;\n\t\t\taBuff += deltaFactor*walkPx;\n\t\t}\n\t}\n\treturn aBuff/zBuff;\n}",
+						"longdesc": "A node that generates several images from a tileable voronoi noise",
+						"name": "Denoiser",
+						"outputs": [
+							{
+								"longdesc": "A color pattern that assigns a random color to each cell",
+								"rgba": "$(name)_smartDeNoise($uv, $sigma, $ksigma, $threshold)",
+								"shortdesc": "Random color",
+								"type": "rgba"
+							}
+						],
+						"parameters": [
+							{
+								"default": 10,
+								"first": 0,
+								"label": "size",
+								"last": 12,
+								"longdesc": "The scale along the X axis",
+								"name": "size",
+								"shortdesc": "Scale.x",
+								"type": "size"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "Sigma",
+								"max": 1,
+								"min": 0.005,
+								"name": "sigma",
+								"step": 0.1,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "kSigma",
+								"max": 1,
+								"min": 0,
+								"name": "ksigma",
+								"step": 0.1,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 0.5,
+								"label": "threshold",
+								"max": 1,
+								"min": 0,
+								"name": "threshold",
+								"step": 0.1,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Voronoi Noise"
+					},
+					"type": "shader"
+				},
+				{
+					"name": "buffer_5",
+					"node_position": {
+						"x": -931.449646,
+						"y": -724.330017
+					},
+					"parameters": {
+						"size": 12
+					},
+					"seed": 6771,
+					"type": "buffer",
+					"version": 1
+				},
+				{
+					"name": "buffer_7",
+					"node_position": {
+						"x": -948.36377,
+						"y": -449.796295
+					},
+					"parameters": {
+						"size": 12
+					},
+					"seed": 16139,
+					"type": "buffer",
+					"version": 1
+				},
+				{
+					"name": "buffer_2",
+					"node_position": {
+						"x": -976.009644,
+						"y": -975.5
+					},
+					"parameters": {
+						"size": 12
+					},
+					"seed": 42465,
+					"type": "buffer",
+					"version": 1
+				}
+			],
+			"parameters": {
+				"param0": 12,
+				"param1": 0.005,
+				"param2": 11,
+				"param3": 0.51,
+				"param4": 16,
+				"param5": 0
+			},
+			"seed": 6741,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "colorize",
+			"node_position": {
+				"x": 131.558792,
+				"y": -511.319885
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.714844,
+							"g": 0.714844,
+							"pos": 0,
+							"r": 0.714844
+						},
+						{
+							"a": 1,
+							"b": 0.628906,
+							"g": 0.628906,
+							"pos": 1,
+							"r": 0.628906
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "normal_map2",
+			"node_position": {
+				"x": 261.543304,
+				"y": -250.814514
+			},
+			"parameters": {
+				"buffer": 1,
+				"param2": 0,
+				"size": 10,
+				"strength": 0.03
+			},
+			"seed_int": 0,
+			"type": "normal_map2"
+		},
+		{
+			"name": "colorize_2",
+			"node_position": {
+				"x": 86.539474,
+				"y": -380.57605
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.300781,
+							"g": 0.300781,
+							"pos": 0,
+							"r": 0.300781
+						},
+						{
+							"a": 1,
+							"b": 0.613281,
+							"g": 0.613281,
+							"pos": 1,
+							"r": 0.613281
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"seed_int": 0,
+			"type": "colorize"
+		},
+		{
+			"name": "invert",
+			"node_position": {
+				"x": 130.706146,
+				"y": -23.687149
+			},
+			"parameters": {
+
+			},
+			"seed_int": 0,
+			"type": "invert"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2",
+			"node_position": {
+				"x": 268.900574,
+				"y": -369.520477
+			},
+			"parameters": {
+				"amount1": 1.47,
+				"blend_type1": 12
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"connections": [
+				{
+					"from": "graph",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "graph",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "graph_2",
+					"to_port": 0
+				},
+				{
+					"from": "graph_2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "graph_3",
+					"to_port": 0
+				},
+				{
+					"from": "graph_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "graph_4",
+					"to_port": 0
+				},
+				{
+					"from": "graph_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "graph_6",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "graph_7",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "graph_8",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "graph_5",
+					"to_port": 0
+				},
+				{
+					"from": "graph_6",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "graph_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "graph_8",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 6
+				},
+				{
+					"from": "graph_5",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 7
+				}
+			],
+			"label": "PBR Buffer (unfa)",
+			"longdesc": "",
+			"name": "graph_11",
+			"node_position": {
+				"x": 710.258545,
+				"y": -452.005005
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 432.422485,
+						"y": -120.781815
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1875.624146,
+						"y": -107.781815
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 1105.651245,
+						"y": -729.426025
+					},
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param10": 0,
+						"param2": 3,
+						"param3": 1,
+						"param4": 0,
+						"param5": 1,
+						"param6": 0,
+						"param7": 1,
+						"param8": 1,
+						"param9": 1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Resolution",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_8",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param1"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Supersample Count",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_8",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param2"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Supersample Width",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_8",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param3"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Albedo",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param0"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Metallic",
+							"linked_widgets": [
+								{
+									"node": "graph_2",
+									"widget": "param0"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Roughness",
+							"linked_widgets": [
+								{
+									"node": "graph_3",
+									"widget": "param0"
+								}
+							],
+							"name": "param5",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Emission",
+							"linked_widgets": [
+								{
+									"node": "graph_4",
+									"widget": "param0"
+								}
+							],
+							"name": "param6",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Normal",
+							"linked_widgets": [
+								{
+									"node": "graph_6",
+									"widget": "param0"
+								}
+							],
+							"name": "param7",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer AO",
+							"linked_widgets": [
+								{
+									"node": "graph_7",
+									"widget": "param0"
+								}
+							],
+							"name": "param8",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Depth",
+							"linked_widgets": [
+								{
+									"node": "graph_8",
+									"widget": "param0"
+								}
+							],
+							"name": "param9",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Alpha",
+							"linked_widgets": [
+								{
+									"node": "graph_5",
+									"widget": "param0"
+								}
+							],
+							"name": "param10",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph",
+					"node_position": {
+						"x": 1215.467651,
+						"y": -151.828415
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_2",
+					"node_position": {
+						"x": 1214.741211,
+						"y": -15.072571
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_3",
+					"node_position": {
+						"x": 1213.10437,
+						"y": 119.5495
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_4",
+					"node_position": {
+						"x": 1212.37793,
+						"y": 256.305359
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_5",
+					"node_position": {
+						"x": 1215.577393,
+						"y": 811.457031
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_6",
+					"node_position": {
+						"x": 1218.667114,
+						"y": 403.323242
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_7",
+					"node_position": {
+						"x": 1217.940674,
+						"y": 540.079102
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_8",
+					"node_position": {
+						"x": 1216.303833,
+						"y": 674.701172
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 10,
+								"param2": 3,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 3,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 10,
+						"param2": 3,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				}
+			],
+			"parameters": {
+				"param0": 1,
+				"param1": 10,
+				"param10": 0,
+				"param2": 3,
+				"param3": 1,
+				"param4": 0,
+				"param5": 1,
+				"param6": 0,
+				"param7": 1,
+				"param8": 1,
+				"param9": 1
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "uniform_greyscale",
+			"node_position": {
+				"x": 1089.182617,
+				"y": -553.155762
+			},
+			"parameters": {
+				"color": 0
+			},
+			"seed_int": 0,
+			"type": "uniform_greyscale"
+		}
+	],
+	"parameters": {
+
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}
