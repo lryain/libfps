@@ -589,24 +589,6 @@
 			"to_port": 1
 		},
 		{
-			"from": "decompose_2",
-			"from_port": 1,
-			"to": "combine_3",
-			"to_port": 2
-		},
-		{
-			"from": "graph_26",
-			"from_port": 6,
-			"to": "graph_4",
-			"to_port": 0
-		},
-		{
-			"from": "graph_4",
-			"from_port": 0,
-			"to": "combine_3",
-			"to_port": 3
-		},
-		{
 			"from": "combine_3",
 			"from_port": 0,
 			"to": "export_3",
@@ -671,6 +653,24 @@
 			"from_port": 0,
 			"to": "combine_3",
 			"to_port": 0
+		},
+		{
+			"from": "graph_6",
+			"from_port": 0,
+			"to": "blend2_5",
+			"to_port": 5
+		},
+		{
+			"from": "decompose_2",
+			"from_port": 1,
+			"to": "combine_3",
+			"to_port": 3
+		},
+		{
+			"from": "graph_26",
+			"from_port": 6,
+			"to": "combine_3",
+			"to_port": 2
 		}
 	],
 	"label": "Graph",
@@ -4525,8 +4525,8 @@
 		{
 			"name": "smooth_curvature2_3",
 			"node_position": {
-				"x": 1990.522339,
-				"y": -139.727463
+				"x": 1964.827881,
+				"y": -134.866348
 			},
 			"parameters": {
 				"param0": 11,
@@ -4539,17 +4539,19 @@
 			"type": "smooth_curvature2"
 		},
 		{
-			"generic_size": 2,
+			"generic_size": 3,
 			"name": "blend2_5",
 			"node_position": {
-				"x": 2540.811523,
-				"y": -295.198914
+				"x": 2624.839355,
+				"y": -307.698914
 			},
 			"parameters": {
 				"amount1": 0.71,
 				"amount2": 0.29,
+				"amount3": 2,
 				"blend_type1": 4,
-				"blend_type2": 4
+				"blend_type2": 4,
+				"blend_type3": 2
 			},
 			"seed_int": 0,
 			"type": "blend2"
@@ -4693,8 +4695,8 @@
 			"longdesc": "Creates a smooth curvature map from a height map",
 			"name": "smooth_curvature",
 			"node_position": {
-				"x": 2221.000732,
-				"y": -233.864761
+				"x": 2106.41748,
+				"y": -251.225861
 			},
 			"nodes": [
 				{
@@ -5841,8 +5843,8 @@
 		{
 			"name": "export_3",
 			"node_position": {
-				"x": 3613.406982,
-				"y": -121.851357
+				"x": 3651.601318,
+				"y": -196.851364
 			},
 			"parameters": {
 				"size": 10,
@@ -5854,8 +5856,8 @@
 		{
 			"name": "combine_3",
 			"node_position": {
-				"x": 3281.143555,
-				"y": -124.588066
+				"x": 3365.865723,
+				"y": -194.032516
 			},
 			"parameters": {
 
@@ -6102,6 +6104,68 @@
 			},
 			"seed_int": 0,
 			"type": "blend2"
+		},
+		{
+			"name": "normal_blend",
+			"node_position": {
+				"x": 2895.721436,
+				"y": -395.94342
+			},
+			"parameters": {
+				"amount": 0.5
+			},
+			"seed_int": 0,
+			"shader_model": {
+				"code": "",
+				"global": "vec3 normal_blend(vec2 uv, vec3 n1, vec3 n2, float opacity) {\n\tn1.z = 1.0 - n1.z; // inverting z channel before calculations\n\tn2.z = 1.0 - n2.z; // inverting z channel before calculations\n\tvec3 t = n1*vec3( 2,  2, 2) + vec3(-1, -1,  0);\n\tvec3 u = n2*vec3(-2, -2, 2) + vec3( 1,  1, -1);\n\tvec3 r = mix(n2 * 2.0 - 1.0, t * dot(t, u) / t.z - u, opacity);\n\tr.z = r.z * -1.0; // inverting z channel after calculations\n\treturn r * 0.5 + 0.5;\n}",
+				"inputs": [
+					{
+						"default": "vec3(0.5, 0.5, 0.0)",
+						"label": "Source1",
+						"longdesc": "The foreground input",
+						"name": "s1",
+						"shortdesc": "Foreground",
+						"type": "rgb"
+					},
+					{
+						"default": "vec3(0.5, 0.5, 0.0)",
+						"label": "Source2",
+						"longdesc": "The background input",
+						"name": "s2",
+						"shortdesc": "Background",
+						"type": "rgb"
+					},
+					{
+						"default": "1.0",
+						"label": "Opacity",
+						"longdesc": "The optional opacity mask",
+						"name": "a",
+						"shortdesc": "Mask",
+						"type": "f"
+					}
+				],
+				"instance": "",
+				"name": "Normal Blend",
+				"outputs": [
+					{
+						"rgb": "normal_blend($uv, $s1($uv), $s2($uv), $amount * $a($uv))",
+						"type": "rgb"
+					}
+				],
+				"parameters": [
+					{
+						"control": "None",
+						"default": 0.5,
+						"label": "3:",
+						"max": 1,
+						"min": 0,
+						"name": "amount",
+						"step": 0.01,
+						"type": "float"
+					}
+				]
+			},
+			"type": "shader"
 		}
 	],
 	"parameters": {
