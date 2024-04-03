@@ -1,20 +1,45 @@
-[gd_scene load_steps=33 format=3 uid="uid://bn2otl3ana1gg"]
+[gd_scene load_steps=39 format=3 uid="uid://bn2otl3ana1gg"]
 
 [ext_resource type="Material" uid="uid://cqeo525ll7b4n" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01.tres" id="1_15pc4"]
 [ext_resource type="Material" uid="uid://b4lv4plq8e5tf" path="res://data/development/prototypes/enviro_ubershader/materials/material3.tres" id="2_p7yva"]
 [ext_resource type="Material" uid="uid://dwv2dpd7dt786" path="res://data/development/prototypes/enviro_ubershader/materials/material4.tres" id="3_836eb"]
 [ext_resource type="Texture2D" uid="uid://cvt82l67lknwt" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_algae_01_albedo.png" id="3_tmdag"]
-[ext_resource type="Material" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01.tres" id="4_r4403"]
+[ext_resource type="Shader" path="res://data/development/prototypes/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="4_81chr"]
+[ext_resource type="Material" uid="uid://bt4oktwiu1qij" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01.tres" id="4_r4403"]
 [ext_resource type="Texture2D" uid="uid://nxedcs6mi4n" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_algae_01_normal.png" id="4_rhk56"]
+[ext_resource type="Texture2D" uid="uid://dl6y8sli11joo" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_cxhy.png" id="5_8x2bh"]
 [ext_resource type="Texture2D" uid="uid://b8qo4ml612vx1" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_albedo.png" id="5_ll44f"]
+[ext_resource type="Texture2D" uid="uid://brnj3scrga108" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_ormd.png" id="6_3m3f6"]
 [ext_resource type="Texture2D" uid="uid://yvg3sqmhetqa" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_heightmap.png" id="6_m6tcc"]
+[ext_resource type="Texture2D" uid="uid://c330f0yioxpww" path="res://data/development/prototypes/enviro_ubershader/textures/base_concrete_01_rgba.png" id="7_ln61w"]
 [ext_resource type="Texture2D" uid="uid://pff1hplex0er" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_normal.png" id="7_rtd15"]
+[ext_resource type="Texture2D" uid="uid://dbxgepbvso3us" path="res://data/development/prototypes/enviro_ubershader/textures/shape_decal_atlas_01_CXHY.png" id="8_2pdr5"]
 [ext_resource type="Texture2D" uid="uid://bscpkbum1eqei" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_orm.png" id="8_rtxnw"]
 [ext_resource type="Material" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_algae_01.tres" id="9_lupoh"]
 [ext_resource type="Material" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_paint_01.tres" id="10_dbxhs"]
 [ext_resource type="Shader" uid="uid://dxonrix6ekdjy" path="res://data/development/prototypes/enviro_ubershader/shaders/accessing_all_uv_channels.tres" id="13_h0qrr"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_kdf6u"]
+lightmap_size_hint = Vector2i(14, 21)
+add_uv2 = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clxf5"]
+render_priority = 0
+shader = ExtResource("4_81chr")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 3.742
+shader_parameter/texture_base_rgba = ExtResource("7_ln61w")
+shader_parameter/texture_base_ormd = ExtResource("6_3m3f6")
+shader_parameter/texture_base_cxhy = ExtResource("5_8x2bh")
+shader_parameter/shape_decals = true
+shader_parameter/shape_decals_height_scale = 5.554
+shader_parameter/texture_shape_decals_cxhy = ExtResource("8_2pdr5")
+shader_parameter/height_mapping = true
+shader_parameter/deep_parallax = true
+shader_parameter/heightmap_scale = 1.0
+shader_parameter/heightmap_min_layers = 8
+shader_parameter/heightmap_max_layers = 32
+shader_parameter/heightmap_flip = Vector2(1, 1)
 
 [sub_resource type="Shader" id="Shader_o4nkb"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's ORMMaterial3D.
@@ -278,6 +303,11 @@ mesh = SubResource("BoxMesh_kdf6u")
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.83524, 0, 0)
 material_override = ExtResource("3_836eb")
+mesh = SubResource("BoxMesh_kdf6u")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84461, 0.00137165, 0.000461906)
+material_override = SubResource("ShaderMaterial_clxf5")
 mesh = SubResource("BoxMesh_kdf6u")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
