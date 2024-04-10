@@ -1,0 +1,46 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://btvwpaj5teetu"]
+
+[ext_resource type="Shader" path="res://data/development/prototypes/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="1_k4duq"]
+[ext_resource type="Texture2D" uid="uid://bwyggh88xc1nj" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_cxhy.png" id="2_mieh5"]
+[ext_resource type="Texture2D" uid="uid://bvhg8a5nt2vv7" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_ormd.png" id="3_8lxd6"]
+[ext_resource type="Texture2D" uid="uid://cn51tgamwxthf" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_rgba.png" id="4_pj8qn"]
+[ext_resource type="Texture2D" uid="uid://c2g1ytxd4rw87" path="res://data/development/prototypes/enviro_ubershader/textures/fake_bevels_01_cxhy.png" id="5_pjdrj"]
+[ext_resource type="Texture2D" uid="uid://bkbnfrahrjo47" path="res://data/development/prototypes/enviro_ubershader/textures/shape_decal_atlas_01_normal.png" id="6_wrjs0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_k4duq")
+shader_parameter/texture_base_uv_channel = 0
+shader_parameter/texture_base_uv_scale = 1.0
+shader_parameter/texture_base_uv_offset = Vector2(0, 0)
+shader_parameter/texture_base_rgba = ExtResource("4_pj8qn")
+shader_parameter/texture_base_ormd = ExtResource("3_8lxd6")
+shader_parameter/texture_base_cxhy = ExtResource("2_mieh5")
+shader_parameter/albedo = Color(0.847059, 0.882353, 0.870588, 1)
+shader_parameter/alpha_blend = false
+shader_parameter/alpha_clip = false
+shader_parameter/alpha_clip_threshold = 0.5
+shader_parameter/roughness_min = 0.0
+shader_parameter/roughness_max = 1.0
+shader_parameter/metallic_min = 0.0
+shader_parameter/metallic_max = 1.0
+shader_parameter/occlusion_min = 0.0
+shader_parameter/occlusion_max = 1.0
+shader_parameter/emission_energy_min = 0.0
+shader_parameter/emission_energy_max = 0.0
+shader_parameter/height_scale = 1.0
+shader_parameter/height_offset = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/fake_bevels = true
+shader_parameter/fake_bevels_height_scale = 7.6e-07
+shader_parameter/texture_fake_bevels_uv_channel = 0
+shader_parameter/texture_fake_bevels_cxhy = ExtResource("5_pjdrj")
+shader_parameter/shape_decals = false
+shader_parameter/texture_shape_decals_uv_channel = 3
+shader_parameter/shape_decals_height_scale = 1.0
+shader_parameter/texture_shape_decals_cxhy = ExtResource("6_wrjs0")
+shader_parameter/height_mapping = false
+shader_parameter/deep_parallax = false
+shader_parameter/heightmap_min_layers = 8
+shader_parameter/heightmap_max_layers = 32
+shader_parameter/heightmap_flip = Vector2(1, 1)
