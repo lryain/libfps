@@ -1,5 +1,6 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+render_mode alpha_to_coverage_and_one, cull_back, diffuse_burley, specular_schlick_ggx;
 
 group_uniforms BaseMaterial.Textures;
 uniform int texture_base_uv_channel : hint_range(0,3) = 0;
@@ -14,9 +15,10 @@ group_uniforms BaseMaterial.Parameters;
 uniform vec4 albedo : source_color = vec4(1.0);
 
 uniform bool alpha_blend = false;
-
+uniform bool alpha_hash = true;
 uniform bool alpha_clip = false;
 uniform float alpha_clip_threshold : hint_range(0.0, 1.0) = 0.5;
+
 
 uniform float roughness_min : hint_range(0.0, 1.0) = 0.0;
 uniform float roughness_max : hint_range(0.0, 1.0) = 1.0;
@@ -39,15 +41,20 @@ uniform float normal_scale : hint_range(-16,16) = 1.0;
 //uniform sampler2D texture_heightmap : hint_default_black,filter_linear_mipmap,repeat_enable;
 group_uniforms;
 
-
-
-group_uniforms FakeBevels;
-uniform bool fake_bevels = false;
-uniform float fake_bevels_height_scale : hint_range(-16.0, 16.0, 0.001) = 1.0;
-uniform sampler2D texture_fake_bevels_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
-uniform int texture_fake_bevels_uv_channel : hint_range(0,3) = 2;
-//uniform int fake_bevels_uv_channel : hint_range(1, 6, 1);
+group_uniforms EdgeEffects;
+uniform bool edge_effects = false;
+uniform float edge_effects_height_scale : hint_range(-16.0, 16.0, 0.001) = 1.0;
+uniform sampler2D texture_edge_effects_cxhy : hint_default_white, filter_linear_mipmap_anisotropic,			repeat_enable;
+uniform int texture_edge_effects_uv_channel : hint_range(0,3) = 2;
+//uniform int edge_effects_uv_channel : hint_range(1, 6, 1);
 group_uniforms;
+
+group_uniforms ProceduralMasks;
+uniform sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
+//uniform float world_noise_uv_scale : hint_range(0.01, 8.0) = 1.0;
+uniform vec3 world_noise_uvw_offset = vec3(0.0);
+group_uniforms;
+
 
 group_uniforms ShapeDecals.Textures;
 uniform bool shape_decals = false;
@@ -70,7 +77,6 @@ varying vec2 UV4;
 varying vec4 C2;
 varying vec4 C3;
 varying vec4 IC;
-
 
 void vertex() {
 	UV3 = CUSTOM0.xy;
@@ -107,10 +113,10 @@ float sample_height_textures(vec2 uv) {
 	 sample_shape_decals_cxhy = texture(texture_shape_decals_cxhy, uv);
 	}
 
-	vec4 sample_fake_bevels_cxhy;
-	float fake_bevels_factor;
-	if (fake_bevels) {
-		sample_fake_bevels_cxhy = texture(texture_fake_bevels_cxhy, uv);
+	vec4 sample_edge_effects_cxhy;
+	float edge_effects_factor;
+	if (edge_effects) {
+		sample_edge_effects_cxhy = texture(texture_edge_effects_cxhy, uv);
 	}
 
 	float height = texture(texture_base_cxhy, uv)[2];
@@ -120,17 +126,16 @@ float sample_height_textures(vec2 uv) {
 		height = height - (sample_shape_decals_cxhy[2] * shape_decals_height_scale) * shape_decals_factor;
 	}
 
-	if (fake_bevels) { // this implementation does not branch on a per-fragment basis, only on a per instance one
-		fake_bevels_factor = float(sample_fake_bevels_cxhy[2] < 0.99);
-		height = height - (sample_fake_bevels_cxhy[2] * fake_bevels_height_scale) * fake_bevels_factor;
+	if (edge_effects) { // this implementation does not branch on a per-fragment basis, only on a per instance one
+		edge_effects_factor = float(sample_edge_effects_cxhy[2] < 0.99);
+		height = height - (sample_edge_effects_cxhy[2] * edge_effects_height_scale) * edge_effects_factor;
 	}
 
 	return height;
 }
 
-
-
 void fragment() {
+
 	vec2 uvs[4];
 
 	uvs[0] = UV;
@@ -192,54 +197,70 @@ void fragment() {
 	vec4 sample_shape_decals_cxhy;
 
 
-
 	if (shape_decals) {
 		sample_shape_decals_cxhy = texture(texture_shape_decals_cxhy, uvs[texture_shape_decals_uv_channel]);
 	}
 
-	vec4 sample_fake_bevels_cxhy;
-	if (fake_bevels) {
-		sample_fake_bevels_cxhy = texture(texture_fake_bevels_cxhy, uvs[texture_fake_bevels_uv_channel]);
+	vec4 sample_edge_effects_cxhy;
+	if (edge_effects) {
+		sample_edge_effects_cxhy = texture(texture_edge_effects_cxhy, uvs[texture_edge_effects_uv_channel]);
 	}
 	//EMISSION = pow(sample_cxhy.rrr, vec3(2.4));
 
+	vec3 uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; // local space to global space
+	uvw -= NODE_POSITION_WORLD; // correcting for object position
+	uvw += (MODEL_MATRIX * vec4(world_noise_uvw_offset, 1.0)).xyz; // applying offset
+	vec4 sample_world_noise = texture(world_noise, uvw);
 
 	// FINAL OUTPUTS
 
 	// BASE MATERIAL
 	ALBEDO = albedo.rgb * sample_rgba.rgb;
-	if (alpha_blend || alpha_clip) {
+
+	//ALPHA = -1.0;
+
+	//#ifdef alpha_blend
+	if (alpha_blend) {
 		ALPHA = albedo.a * sample_rgba.a;
 	}
 	if (alpha_clip) {
-		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold;// setting this value enabled alpha clip
+		ALPHA = albedo.a * sample_rgba.a;
 	}
+	//#endif
+	//}
+	if (alpha_hash) {
+		//ALPHA = albedo.a * sample_rgba.a * COLOR.a;
+		ALPHA_SCISSOR_THRESHOLD = 0.0;
+		ALPHA_HASH_SCALE = 1.0;
+		//ALPHA_TEXTURE_COORDINATE = vec2(0);
+		//ALPHA_ANTIALIASING_EDGE = 0.5;
+	}
+	//if (alpha_clip) {
+		//ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold;// setting this value enabled alpha clip
+	//}
 	//EMISSION = ALBEDO * vec3(sample_ormd[3]);
 
 	// very rough attempt at testing the vertex color masks
-	float rust = smoothstep(0, 1, COLOR.x - (COLOR.y * 0.5) + (COLOR.b * 0.5));
-	ALBEDO = (ALBEDO * (1.0 - rust)) + rust * vec3(0.5, 0.3, 0.1);
-	METALLIC = sample_ormd[2] - rust;
-	ROUGHNESS = sample_ormd[1] + rust;
-	AO = sample_ormd[0];
-	AO_LIGHT_AFFECT = 1.0;
+
+	METALLIC = sample_ormd[2];
+	ROUGHNESS = sample_ormd[1];
+	AO = sample_ormd[0] * COLOR.x;
+	//AO_LIGHT_AFFECT = 1.0;
 	//ALBEDO = COLOR.rgb; //vec3(UV3, 1); //vec3(0.18);0.125
 	//ROUGHNESS = 0.5;
 	//METALLIC = 0.0;
 	//ALPHA_ANTIALIASING_EDGE
 
-
 	float CURVATURE = sample_cxhy[0] * 2.0 - 1.0; // negative is cavity, positive is edge
-
 
 	if (shape_decals) {
 		CURVATURE += sample_shape_decals_cxhy[0] * 2.0 - 1.0;
 		AO *= min(sample_shape_decals_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 
-	if (fake_bevels) {
-		CURVATURE += sample_fake_bevels_cxhy[0] * 2.0 - 1.0;
-		//aAO *= min(sample_fake_bevels_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
+	if (edge_effects) {
+		CURVATURE += sample_edge_effects_cxhy[0] * 2.0 - 1.0;
+		//aAO *= min(sample_edge_effects_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
 	vec3 normal_map;
 	vec3 nor_base = vec3(1.0 - sample_cxhy[1], sample_cxhy[3], 1.0);
@@ -254,8 +275,8 @@ void fragment() {
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
 
-	if (fake_bevels) {
-		nor_overlay = vec3(1.0 - sample_fake_bevels_cxhy[1], sample_fake_bevels_cxhy[3], 1.0);
+	if (edge_effects) {
+		nor_overlay = vec3(1.0 - sample_edge_effects_cxhy[1], sample_edge_effects_cxhy[3], 1.0);
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
 
@@ -265,11 +286,61 @@ void fragment() {
 	NORMAL_MAP = normal_map;
 
 	NORMAL_MAP_DEPTH = normal_scale;
+
+	float MASK_EDGE = 0.0;
+	float MASK_DIRT = 0.0;
+	float MASK_DUST = 0.0;
+	float MASK_RUST = 0.0;
+	float MASK_WEAR = 0.0;
+
+	vec3 preview = vec3(0);
+	bool do_preview = false;
+	// EDGE MASK
+
+	// base_material curvature
+	MASK_EDGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
+	// vcolor curvature
+	MASK_EDGE += pow(clamp(0.0, 1.0, COLOR[1] -0.5), 3);
+	// vcolor AO
+	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), 1);
+
+	// bevel atlas curvature
+	if (edge_effects) {
+		MASK_EDGE += clamp(0.0, 1.0, sample_edge_effects_cxhy[0] * 2.0 - 1.0);
+	}
+
+	// random noise
+	MASK_EDGE *= mix(1.0, sample_world_noise[0], 0.75);
+
+	//MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
+	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
+
+	preview = vec3(MASK_EDGE);
+	//do_preview = true;
+
+	if (do_preview) {
+		ALBEDO = vec3(0);
+		SPECULAR = 0.0;
+		AO = 0.0;
+		IRRADIANCE = vec4(0.0);
+		RADIANCE = vec4(0.0);
+		NORMAL_MAP_DEPTH = 0.0;
+		ROUGHNESS = 1.0;
+		METALLIC = 1.0;
+		ALPHA = 1.0;
+		EMISSION = preview;
+	}
+
+	// APPLYING MASK-BASED EFFECTS
+
+	// EDGE WEAR
+	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + pow(MASK_EDGE, 0.5));
+
+	// DIRT
+	//DIRT_MASK
 }
 
 //void light() {
 	// Called for every pixel for every light affecting the material.
 	// Uncomment to replace the default light processing function with this one.
 //}
-
-

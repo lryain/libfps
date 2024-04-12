@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2g1ytxd4rw87"
-path.bptc="res://.godot/imported/fake_bevels_01_cxhy.png-5f1bb6bc764a680ba3c6fee02a3d1dfb.bptc.ctex"
+uid="uid://btkuya0kahjok"
+path.bptc="res://.godot/imported/edge_effects_01_cxhy.png-aa20361f099b2f4f834a0798ffd8dee7.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://data/development/prototypes/enviro_ubershader/textures/fake_bevels_01_cxhy.png"
-dest_files=["res://.godot/imported/fake_bevels_01_cxhy.png-5f1bb6bc764a680ba3c6fee02a3d1dfb.bptc.ctex"]
+source_file="res://data/development/prototypes/enviro_ubershader/textures/edge_effects_01_cxhy.png"
+dest_files=["res://.godot/imported/edge_effects_01_cxhy.png-aa20361f099b2f4f834a0798ffd8dee7.bptc.ctex"]
 
 [params]
 

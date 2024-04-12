@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://bn2otl3ana1gg"]
+[gd_scene load_steps=45 format=3 uid="uid://bn2otl3ana1gg"]
 
 [ext_resource type="Material" uid="uid://cqeo525ll7b4n" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01.tres" id="1_15pc4"]
 [ext_resource type="Material" uid="uid://b4lv4plq8e5tf" path="res://data/development/prototypes/enviro_ubershader/materials/material3.tres" id="2_p7yva"]
@@ -16,7 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://dbxgepbvso3us" path="res://data/development/prototypes/enviro_ubershader/textures/shape_decal_atlas_01_CXHY.png" id="8_2pdr5"]
 [ext_resource type="Texture2D" uid="uid://bscpkbum1eqei" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_orm.png" id="8_rtxnw"]
 [ext_resource type="Material" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_algae_01.tres" id="9_lupoh"]
+[ext_resource type="Texture2D" uid="uid://dyq5bvovdqkup" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_cxhy.png" id="9_q3ta2"]
 [ext_resource type="Material" path="res://data/development/prototypes/enviro_ubershader/textures/overlay_paint_01.tres" id="10_dbxhs"]
+[ext_resource type="Texture2D" uid="uid://blal6wcaen2xm" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_ormd.png" id="10_dqocd"]
+[ext_resource type="Texture2D" uid="uid://8udbbxge0egf" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_rgba.png" id="11_y0wsy"]
 [ext_resource type="Shader" uid="uid://dxonrix6ekdjy" path="res://data/development/prototypes/enviro_ubershader/shaders/accessing_all_uv_channels.tres" id="13_h0qrr"]
 [ext_resource type="PackedScene" uid="uid://x28i6mb0hxus" path="res://data/development/prototypes/enviro_ubershader/models/crate_01.gltf" id="19_0bnex"]
 [ext_resource type="Material" uid="uid://btvwpaj5teetu" path="res://data/development/prototypes/enviro_ubershader/materials/crate_01.tres" id="21_ydutw"]
@@ -36,6 +39,7 @@ shader_parameter/texture_base_ormd = ExtResource("6_3m3f6")
 shader_parameter/texture_base_cxhy = ExtResource("5_8x2bh")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/alpha_blend = false
+shader_parameter/alpha_hash = false
 shader_parameter/alpha_clip = false
 shader_parameter/alpha_clip_threshold = 0.5
 shader_parameter/roughness_min = 0.0
@@ -49,9 +53,49 @@ shader_parameter/emission_energy_max = 0.0
 shader_parameter/height_scale = 1.0
 shader_parameter/height_offset = 0.0
 shader_parameter/normal_scale = 3.742
-shader_parameter/fake_bevels = false
-shader_parameter/fake_bevels_height_scale = 1.0
-shader_parameter/texture_fake_bevels_uv_channel = 3
+shader_parameter/edge_effects = false
+shader_parameter/edge_effects_height_scale = 1.0
+shader_parameter/texture_edge_effects_uv_channel = 2
+shader_parameter/world_noise_uvw_offset = Vector3(0, 0, 0)
+shader_parameter/shape_decals = true
+shader_parameter/texture_shape_decals_uv_channel = 4
+shader_parameter/shape_decals_height_scale = 5.554
+shader_parameter/texture_shape_decals_cxhy = ExtResource("8_2pdr5")
+shader_parameter/height_mapping = true
+shader_parameter/deep_parallax = true
+shader_parameter/heightmap_min_layers = 8
+shader_parameter/heightmap_max_layers = 32
+shader_parameter/heightmap_flip = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fkrei"]
+render_priority = 0
+shader = ExtResource("4_81chr")
+shader_parameter/texture_base_uv_channel = 1
+shader_parameter/texture_base_uv_scale = 1.0
+shader_parameter/texture_base_uv_offset = Vector2(0, 0)
+shader_parameter/texture_base_rgba = ExtResource("11_y0wsy")
+shader_parameter/texture_base_ormd = ExtResource("10_dqocd")
+shader_parameter/texture_base_cxhy = ExtResource("9_q3ta2")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/alpha_blend = false
+shader_parameter/alpha_hash = false
+shader_parameter/alpha_clip = false
+shader_parameter/alpha_clip_threshold = 0.5
+shader_parameter/roughness_min = 0.0
+shader_parameter/roughness_max = 0.0
+shader_parameter/metallic_min = 0.0
+shader_parameter/metallic_max = 1.0
+shader_parameter/occlusion_min = 0.0
+shader_parameter/occlusion_max = 1.0
+shader_parameter/emission_energy_min = 0.0
+shader_parameter/emission_energy_max = 0.0
+shader_parameter/height_scale = 1.0
+shader_parameter/height_offset = 0.0
+shader_parameter/normal_scale = 3.742
+shader_parameter/edge_effects = false
+shader_parameter/edge_effects_height_scale = 1.0
+shader_parameter/texture_edge_effects_uv_channel = 2
+shader_parameter/world_noise_uvw_offset = Vector3(0, 0, 0)
 shader_parameter/shape_decals = true
 shader_parameter/texture_shape_decals_uv_channel = 4
 shader_parameter/shape_decals_height_scale = 5.554
@@ -331,6 +375,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84461, 0.00137165, 0.00046
 material_override = SubResource("ShaderMaterial_clxf5")
 mesh = SubResource("BoxMesh_kdf6u")
 
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84461, 0.00137165, -3.12555)
+material_override = SubResource("ShaderMaterial_fkrei")
+mesh = SubResource("BoxMesh_kdf6u")
+
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.11461, 0.0239545, -0.0946405)
 material_override = ExtResource("4_r4403")
@@ -401,17 +450,21 @@ enable_shadows = true
 ambient_mode = 0
 
 [node name="crate_01" parent="." instance=ExtResource("19_0bnex")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.98969, 0, -0.36122)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.54811, 0, -0.579183)
 
 [node name="crate_01_LOD0  " parent="crate_01" index="1"]
 transform = Transform3D(0.999996, -0.00228686, 0.00154282, 0.00228313, 0.999995, 0.0023972, -0.00154833, -0.00239365, 0.999996, 0, 0, 0)
 material_override = ExtResource("21_ydutw")
+visibility_range_end = 10.0
+visibility_range_fade_mode = 0
 
 [node name="CollisionShape3D" parent="crate_01/crate_01_LOD0  /StaticBody3D" index="0"]
 transform = Transform3D(1, 1.12095e-10, -1.16415e-10, 2.72848e-12, 1, 0, -1.16415e-10, 0, 1, 0, 0, 0)
 
 [node name="crate_01_LOD1" parent="crate_01" index="2"]
 material_override = ExtResource("21_ydutw")
+visibility_range_begin = 10.0
+visibility_range_fade_mode = 0
 
 [node name="crate_01_LOD2" parent="crate_01" index="3"]
 transform = Transform3D(0.999996, 0.00290059, -0.000694246, -0.00290051, 0.999996, 0.000110034, 0.000694563, -0.000108012, 1, 0, 0, 0)

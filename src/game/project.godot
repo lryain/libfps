@@ -165,3 +165,18 @@ occlusion_culling/use_occlusion_culling=true
 vrs/texture="res://data/game/textures/variable_rate_shading_texture_example.webp"
 lights_and_shadows/positional_shadow/atlas_size=8192
 lights_and_shadows/positional_shadow/atlas_16_bits=false
+
+[filesystem]
+
+import/fbx/enabled=false
+
+[importer_defaults]
+
+texture={
+"compress/high_quality": true,
+"compress/mode": 2,
+"mipmaps/generate": true
+}
+scene={
+"import_script/path": "res://system/assets/liblast_scene_importer.gd"
+}
