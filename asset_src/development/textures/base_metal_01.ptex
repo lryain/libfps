@@ -175,12 +175,6 @@
 			"to_port": 2
 		},
 		{
-			"from": "uniform_greyscale_5",
-			"from_port": 0,
-			"to": "combine",
-			"to_port": 3
-		},
-		{
 			"from": "blend2",
 			"from_port": 0,
 			"to": "remap_2",
@@ -215,11 +209,47 @@
 			"from_port": 2,
 			"to": "combine_2",
 			"to_port": 2
+		},
+		{
+			"from": "blend2",
+			"from_port": 0,
+			"to": "blend2_2",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_2",
+			"from_port": 0,
+			"to": "brightness_contrast_2",
+			"to_port": 0
+		},
+		{
+			"from": "graph_2",
+			"from_port": 0,
+			"to": "blend2_2",
+			"to_port": 1
+		},
+		{
+			"from": "blend2_2",
+			"from_port": 0,
+			"to": "tones",
+			"to_port": 0
+		},
+		{
+			"from": "tones",
+			"from_port": 0,
+			"to": "graph_3",
+			"to_port": 0
+		},
+		{
+			"from": "graph_3",
+			"from_port": 0,
+			"to": "combine",
+			"to_port": 3
 		}
 	],
 	"label": "Graph",
 	"longdesc": "",
-	"name": "@@1185",
+	"name": "1185",
 	"node_position": {
 		"x": 0,
 		"y": 0
@@ -1190,8 +1220,8 @@
 			"longdesc": "",
 			"name": "graph_26",
 			"node_position": {
-				"x": 68.385254,
-				"y": -119.181519
+				"x": 217.690826,
+				"y": -96.264854
 			},
 			"nodes": [
 				{
@@ -2977,6 +3007,718 @@
 			},
 			"seed_int": 0,
 			"type": "decompose"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_2",
+			"node_position": {
+				"x": -897.393921,
+				"y": 447.499115
+			},
+			"parameters": {
+				"amount1": 0.18,
+				"blend_type1": 4
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "brightness_contrast_2",
+			"node_position": {
+				"x": -640.62854,
+				"y": 584.266968
+			},
+			"parameters": {
+				"brightness": 0.84,
+				"contrast": 2.5
+			},
+			"seed_int": 0,
+			"type": "brightness_contrast"
+		},
+		{
+			"connections": [
+				{
+					"from": "perlin",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 0
+				},
+				{
+					"from": "perlin_2",
+					"from_port": 0,
+					"to": "warp",
+					"to_port": 1
+				},
+				{
+					"from": "warp",
+					"from_port": 0,
+					"to": "math",
+					"to_port": 0
+				},
+				{
+					"from": "math",
+					"from_port": 0,
+					"to": "tones_map",
+					"to_port": 0
+				},
+				{
+					"from": "tones_map",
+					"from_port": 0,
+					"to": "blend",
+					"to_port": 1
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "tones_map_2",
+					"to_port": 0
+				},
+				{
+					"from": "tones_map_2",
+					"from_port": 0,
+					"to": "blend",
+					"to_port": 0
+				},
+				{
+					"from": "perlin_4",
+					"from_port": 0,
+					"to": "warp_2",
+					"to_port": 1
+				},
+				{
+					"from": "perlin_3",
+					"from_port": 0,
+					"to": "warp_2",
+					"to_port": 0
+				},
+				{
+					"from": "warp_2",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "perlin_5",
+					"from_port": 0,
+					"to": "warp_3",
+					"to_port": 0
+				},
+				{
+					"from": "perlin_6",
+					"from_port": 0,
+					"to": "warp_3",
+					"to_port": 1
+				},
+				{
+					"from": "warp_3",
+					"from_port": 0,
+					"to": "math_3",
+					"to_port": 0
+				},
+				{
+					"from": "math_3",
+					"from_port": 0,
+					"to": "tones_map_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend",
+					"from_port": 0,
+					"to": "blend_2",
+					"to_port": 0
+				},
+				{
+					"from": "tones_map_3",
+					"from_port": 0,
+					"to": "blend_2",
+					"to_port": 1
+				},
+				{
+					"from": "blend_2",
+					"from_port": 0,
+					"to": "brightness_contrast",
+					"to_port": 0
+				},
+				{
+					"from": "brightness_contrast",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Grunge (unfa)",
+			"longdesc": "",
+			"name": "graph_2",
+			"node_position": {
+				"x": -1419.638916,
+				"y": 724.912109
+			},
+			"nodes": [
+				{
+					"name": "perlin",
+					"node_position": {
+						"x": -813.879944,
+						"y": -931.813354
+					},
+					"parameters": {
+						"iterations": 4,
+						"persistence": 0.5,
+						"scale_x": 16,
+						"scale_y": 16
+					},
+					"seed_int": 0,
+					"type": "perlin"
+				},
+				{
+					"name": "perlin_2",
+					"node_position": {
+						"x": -816.880005,
+						"y": -765.813354
+					},
+					"parameters": {
+						"iterations": 7,
+						"persistence": 0.95,
+						"scale_x": 16,
+						"scale_y": 16
+					},
+					"seed_int": 2880070400,
+					"type": "perlin"
+				},
+				{
+					"name": "warp",
+					"node_position": {
+						"x": -465.296631,
+						"y": -810.507751
+					},
+					"parameters": {
+						"amount": 0.67,
+						"eps": 0.1,
+						"mode": 0
+					},
+					"seed_int": 0,
+					"type": "warp"
+				},
+				{
+					"name": "perlin_3",
+					"node_position": {
+						"x": -831.298157,
+						"y": -1460.866699
+					},
+					"parameters": {
+						"iterations": 4,
+						"persistence": 0.85,
+						"scale_x": 32,
+						"scale_y": 32
+					},
+					"seed_int": 3010157894,
+					"type": "perlin"
+				},
+				{
+					"name": "warp_2",
+					"node_position": {
+						"x": -434.298096,
+						"y": -1239.866821
+					},
+					"parameters": {
+						"amount": 0.64,
+						"eps": 0.1,
+						"mode": 0
+					},
+					"seed_int": 0,
+					"type": "warp"
+				},
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": -188.738159,
+						"y": -1061.803467
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 4,
+						"op": 17
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "math",
+					"node_position": {
+						"x": -225.738159,
+						"y": -824.803528
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 7,
+						"op": 17
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tones_map_2",
+					"node_position": {
+						"x": 59.761841,
+						"y": -1048.803467
+					},
+					"parameters": {
+						"in_max": 1,
+						"in_min": -1,
+						"out_max": 1,
+						"out_min": 0
+					},
+					"seed_int": 0,
+					"type": "tones_map"
+				},
+				{
+					"name": "perlin_4",
+					"node_position": {
+						"x": -860.072449,
+						"y": -1259.425049
+					},
+					"parameters": {
+						"iterations": 10,
+						"persistence": 0.75,
+						"scale_x": 1,
+						"scale_y": 1
+					},
+					"seed_int": 3424416080,
+					"type": "perlin"
+				},
+				{
+					"name": "tones_map",
+					"node_position": {
+						"x": 52.261837,
+						"y": -812.803467
+					},
+					"parameters": {
+						"in_max": 1,
+						"in_min": -1,
+						"out_max": 1,
+						"out_min": 0
+					},
+					"seed_int": 0,
+					"type": "tones_map"
+				},
+				{
+					"name": "perlin_5",
+					"node_position": {
+						"x": -794.439331,
+						"y": -550.388062
+					},
+					"parameters": {
+						"iterations": 4,
+						"persistence": 0.5,
+						"scale_x": 16,
+						"scale_y": 16
+					},
+					"seed_int": 2348638441,
+					"type": "perlin"
+				},
+				{
+					"name": "perlin_6",
+					"node_position": {
+						"x": -797.439392,
+						"y": -384.387939
+					},
+					"parameters": {
+						"iterations": 10,
+						"persistence": 0.95,
+						"scale_x": 4,
+						"scale_y": 4
+					},
+					"seed_int": 147737808,
+					"type": "perlin"
+				},
+				{
+					"name": "warp_3",
+					"node_position": {
+						"x": -445.856018,
+						"y": -429.082367
+					},
+					"parameters": {
+						"amount": 0.67,
+						"eps": 0.1,
+						"mode": 0
+					},
+					"seed_int": 0,
+					"type": "warp"
+				},
+				{
+					"name": "math_3",
+					"node_position": {
+						"x": -216.439514,
+						"y": -443.378113
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 3,
+						"op": 17
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "tones_map_3",
+					"node_position": {
+						"x": 166.184677,
+						"y": -354.378052
+					},
+					"parameters": {
+						"in_max": 1,
+						"in_min": -1,
+						"out_max": 1,
+						"out_min": 0
+					},
+					"seed_int": 0,
+					"type": "tones_map"
+				},
+				{
+					"name": "blend",
+					"node_position": {
+						"x": 463.709045,
+						"y": -761.743286
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 9
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_2",
+					"node_position": {
+						"x": 819.124268,
+						"y": -584.147461
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 10
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -1360.07251,
+						"y": -807.2948
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1363.279419,
+						"y": -615.435242
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "Output",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 805.666504,
+						"y": -958.826477
+					},
+					"parameters": {
+						"param0": 4,
+						"param1": 7,
+						"param2": 3,
+						"param3": -0.41,
+						"param4": 1.68
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Fold1",
+							"linked_widgets": [
+								{
+									"node": "math_2",
+									"widget": "default_in2"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fold2",
+							"linked_widgets": [
+								{
+									"node": "math",
+									"widget": "default_in2"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fold3",
+							"linked_widgets": [
+								{
+									"node": "math_3",
+									"widget": "default_in2"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Brightness",
+							"linked_widgets": [
+								{
+									"node": "brightness_contrast",
+									"widget": "brightness"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Contrast",
+							"linked_widgets": [
+								{
+									"node": "brightness_contrast",
+									"widget": "contrast"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "brightness_contrast",
+					"node_position": {
+						"x": 1091.729004,
+						"y": -577.164551
+					},
+					"parameters": {
+						"brightness": -0.41,
+						"contrast": 1.68
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				}
+			],
+			"parameters": {
+				"param0": 4,
+				"param1": 7,
+				"param2": 3,
+				"param3": -0.41,
+				"param4": 1.68
+			},
+			"seed_int": 2530097920,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "tones",
+			"node_position": {
+				"x": -592.010925,
+				"y": 278.087372
+			},
+			"parameters": {
+				"in_max": {
+					"a": 1,
+					"b": 0.464567,
+					"g": 0.464567,
+					"r": 0.464567,
+					"type": "Color"
+				},
+				"in_mid": {
+					"a": 0.5,
+					"b": 0.322835,
+					"g": 0.322835,
+					"r": 0.322835,
+					"type": "Color"
+				},
+				"in_min": {
+					"a": 0,
+					"b": 0.141732,
+					"g": 0.141732,
+					"r": 0.141732,
+					"type": "Color"
+				},
+				"out_max": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"out_min": {
+					"a": 0,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				}
+			},
+			"seed_int": 0,
+			"type": "tones"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "math_3",
+					"to_port": 0
+				},
+				{
+					"from": "math_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Clamp",
+			"longdesc": "",
+			"name": "graph_3",
+			"node_position": {
+				"x": -341.40863,
+				"y": 283.683075
+			},
+			"nodes": [
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": 2875.792969,
+						"y": -184
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 1,
+						"op": 13
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "math_3",
+					"node_position": {
+						"x": 3105.792969,
+						"y": -189
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": "1.0 / 256.0",
+						"op": 14
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 2891.192871,
+						"y": -392.960052
+					},
+					"parameters": {
+						"param0": 1,
+						"param1": "1.0 / 256.0"
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Max",
+							"linked_widgets": [
+								{
+									"node": "math_2",
+									"widget": "default_in2"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Min",
+							"linked_widgets": [
+								{
+									"node": "math_3",
+									"widget": "default_in2"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 2375.792969,
+						"y": -255.320023
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "port0",
+							"type": "rgba"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 3405.792969,
+						"y": -255.320023
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "port0",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				}
+			],
+			"parameters": {
+				"param0": 1,
+				"param1": "1.0 / 256.0"
+			},
+			"seed_int": 0,
+			"shortdesc": "Clamp (unfa)",
+			"type": "graph"
 		}
 	],
 	"parameters": {

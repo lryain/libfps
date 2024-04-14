@@ -1,63 +1,7 @@
-[gd_resource type="ShaderMaterial" load_steps=9 format=3 uid="uid://btvwpaj5teetu"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://btvwpaj5teetu"]
 
 [ext_resource type="Shader" path="res://data/development/prototypes/enviro_ubershader/shaders/ubershader_enviro.gdshader" id="1_k4duq"]
-[ext_resource type="Texture2D" uid="uid://bwyggh88xc1nj" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_cxhy.png" id="2_mieh5"]
-[ext_resource type="Texture2D" uid="uid://bvhg8a5nt2vv7" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_ormd.png" id="3_8lxd6"]
-[ext_resource type="Texture2D" uid="uid://cn51tgamwxthf" path="res://data/development/prototypes/enviro_ubershader/textures/base_metal_01_rgba.png" id="4_pj8qn"]
-[ext_resource type="Texture2D" uid="uid://btkuya0kahjok" path="res://data/development/prototypes/enviro_ubershader/textures/edge_effects_01_cxhy.png" id="5_uk0j2"]
-[ext_resource type="Texture2D" uid="uid://bkbnfrahrjo47" path="res://data/development/prototypes/enviro_ubershader/textures/shape_decal_atlas_01_normal.png" id="6_wrjs0"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1fome"]
-seed = -1
-frequency = 0.1776
-fractal_lacunarity = 5.0
-fractal_gain = 0.9
-fractal_weighted_strength = 0.21
-domain_warp_enabled = true
-domain_warp_amplitude = 10.0
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_3as74"]
-seamless = true
-seamless_blend_skirt = 0.237
-noise = SubResource("FastNoiseLite_1fome")
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_k4duq")
-shader_parameter/texture_base_uv_channel = 2
-shader_parameter/texture_base_uv_scale = 1.0
-shader_parameter/texture_base_uv_offset = Vector2(0, 0)
-shader_parameter/texture_base_rgba = ExtResource("4_pj8qn")
-shader_parameter/texture_base_ormd = ExtResource("3_8lxd6")
-shader_parameter/texture_base_cxhy = ExtResource("2_mieh5")
-shader_parameter/albedo = Color(0.847059, 0.882353, 0.870588, 1)
-shader_parameter/alpha_blend = false
-shader_parameter/alpha_hash = true
-shader_parameter/alpha_clip = false
-shader_parameter/alpha_clip_threshold = 0.5
-shader_parameter/roughness_min = 0.0
-shader_parameter/roughness_max = 1.0
-shader_parameter/metallic_min = 0.0
-shader_parameter/metallic_max = 1.0
-shader_parameter/occlusion_min = 0.0
-shader_parameter/occlusion_max = 1.0
-shader_parameter/emission_energy_min = 0.0
-shader_parameter/emission_energy_max = 0.0
-shader_parameter/height_scale = 1.0
-shader_parameter/height_offset = 0.0
-shader_parameter/normal_scale = 1.0
-shader_parameter/edge_effects = true
-shader_parameter/edge_effects_height_scale = 1.0
-shader_parameter/texture_edge_effects_uv_channel = 0
-shader_parameter/texture_edge_effects_cxhy = ExtResource("5_uk0j2")
-shader_parameter/world_noise_uvw_offset = Vector3(0, 0, 0)
-shader_parameter/world_noise = SubResource("NoiseTexture3D_3as74")
-shader_parameter/shape_decals = false
-shader_parameter/texture_shape_decals_uv_channel = 3
-shader_parameter/shape_decals_height_scale = 1.0
-shader_parameter/texture_shape_decals_cxhy = ExtResource("6_wrjs0")
-shader_parameter/height_mapping = false
-shader_parameter/deep_parallax = true
-shader_parameter/heightmap_min_layers = 8
-shader_parameter/heightmap_max_layers = 32
-shader_parameter/heightmap_flip = Vector2(1, 1)

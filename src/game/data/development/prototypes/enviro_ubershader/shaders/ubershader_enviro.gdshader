@@ -1,6 +1,5 @@
 shader_type spatial;
-
-render_mode alpha_to_coverage_and_one, cull_back, diffuse_burley, specular_schlick_ggx;
+render_mode blend_mix, alpha_to_coverage_and_one, cull_back, diffuse_burley, specular_schlick_ggx;
 
 group_uniforms BaseMaterial.Textures;
 uniform int texture_base_uv_channel : hint_range(0,3) = 0;
@@ -15,7 +14,7 @@ group_uniforms BaseMaterial.Parameters;
 uniform vec4 albedo : source_color = vec4(1.0);
 
 uniform bool alpha_blend = false;
-uniform bool alpha_hash = true;
+uniform bool alpha_hash = false;
 uniform bool alpha_clip = false;
 uniform float alpha_clip_threshold : hint_range(0.0, 1.0) = 0.5;
 
@@ -50,11 +49,65 @@ uniform int texture_edge_effects_uv_channel : hint_range(0,3) = 2;
 group_uniforms;
 
 group_uniforms ProceduralMasks;
-uniform sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
-//uniform float world_noise_uv_scale : hint_range(0.01, 8.0) = 1.0;
-uniform vec3 world_noise_uvw_offset = vec3(0.0);
+group_uniforms ProceduralMasks.WorldNoise;
+global uniform sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
+//uniform float texture_world_noise_uv_scale : hint_range(0.01, 8.0) = 1.0;
+instance uniform vec3 texture_world_noise_uvw_offset = vec3(0.0);
 group_uniforms;
 
+group_uniforms UdimVariants;
+uniform bool udim_variants = false;
+uniform int udim_variants_uv_channel : hint_range(0,3) = 1;
+uniform ivec2 udim_variants_direction = ivec2(1,0);
+
+group_uniforms UdimVariants.Variant1;
+uniform vec3  		  udim_variant_1_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_1_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_1_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_1_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant2;
+uniform vec3  		  udim_variant_2_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_2_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_2_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_2_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant3;
+uniform vec3 		  udim_variant_3_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_3_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_3_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_3_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant4;
+uniform vec3  		  udim_variant_4_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_4_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_4_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_4_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant5;
+uniform vec3  		  udim_variant_5_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_5_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_5_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_5_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant6;
+uniform vec3  		  udim_variant_6_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_6_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_6_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_6_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant7;
+uniform vec3  		  udim_variant_7_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_7_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_7_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_7_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
+group_uniforms UdimVariants.Variant8;
+uniform vec3  		  udim_variant_8_base_color_override : source_color = vec3(1.0);
+uniform float		  udim_variant_8_roughness_power : hint_range(0,4) = 1.0;
+uniform float		  udim_variant_8_metallic_override : hint_range(0,1) = 1.0;
+uniform float		  udim_variant_8_normal_map_strength_override : hint_range(0,4) = 1.0;
+group_uniforms;
 
 group_uniforms ShapeDecals.Textures;
 uniform bool shape_decals = false;
@@ -77,6 +130,7 @@ varying vec2 UV4;
 varying vec4 C2;
 varying vec4 C3;
 varying vec4 IC;
+
 
 void vertex() {
 	UV3 = CUSTOM0.xy;
@@ -134,8 +188,14 @@ float sample_height_textures(vec2 uv) {
 	return height;
 }
 
-void fragment() {
 
+// Remaps a normalized value to a new min-max range (and clips)
+float remap(float x, float min_, float max_) {
+	return fma(x, max_ - min_, min_);
+}
+
+
+void fragment() {
 	vec2 uvs[4];
 
 	uvs[0] = UV;
@@ -207,9 +267,11 @@ void fragment() {
 	}
 	//EMISSION = pow(sample_cxhy.rrr, vec3(2.4));
 
+	float world_noise_scale = 1.0;
+
 	vec3 uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; // local space to global space
 	uvw -= NODE_POSITION_WORLD; // correcting for object position
-	uvw += (MODEL_MATRIX * vec4(world_noise_uvw_offset, 1.0)).xyz; // applying offset
+	uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 1.0)).xyz; // applying offset
 	vec4 sample_world_noise = texture(world_noise, uvw);
 
 	// FINAL OUTPUTS
@@ -235,16 +297,87 @@ void fragment() {
 		//ALPHA_TEXTURE_COORDINATE = vec2(0);
 		//ALPHA_ANTIALIASING_EDGE = 0.5;
 	}
-	//if (alpha_clip) {
-		//ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold;// setting this value enabled alpha clip
-	//}
+	if (alpha_clip) {
+		ALPHA_SCISSOR_THRESHOLD = alpha_clip_threshold;// setting this value enabled alpha clip
+	}
 	//EMISSION = ALBEDO * vec3(sample_ormd[3]);
 
 	// very rough attempt at testing the vertex color masks
 
-	METALLIC = sample_ormd[2];
-	ROUGHNESS = sample_ormd[1];
-	AO = sample_ormd[0] * COLOR.x;
+	METALLIC = remap(sample_ormd[2], metallic_min, metallic_max);
+	ROUGHNESS = remap(sample_ormd[1], roughness_min, roughness_max);
+	AO = remap(sample_ormd[0] * COLOR.x, occlusion_min, occlusion_max);
+
+	vec3 normal_map;
+	vec3 nor_base = vec3(1.0 - sample_cxhy[1], sample_cxhy[3], 1.0);
+	//vec3 nor_base = vec3(0.5, 0.5, 1.0);.
+
+	normal_map = nor_base;
+
+	NORMAL_MAP = normal_map;
+	NORMAL_MAP_DEPTH = normal_scale;
+
+	// Applying UDIM variants
+	if (udim_variants) {
+		vec3  				udim_variants_base_color_override[9];
+		float					udim_variants_roughness_power[9];
+		float				udim_variants_metallic_override[9];
+		float	 udim_variants_normal_map_strength_override[9];
+
+					udim_variants_base_color_override[0] = ALBEDO;
+						udim_variants_roughness_power[0] = 1.0;
+					udim_variants_metallic_override[0] = METALLIC;
+		 udim_variants_normal_map_strength_override[0] = NORMAL_MAP_DEPTH;
+
+					udim_variants_base_color_override[1] = udim_variant_1_base_color_override;
+						udim_variants_roughness_power[1] = udim_variant_1_roughness_power;
+					udim_variants_metallic_override[1] = udim_variant_1_metallic_override;
+		 udim_variants_normal_map_strength_override[1] = udim_variant_1_normal_map_strength_override;
+
+					udim_variants_base_color_override[2] = udim_variant_2_base_color_override;
+						udim_variants_roughness_power[2] = udim_variant_2_roughness_power;
+					udim_variants_metallic_override[2] = udim_variant_2_metallic_override;
+		 udim_variants_normal_map_strength_override[2] = udim_variant_2_normal_map_strength_override;
+
+					udim_variants_base_color_override[3] = udim_variant_3_base_color_override;
+						udim_variants_roughness_power[3] = udim_variant_3_roughness_power;
+					udim_variants_metallic_override[3] = udim_variant_3_metallic_override;
+		 udim_variants_normal_map_strength_override[3] = udim_variant_3_normal_map_strength_override;
+
+					udim_variants_base_color_override[4] = udim_variant_4_base_color_override;
+						udim_variants_roughness_power[4] = udim_variant_4_roughness_power;
+					udim_variants_metallic_override[4] = udim_variant_4_metallic_override;
+		 udim_variants_normal_map_strength_override[4] = udim_variant_4_normal_map_strength_override;
+
+					udim_variants_base_color_override[5] = udim_variant_5_base_color_override;
+						udim_variants_roughness_power[5] = udim_variant_5_roughness_power;
+					udim_variants_metallic_override[5] = udim_variant_5_metallic_override;
+		 udim_variants_normal_map_strength_override[5] = udim_variant_5_normal_map_strength_override;
+
+					udim_variants_base_color_override[6] = udim_variant_6_base_color_override;
+						udim_variants_roughness_power[6] = udim_variant_6_roughness_power;
+					udim_variants_metallic_override[6] = udim_variant_6_metallic_override;
+		 udim_variants_normal_map_strength_override[6] = udim_variant_6_normal_map_strength_override;
+
+					udim_variants_base_color_override[7] = udim_variant_7_base_color_override;
+						udim_variants_roughness_power[7] = udim_variant_7_roughness_power;
+					udim_variants_metallic_override[7] = udim_variant_7_metallic_override;
+		 udim_variants_normal_map_strength_override[7] = udim_variant_7_normal_map_strength_override;
+
+					udim_variants_base_color_override[8] = udim_variant_8_base_color_override;
+						udim_variants_roughness_power[8] = udim_variant_8_roughness_power;
+					udim_variants_metallic_override[8] = udim_variant_8_metallic_override;
+		 udim_variants_normal_map_strength_override[8] = udim_variant_8_normal_map_strength_override;
+
+		vec2 udim_uv = uvs[udim_variants_uv_channel];
+		int udim = int(ceil(length(udim_uv * vec2(udim_variants_direction)) / 1.0)) - 1;
+
+		ALBEDO = udim_variants_base_color_override[udim];
+		ROUGHNESS = pow(ROUGHNESS, udim_variants_roughness_power[udim]);
+		METALLIC *= udim_variants_metallic_override[udim];
+		NORMAL_MAP_DEPTH *= udim_variants_normal_map_strength_override[udim];
+	}
+
 	//AO_LIGHT_AFFECT = 1.0;
 	//ALBEDO = COLOR.rgb; //vec3(UV3, 1); //vec3(0.18);0.125
 	//ROUGHNESS = 0.5;
@@ -262,11 +395,8 @@ void fragment() {
 		CURVATURE += sample_edge_effects_cxhy[0] * 2.0 - 1.0;
 		//aAO *= min(sample_edge_effects_cxhy[0] * 2.0, 1.0); // range 0.0 - 0.5 is AO, stuff above is edge wear
 	}
-	vec3 normal_map;
-	vec3 nor_base = vec3(1.0 - sample_cxhy[1], sample_cxhy[3], 1.0);
-	//vec3 nor_base = vec3(0.5, 0.5, 1.0);.
 
-	normal_map = nor_base;
+	// NORMAL MAP OVERLAY
 
 	vec3 nor_overlay;
 
@@ -282,10 +412,6 @@ void fragment() {
 
 
 	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
-
-	NORMAL_MAP = normal_map;
-
-	NORMAL_MAP_DEPTH = normal_scale;
 
 	float MASK_EDGE = 0.0;
 	float MASK_DIRT = 0.0;
@@ -315,7 +441,9 @@ void fragment() {
 	//MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
 	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
 
-	preview = vec3(MASK_EDGE);
+	//preview = vec3(MASK_EDGE);
+	preview = sample_world_noise.rgb;
+	preview = ALBEDO;
 	//do_preview = true;
 
 	if (do_preview) {
@@ -335,7 +463,6 @@ void fragment() {
 
 	// EDGE WEAR
 	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + pow(MASK_EDGE, 0.5));
-
 	// DIRT
 	//DIRT_MASK
 }
