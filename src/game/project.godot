@@ -181,9 +181,10 @@ scene={
 "import_script/path": "res://system/assets/liblast_scene_importer.gd"
 }
 
+
 [shader_globals]
 
 world_noise={
 "type": "sampler3D",
-"value": ""
+"value": "res://data/development/prototypes/enviro_ubershader/textures/world_noise.tres"
 }

@@ -1,0 +1,1700 @@
+{
+	"connections": [
+		{
+			"from": "graph_2",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 0
+		},
+		{
+			"from": "graph_8",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 1
+		},
+		{
+			"from": "graph_3",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 3
+		},
+		{
+			"from": "graph_4",
+			"from_port": 0,
+			"to": "blend2",
+			"to_port": 5
+		},
+		{
+			"from": "blend2",
+			"from_port": 0,
+			"to": "supersample",
+			"to_port": 0
+		},
+		{
+			"from": "supersample",
+			"from_port": 0,
+			"to": "buffer_2",
+			"to_port": 0
+		},
+		{
+			"from": "buffer_2",
+			"from_port": 0,
+			"to": "tones",
+			"to_port": 0
+		},
+		{
+			"from": "tones",
+			"from_port": 0,
+			"to": "combine",
+			"to_port": 0
+		},
+		{
+			"from": "tones",
+			"from_port": 0,
+			"to": "export",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "@@290",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"export_paths": {
+
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 680.027832,
+				"y": -44.861115
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"ao": 1,
+				"depth_scale": 0.5,
+				"emission_energy": 1,
+				"flags_transparent": true,
+				"metallic": 0,
+				"normal": 1,
+				"roughness": 1,
+				"size": 11,
+				"sss": 1
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"name": "scratches",
+			"node_position": {
+				"x": -405,
+				"y": -460
+			},
+			"parameters": {
+				"angle": -1,
+				"layers": 5,
+				"length": 0.25,
+				"randomness": 0.44,
+				"waviness": 0.51,
+				"width": 0.4
+			},
+			"seed_int": 0,
+			"type": "scratches"
+		},
+		{
+			"connections": [
+				{
+					"from": "blend2_6",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 0
+				},
+				{
+					"from": "brightness_contrast_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "curve",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 0
+				},
+				{
+					"from": "fbm2_8",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 1
+				},
+				{
+					"from": "fbm2_9",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 1
+				},
+				{
+					"from": "rotate_3",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 1
+				},
+				{
+					"from": "shape_2",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 0
+				},
+				{
+					"from": "shape_3",
+					"from_port": 0,
+					"to": "rotate_3",
+					"to_port": 0
+				},
+				{
+					"from": "splatter_2",
+					"from_port": 0,
+					"to": "curve",
+					"to_port": 0
+				},
+				{
+					"from": "tiler_3",
+					"from_port": 0,
+					"to": "brightness_contrast_3",
+					"to_port": 0
+				}
+			],
+			"label": "unfa Scratches",
+			"longdesc": "",
+			"name": "graph_8",
+			"node_position": {
+				"x": -985.225342,
+				"y": 177.766205
+			},
+			"nodes": [
+				{
+					"name": "shape_3",
+					"node_position": {
+						"x": 4853.222656,
+						"y": 2474.296143
+					},
+					"parameters": {
+						"edge": 0.27,
+						"radius": 0.24,
+						"shape": 1,
+						"sides": 2
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "shape_2",
+					"node_position": {
+						"x": 5041.480957,
+						"y": 2213.214111
+					},
+					"parameters": {
+						"edge": 1,
+						"radius": 0.78,
+						"shape": 1,
+						"sides": 5
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "curve",
+					"node_position": {
+						"x": 5667.25293,
+						"y": 2131.559326
+					},
+					"parameters": {
+						"ax": "$rnd(-0.4,0.4)",
+						"ay": 0.5,
+						"bx": "$rnd(-0.4,0.4)",
+						"by": "$rnd(-0.2,0.2)",
+						"cx": "$rnd(-0.4,0.4)",
+						"cy": -0.5,
+						"repeat": 1,
+						"width": 0.15
+					},
+					"seed_int": 4041071872,
+					"type": "curve"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_6",
+					"node_position": {
+						"x": 5968.795898,
+						"y": 2016.265503
+					},
+					"parameters": {
+						"amount1": 1.41,
+						"blend_type1": 7
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "fbm2_8",
+					"node_position": {
+						"x": 5615.825195,
+						"y": 2424.151611
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 0,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"seed_int": 0,
+					"type": "fbm2"
+				},
+				{
+					"name": "fbm2_9",
+					"node_position": {
+						"x": 5995.847656,
+						"y": 2271.138916
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.31,
+						"scale_x": 2,
+						"scale_y": 2
+					},
+					"seed_int": 1847951872,
+					"type": "fbm2"
+				},
+				{
+					"name": "tiler_3",
+					"node_position": {
+						"x": 6400.06543,
+						"y": 2005.093262
+					},
+					"parameters": {
+						"fixed_offset": 0,
+						"inputs": 0,
+						"offset": 1,
+						"overlap": 5,
+						"rotate": 180,
+						"scale": 0.45,
+						"scale_x": 0.4,
+						"scale_y": 0.4,
+						"tx": 22,
+						"ty": 22,
+						"value": 1,
+						"variations": true
+					},
+					"seed_int": 2345705472,
+					"type": "tiler"
+				},
+				{
+					"name": "splatter_2",
+					"node_position": {
+						"x": 5286.466797,
+						"y": 2229.186523
+					},
+					"parameters": {
+						"count": 25,
+						"inputs": 0,
+						"rotate": 6.9,
+						"scale": 0.07,
+						"scale_x": 0.9,
+						"scale_y": 0.04,
+						"value": 1,
+						"variations": false
+					},
+					"seed_int": 0,
+					"type": "splatter"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate_3",
+					"node_position": {
+						"x": 4985.563965,
+						"y": 2498.667969
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "brightness_contrast_3",
+					"node_position": {
+						"x": 6759.28418,
+						"y": 2015.837646
+					},
+					"parameters": {
+						"brightness": 0.61,
+						"contrast": 2.31
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 4353.222656,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 7059.28418,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "out",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 6079.15625,
+						"y": 1725.948853
+					},
+					"parameters": {
+						"param0": 25,
+						"param1": 22,
+						"param2": 0.15,
+						"param3": 0.4,
+						"param4": 5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Brush density",
+							"linked_widgets": [
+								{
+									"node": "splatter_2",
+									"widget": "count"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Canvas density",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "tx"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "ty"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stroke width",
+							"linked_widgets": [
+								{
+									"node": "curve",
+									"widget": "width"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch scale",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "scale_y"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch Overlap",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "overlap"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						}
+					]
+				}
+			],
+			"parameters": {
+				"param0": 25,
+				"param1": 22,
+				"param2": 0.15,
+				"param3": 0.4,
+				"param4": 5
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "shape_2",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 0
+				},
+				{
+					"from": "splatter_2",
+					"from_port": 0,
+					"to": "curve",
+					"to_port": 0
+				},
+				{
+					"from": "shape_3",
+					"from_port": 0,
+					"to": "rotate_3",
+					"to_port": 0
+				},
+				{
+					"from": "rotate_3",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 1
+				},
+				{
+					"from": "curve",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 0
+				},
+				{
+					"from": "fbm2_8",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 1
+				},
+				{
+					"from": "blend2_6",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 0
+				},
+				{
+					"from": "fbm2_9",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 1
+				},
+				{
+					"from": "tiler_3",
+					"from_port": 0,
+					"to": "brightness_contrast_3",
+					"to_port": 0
+				},
+				{
+					"from": "brightness_contrast_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "unfa Scratches",
+			"longdesc": "",
+			"name": "graph_2",
+			"node_position": {
+				"x": -993.056213,
+				"y": -33.627304
+			},
+			"nodes": [
+				{
+					"name": "shape_3",
+					"node_position": {
+						"x": 4853.222656,
+						"y": 2474.296143
+					},
+					"parameters": {
+						"edge": 0.27,
+						"radius": 0.24,
+						"shape": 1,
+						"sides": 2
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "shape_2",
+					"node_position": {
+						"x": 5041.480957,
+						"y": 2213.214111
+					},
+					"parameters": {
+						"edge": 1,
+						"radius": 0.78,
+						"shape": 1,
+						"sides": 5
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "curve",
+					"node_position": {
+						"x": 5667.25293,
+						"y": 2131.559326
+					},
+					"parameters": {
+						"ax": "$rnd(-0.4,0.4)",
+						"ay": 0.5,
+						"bx": "$rnd(-0.4,0.4)",
+						"by": "$rnd(-0.2,0.2)",
+						"cx": "$rnd(-0.4,0.4)",
+						"cy": -0.5,
+						"repeat": 1,
+						"width": 0.12
+					},
+					"seed_int": 4041071872,
+					"type": "curve"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_6",
+					"node_position": {
+						"x": 5968.795898,
+						"y": 2016.265503
+					},
+					"parameters": {
+						"amount1": 1.41,
+						"blend_type1": 7
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "fbm2_8",
+					"node_position": {
+						"x": 5615.825195,
+						"y": 2424.151611
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 0,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"seed_int": 0,
+					"type": "fbm2"
+				},
+				{
+					"name": "fbm2_9",
+					"node_position": {
+						"x": 5995.847656,
+						"y": 2271.138916
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.31,
+						"scale_x": 2,
+						"scale_y": 2
+					},
+					"seed_int": 1847951872,
+					"type": "fbm2"
+				},
+				{
+					"name": "tiler_3",
+					"node_position": {
+						"x": 6400.06543,
+						"y": 2005.093262
+					},
+					"parameters": {
+						"fixed_offset": 0,
+						"inputs": 0,
+						"offset": 1,
+						"overlap": 6,
+						"rotate": 180,
+						"scale": 0.45,
+						"scale_x": 0.4,
+						"scale_y": 0.4,
+						"tx": 32,
+						"ty": 32,
+						"value": 1,
+						"variations": true
+					},
+					"seed_int": 2345705472,
+					"type": "tiler"
+				},
+				{
+					"name": "splatter_2",
+					"node_position": {
+						"x": 5286.466797,
+						"y": 2229.186523
+					},
+					"parameters": {
+						"count": 25,
+						"inputs": 0,
+						"rotate": 6.9,
+						"scale": 0.07,
+						"scale_x": 0.9,
+						"scale_y": 0.04,
+						"value": 1,
+						"variations": false
+					},
+					"seed_int": 0,
+					"type": "splatter"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate_3",
+					"node_position": {
+						"x": 4985.563965,
+						"y": 2498.667969
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "brightness_contrast_3",
+					"node_position": {
+						"x": 6759.28418,
+						"y": 2015.837646
+					},
+					"parameters": {
+						"brightness": 0.61,
+						"contrast": 2.31
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 4353.222656,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 7059.28418,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "out",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 6079.15625,
+						"y": 1725.948853
+					},
+					"parameters": {
+						"param0": 25,
+						"param1": 32,
+						"param2": 0.12,
+						"param3": 0.4,
+						"param4": 6
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Brush density",
+							"linked_widgets": [
+								{
+									"node": "splatter_2",
+									"widget": "count"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Canvas density",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "tx"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "ty"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stroke width",
+							"linked_widgets": [
+								{
+									"node": "curve",
+									"widget": "width"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch scale",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "scale_y"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch Overlap",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "overlap"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						}
+					]
+				}
+			],
+			"parameters": {
+				"param0": 25,
+				"param1": 32,
+				"param2": 0.12,
+				"param3": 0.4,
+				"param4": 6
+			},
+			"seed_int": 3086176512,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"generic_size": 3,
+			"name": "blend2",
+			"node_position": {
+				"x": -529,
+				"y": 155
+			},
+			"parameters": {
+				"amount1": 0.5,
+				"amount2": 0.25,
+				"amount3": 0.125,
+				"blend_type1": 3,
+				"blend_type2": 3,
+				"blend_type3": 3
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"connections": [
+				{
+					"from": "blend2_6",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 0
+				},
+				{
+					"from": "brightness_contrast_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "curve",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 0
+				},
+				{
+					"from": "fbm2_8",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 1
+				},
+				{
+					"from": "fbm2_9",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 1
+				},
+				{
+					"from": "rotate_3",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 1
+				},
+				{
+					"from": "shape_2",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 0
+				},
+				{
+					"from": "shape_3",
+					"from_port": 0,
+					"to": "rotate_3",
+					"to_port": 0
+				},
+				{
+					"from": "splatter_2",
+					"from_port": 0,
+					"to": "curve",
+					"to_port": 0
+				},
+				{
+					"from": "tiler_3",
+					"from_port": 0,
+					"to": "brightness_contrast_3",
+					"to_port": 0
+				}
+			],
+			"label": "unfa Scratches",
+			"longdesc": "",
+			"name": "graph_3",
+			"node_position": {
+				"x": -976.577148,
+				"y": 335.411285
+			},
+			"nodes": [
+				{
+					"name": "shape_3",
+					"node_position": {
+						"x": 4853.222656,
+						"y": 2474.296143
+					},
+					"parameters": {
+						"edge": 0.27,
+						"radius": 0.24,
+						"shape": 1,
+						"sides": 2
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "shape_2",
+					"node_position": {
+						"x": 5041.480957,
+						"y": 2213.214111
+					},
+					"parameters": {
+						"edge": 1,
+						"radius": 0.78,
+						"shape": 1,
+						"sides": 5
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "curve",
+					"node_position": {
+						"x": 5667.25293,
+						"y": 2131.559326
+					},
+					"parameters": {
+						"ax": "$rnd(-0.4,0.4)",
+						"ay": 0.5,
+						"bx": "$rnd(-0.4,0.4)",
+						"by": "$rnd(-0.2,0.2)",
+						"cx": "$rnd(-0.4,0.4)",
+						"cy": -0.5,
+						"repeat": 1,
+						"width": 0.38
+					},
+					"seed_int": 4041071872,
+					"type": "curve"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_6",
+					"node_position": {
+						"x": 5968.795898,
+						"y": 2016.265503
+					},
+					"parameters": {
+						"amount1": 1.41,
+						"blend_type1": 7
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "fbm2_8",
+					"node_position": {
+						"x": 5615.825195,
+						"y": 2424.151611
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 0,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"seed_int": 0,
+					"type": "fbm2"
+				},
+				{
+					"name": "fbm2_9",
+					"node_position": {
+						"x": 5995.847656,
+						"y": 2271.138916
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.31,
+						"scale_x": 2,
+						"scale_y": 2
+					},
+					"seed_int": 1847951872,
+					"type": "fbm2"
+				},
+				{
+					"name": "tiler_3",
+					"node_position": {
+						"x": 6400.06543,
+						"y": 2005.093262
+					},
+					"parameters": {
+						"fixed_offset": 0,
+						"inputs": 0,
+						"offset": 1,
+						"overlap": 5,
+						"rotate": 180,
+						"scale": 0.45,
+						"scale_x": 0.2,
+						"scale_y": 0.2,
+						"tx": 8,
+						"ty": 8,
+						"value": 1,
+						"variations": true
+					},
+					"seed_int": 2345705472,
+					"type": "tiler"
+				},
+				{
+					"name": "splatter_2",
+					"node_position": {
+						"x": 5286.466797,
+						"y": 2229.186523
+					},
+					"parameters": {
+						"count": 100,
+						"inputs": 0,
+						"rotate": 6.9,
+						"scale": 0.07,
+						"scale_x": 0.9,
+						"scale_y": 0.04,
+						"value": 1,
+						"variations": false
+					},
+					"seed_int": 0,
+					"type": "splatter"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate_3",
+					"node_position": {
+						"x": 4985.563965,
+						"y": 2498.667969
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "brightness_contrast_3",
+					"node_position": {
+						"x": 6759.28418,
+						"y": 2015.837646
+					},
+					"parameters": {
+						"brightness": 0.61,
+						"contrast": 2.31
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 4353.222656,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 7059.28418,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "out",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 6079.15625,
+						"y": 1725.948853
+					},
+					"parameters": {
+						"param0": 100,
+						"param1": 8,
+						"param2": 0.38,
+						"param3": 0.2,
+						"param4": 5
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Brush density",
+							"linked_widgets": [
+								{
+									"node": "splatter_2",
+									"widget": "count"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Canvas density",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "tx"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "ty"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stroke width",
+							"linked_widgets": [
+								{
+									"node": "curve",
+									"widget": "width"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch scale",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "scale_y"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch Overlap",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "overlap"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						}
+					]
+				}
+			],
+			"parameters": {
+				"param0": 100,
+				"param1": 8,
+				"param2": 0.38,
+				"param3": 0.2,
+				"param4": 5
+			},
+			"seed_int": 1995742464,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "blend2_6",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 0
+				},
+				{
+					"from": "brightness_contrast_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "curve",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 0
+				},
+				{
+					"from": "fbm2_8",
+					"from_port": 0,
+					"to": "blend2_6",
+					"to_port": 1
+				},
+				{
+					"from": "fbm2_9",
+					"from_port": 0,
+					"to": "tiler_3",
+					"to_port": 1
+				},
+				{
+					"from": "rotate_3",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 1
+				},
+				{
+					"from": "shape_2",
+					"from_port": 0,
+					"to": "splatter_2",
+					"to_port": 0
+				},
+				{
+					"from": "shape_3",
+					"from_port": 0,
+					"to": "rotate_3",
+					"to_port": 0
+				},
+				{
+					"from": "splatter_2",
+					"from_port": 0,
+					"to": "curve",
+					"to_port": 0
+				},
+				{
+					"from": "tiler_3",
+					"from_port": 0,
+					"to": "brightness_contrast_3",
+					"to_port": 0
+				}
+			],
+			"label": "unfa Scratches",
+			"longdesc": "",
+			"name": "graph_4",
+			"node_position": {
+				"x": -1004.973877,
+				"y": 518.346436
+			},
+			"nodes": [
+				{
+					"name": "shape_3",
+					"node_position": {
+						"x": 4853.222656,
+						"y": 2474.296143
+					},
+					"parameters": {
+						"edge": 0.27,
+						"radius": 0.24,
+						"shape": 1,
+						"sides": 2
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "shape_2",
+					"node_position": {
+						"x": 5041.480957,
+						"y": 2213.214111
+					},
+					"parameters": {
+						"edge": 1,
+						"radius": 0.78,
+						"shape": 1,
+						"sides": 5
+					},
+					"seed_int": 0,
+					"type": "shape"
+				},
+				{
+					"name": "curve",
+					"node_position": {
+						"x": 5667.25293,
+						"y": 2131.559326
+					},
+					"parameters": {
+						"ax": "$rnd(-0.4,0.4)",
+						"ay": 0.5,
+						"bx": "$rnd(-0.4,0.4)",
+						"by": "$rnd(-0.2,0.2)",
+						"cx": "$rnd(-0.4,0.4)",
+						"cy": -0.5,
+						"repeat": 1,
+						"width": 0.22
+					},
+					"seed_int": 4041071872,
+					"type": "curve"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_6",
+					"node_position": {
+						"x": 5968.795898,
+						"y": 2016.265503
+					},
+					"parameters": {
+						"amount1": 1.41,
+						"blend_type1": 7
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "fbm2_8",
+					"node_position": {
+						"x": 5615.825195,
+						"y": 2424.151611
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 5,
+						"noise": 0,
+						"offset": 0,
+						"persistence": 0.5,
+						"scale_x": 5,
+						"scale_y": 5
+					},
+					"seed_int": 0,
+					"type": "fbm2"
+				},
+				{
+					"name": "fbm2_9",
+					"node_position": {
+						"x": 5995.847656,
+						"y": 2271.138916
+					},
+					"parameters": {
+						"folds": 0,
+						"iterations": 4,
+						"noise": 2,
+						"offset": 0,
+						"persistence": 0.31,
+						"scale_x": 2,
+						"scale_y": 2
+					},
+					"seed_int": 1847951872,
+					"type": "fbm2"
+				},
+				{
+					"name": "tiler_3",
+					"node_position": {
+						"x": 6400.06543,
+						"y": 2005.093262
+					},
+					"parameters": {
+						"fixed_offset": 0,
+						"inputs": 0,
+						"offset": 1,
+						"overlap": 6,
+						"rotate": 180,
+						"scale": 0.45,
+						"scale_x": 0.2,
+						"scale_y": 0.2,
+						"tx": 64,
+						"ty": 64,
+						"value": 1,
+						"variations": true
+					},
+					"seed_int": 2345705472,
+					"type": "tiler"
+				},
+				{
+					"name": "splatter_2",
+					"node_position": {
+						"x": 5286.466797,
+						"y": 2229.186523
+					},
+					"parameters": {
+						"count": 5,
+						"inputs": 0,
+						"rotate": 6.9,
+						"scale": 0.07,
+						"scale_x": 0.9,
+						"scale_y": 0.04,
+						"value": 1,
+						"variations": false
+					},
+					"seed_int": 0,
+					"type": "splatter"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate_3",
+					"node_position": {
+						"x": 4985.563965,
+						"y": 2498.667969
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "brightness_contrast_3",
+					"node_position": {
+						"x": 6759.28418,
+						"y": 2015.837646
+					},
+					"parameters": {
+						"brightness": 0.61,
+						"contrast": 2.31
+					},
+					"seed_int": 0,
+					"type": "brightness_contrast"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 4353.222656,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 7059.28418,
+						"y": 2215.363525
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"name": "out",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 6079.15625,
+						"y": 1725.948853
+					},
+					"parameters": {
+						"param0": 5,
+						"param1": 64,
+						"param2": 0.22,
+						"param3": 0.2,
+						"param4": 6
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Brush density",
+							"linked_widgets": [
+								{
+									"node": "splatter_2",
+									"widget": "count"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Canvas density",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "tx"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "ty"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Stroke width",
+							"linked_widgets": [
+								{
+									"node": "curve",
+									"widget": "width"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch scale",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "scale_x"
+								},
+								{
+									"node": "tiler_3",
+									"widget": "scale_y"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scratch Overlap",
+							"linked_widgets": [
+								{
+									"node": "tiler_3",
+									"widget": "overlap"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						}
+					]
+				}
+			],
+			"parameters": {
+				"param0": 5,
+				"param1": 64,
+				"param2": 0.22,
+				"param3": 0.2,
+				"param4": 6
+			},
+			"seed_int": 1153854464,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "buffer_2",
+			"node_position": {
+				"x": -194.742294,
+				"y": 206.111938
+			},
+			"parameters": {
+				"size": 10
+			},
+			"seed_int": 0,
+			"type": "buffer",
+			"version": 1
+		},
+		{
+			"name": "supersample",
+			"node_position": {
+				"x": -269,
+				"y": 20
+			},
+			"parameters": {
+				"count": 6,
+				"size": 10,
+				"width": 2.25
+			},
+			"seed_int": 0,
+			"type": "supersample"
+		},
+		{
+			"name": "combine",
+			"node_position": {
+				"x": 378.040283,
+				"y": 167.553604
+			},
+			"parameters": {
+
+			},
+			"seed_int": 0,
+			"type": "combine"
+		},
+		{
+			"name": "tones",
+			"node_position": {
+				"x": 59.293472,
+				"y": 186.660706
+			},
+			"parameters": {
+				"in_max": {
+					"a": 1,
+					"b": 0.445992,
+					"g": 0.445992,
+					"r": 0.445992,
+					"type": "Color"
+				},
+				"in_mid": {
+					"a": 0.5,
+					"b": 0.196593,
+					"g": 0.196593,
+					"r": 0.196593,
+					"type": "Color"
+				},
+				"in_min": {
+					"a": 0,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				},
+				"out_max": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"out_min": {
+					"a": 0,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				}
+			},
+			"seed_int": 0,
+			"type": "tones"
+		},
+		{
+			"name": "export",
+			"node_position": {
+				"x": 383.718811,
+				"y": 20.196228
+			},
+			"parameters": {
+				"size": 10,
+				"suffix": "suffix"
+			},
+			"seed_int": 0,
+			"type": "export"
+		}
+	],
+	"parameters": {
+
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

@@ -49,10 +49,31 @@ uniform int texture_edge_effects_uv_channel : hint_range(0,3) = 2;
 group_uniforms;
 
 group_uniforms ProceduralMasks;
+group_uniforms ProceduralMasks.Textures;
+uniform sampler2D texture_effect_masks : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
+uniform int texture_effect_masks_uv_channel : hint_range(0,3) = 0;
+uniform float texture_effect_masks_uv_scale : hint_range(0.01, 8.0) = 1.0;
+uniform vec2 texture_effect_masks_uv_offset = vec2(0.0, 0.0);
+
 group_uniforms ProceduralMasks.WorldNoise;
 global uniform sampler3D world_noise : hint_default_transparent, filter_linear_mipmap_anisotropic,			repeat_enable;
+//uniform float texture_world_noise_uvw_scale : hint_range(0.1, 4.0, 0.1) = 1.0;
+//instance uniform vec3 texture_world_noise_uvw_offset = vec3(0.0);
 //uniform float texture_world_noise_uv_scale : hint_range(0.01, 8.0) = 1.0;
-instance uniform vec3 texture_world_noise_uvw_offset = vec3(0.0);
+group_uniforms ProceduralEffects.EdgeWear;
+group_uniforms ProceduralEffects.EdgeWearMask;
+uniform float edge_wear_mask_power : hint_range(0.0, 4.0) = 1.0;
+uniform float edge_wear_mask_bias : hint_range(-1.0, 1.0) = 0.0;
+uniform float edge_wear_mask_mesh_curvature_power : hint_range(0.0, 4.0) = 2.0;
+uniform float edge_wear_mask_mesh_occlusion_power : hint_range(0.0, 4.0) = 1.5;
+uniform float edge_wear_mask_edge_effects_power  : hint_range(0.0, 4.0) = 1.0;
+uniform float edge_wear_mask_scratches_amount : hint_range(0.0, 4.0) = 0.75;
+uniform float edge_wear_mask_world_noise_amount : hint_range(0.0, 4.0) = 0.75;
+
+group_uniforms ProceduralEffects.EdgeWearParameters;
+uniform float edge_wear_roughness_amount : hint_range(-2.0, 2.0) = 0.5;
+uniform float edge_wear_metallic_amount : hint_range(-2.0, 2.0) = 0.0;
+
 group_uniforms;
 
 group_uniforms UdimVariants;
@@ -125,6 +146,7 @@ uniform int heightmap_max_layers : hint_range(1, 64) = 32;
 uniform vec2 heightmap_flip = vec2(1,1);
 group_uniforms;
 
+
 varying vec2 UV3;
 varying vec2 UV4;
 varying vec4 C2;
@@ -196,13 +218,13 @@ float remap(float x, float min_, float max_) {
 
 
 void fragment() {
+
 	vec2 uvs[4];
 
 	uvs[0] = UV;
 	uvs[1] = UV2;
 	uvs[2] = UV3;
 	uvs[3] = UV4;
-
 
 	vec2 base_uv = (uvs[texture_base_uv_channel] + texture_base_uv_offset) * texture_base_uv_scale;
 
@@ -251,28 +273,43 @@ void fragment() {
 		}
 	}
 
+
+	// sample all base material textures
 	vec4 sample_rgba = texture(texture_base_rgba, base_uv);
 	vec4 sample_ormd = texture(texture_base_ormd, base_uv);
 	vec4 sample_cxhy = texture(texture_base_cxhy, base_uv);
-	vec4 sample_shape_decals_cxhy;
 
+	vec2 effect_masks_uv = base_uv - (NODE_POSITION_WORLD.xy * 3.33) + (NODE_POSITION_WORLD.zz * vec2(1.77, 0.88));
+	vec4 sample_effect_masks = texture(texture_effect_masks,  effect_masks_uv);
 
+	vec4 sample_shape_decals_cxhy; // conditionally sample
 	if (shape_decals) {
 		sample_shape_decals_cxhy = texture(texture_shape_decals_cxhy, uvs[texture_shape_decals_uv_channel]);
 	}
 
-	vec4 sample_edge_effects_cxhy;
+	vec4 sample_edge_effects_cxhy; // conditionally sample
 	if (edge_effects) {
 		sample_edge_effects_cxhy = texture(texture_edge_effects_cxhy, uvs[texture_edge_effects_uv_channel]);
 	}
+
 	//EMISSION = pow(sample_cxhy.rrr, vec3(2.4));
-
-	float world_noise_scale = 1.0;
-
 	vec3 uvw = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz; // local space to global space
-	uvw -= NODE_POSITION_WORLD; // correcting for object position
-	uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 1.0)).xyz; // applying offset
-	vec4 sample_world_noise = texture(world_noise, uvw);
+	uvw = NODE_POSITION_WORLD; // correcting for object position
+	//uvw += (MODEL_MATRIX * vec4(texture_world_noise_uvw_offset, 1.0)).xyz; // applying offset
+	float texture_world_noise_uvw_scale = 1.0;
+
+	/*
+	the following 5 samplers should be able to execute in parallel
+	because none of them depends on the other
+	*/
+	vec4 sample_world_noise_1 = texture(world_noise, uvw * texture_world_noise_uvw_scale);
+	vec4 sample_world_noise_2 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.333).yzx);
+	vec4 sample_world_noise_3 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 3.0).zxy);
+	vec4 sample_world_noise_4 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 7.0).yxz);
+	vec4 sample_world_noise_5 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.111).xzy);
+	vec4 sample_world_noise = sample_world_noise_1 + sample_world_noise_2 + sample_world_noise_3 + sample_world_noise_4 + sample_world_noise_5;
+	sample_world_noise *= 1.0 / 5.0;
+
 
 	// FINAL OUTPUTS
 
@@ -410,6 +447,7 @@ void fragment() {
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
 
+	NORMAL_MAP = normal_map;
 
 	//ROUGHNESS = clamp(ROUGHNESS - (CURVATURE),0,1);
 
@@ -421,24 +459,30 @@ void fragment() {
 
 	vec3 preview = vec3(0);
 	bool do_preview = false;
-	// EDGE MASK
 
+	// EDGE MASK
 	// base_material curvature
 	MASK_EDGE += clamp(0.0,1.0, (sample_cxhy[0] - 0.5) * 2.0);
 	// vcolor curvature
-	MASK_EDGE += pow(clamp(0.0, 1.0, COLOR[1] -0.5), 3);
+	MASK_EDGE += pow(clamp(0.0, 1.0, COLOR[1] -0.5), edge_wear_mask_mesh_curvature_power);
 	// vcolor AO
-	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), 1);
+	MASK_EDGE -= pow(clamp(0.0, 1.0, 1.0 - COLOR[0]), edge_wear_mask_mesh_occlusion_power);
 
 	// bevel atlas curvature
 	if (edge_effects) {
-		MASK_EDGE += clamp(0.0, 1.0, sample_edge_effects_cxhy[0] * 2.0 - 1.0);
+		MASK_EDGE += pow(clamp(0.0, 1.0, sample_edge_effects_cxhy[0] * 2.0 - 1.0), edge_wear_mask_edge_effects_power);
 	}
 
+	// scratches
+
+	MASK_EDGE += sample_effect_masks[0] * edge_wear_mask_scratches_amount;
+
 	// random noise
-	MASK_EDGE *= mix(1.0, sample_world_noise[0], 0.75);
+	MASK_EDGE += remap(sample_world_noise[0], -1, 1) * edge_wear_mask_world_noise_amount;
 
 	//MASK_EDGE = clamp(0.0, 1.0, MASK_EDGE);
+	MASK_EDGE += edge_wear_mask_bias;
+	MASK_EDGE = pow(MASK_EDGE, edge_wear_mask_power);
 	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
 
 	//preview = vec3(MASK_EDGE);
@@ -462,7 +506,10 @@ void fragment() {
 	// APPLYING MASK-BASED EFFECTS
 
 	// EDGE WEAR
-	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + pow(MASK_EDGE, 0.5));
+
+	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + MASK_EDGE * edge_wear_roughness_amount);
+	METALLIC = clamp(0.0, 1.0, METALLIC + MASK_EDGE * edge_wear_metallic_amount);
+
 	// DIRT
 	//DIRT_MASK
 }
