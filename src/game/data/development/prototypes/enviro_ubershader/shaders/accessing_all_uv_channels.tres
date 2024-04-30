@@ -48,7 +48,7 @@ expression = "if (input.x <= 1.) {
 input_name = "uv"
 
 [sub_resource type="VisualShaderNodeIf" id="VisualShaderNodeIf_fnec7"]
-default_input_values = [0, 0.0, 1, 1.0, 2, 1e-05, 3, Vector3(0, 0, 0), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
+default_input_values = [0, 0.0, 1, 2.0, 2, 1e-05, 3, Vector3(0, 0, 0), 4, Vector3(0, 0, 0), 5, Vector3(0, 0, 0)]
 
 [sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_lnqsb"]
 default_input_values = [0, Vector2(0, 0)]
@@ -254,7 +254,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-679.383, -115.192)
 flags/unshaded = true
 varyings/UV3 = "0,3"
 varyings/UV4 = "0,3"
@@ -362,4 +361,4 @@ nodes/fragment/12/expression = "if (input.y <= 1.) {
 }
 
 //out.x = UV.x;"
-nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 6, 0, 4, 3, 7, 0, 4, 4, 8, 0, 4, 5, 5, 1, 9, 0, 11, 0, 10, 0, 5, 1, 4, 0, 3, 0, 2, 0, 3, 0, 12, 0, 10, 0, 0, 0)
+nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 6, 0, 4, 3, 7, 0, 4, 4, 8, 0, 4, 5, 5, 1, 9, 0, 11, 0, 10, 0, 5, 1, 4, 0, 3, 0, 2, 0, 3, 0, 12, 0, 4, 0, 0, 0, 10, 0, 0, 0)

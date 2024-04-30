@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=39 format=3 uid="uid://baiu15763ev41"]
+[gd_resource type="VisualShader" load_steps=42 format=3 uid="uid://baiu15763ev41"]
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_f6gme"]
 source = 5
@@ -124,6 +124,15 @@ operator = 2
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_adfut"]
 constant = 1.0
 
+[sub_resource type="VisualShaderNodeTextureParameterTriplanar" id="VisualShaderNodeTextureParameterTriplanar_u773w"]
+parameter_name = "TextureParameterTriplanar"
+texture_type = 2
+
+[sub_resource type="VisualShaderNodeTransformVecMult" id="VisualShaderNodeTransformVecMult_hoak8"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_c7loa"]
+input_name = "inv_view_matrix"
+
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_kkk0m"]
 parameter_name = "Layer1_ORMC"
 texture_repeat = 1
@@ -148,8 +157,34 @@ uniform sampler2D Layer_1_RGBA : source_color, repeat_enable;
 uniform sampler2D Layer_2_BaseColor : source_color, repeat_enable;
 instance uniform vec2 World_Noise_SmoothStep = vec2(0.450000, 0.550000);
 uniform sampler3D World_Noise;
+uniform sampler2D TextureParameterTriplanar : hint_normal;
 
 
+// TextureParameterTriplanar
+	vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos) {
+		vec4 samp = vec4(0.0);
+		samp += texture(p_sampler, p_triplanar_pos.xy) * p_weights.z;
+		samp += texture(p_sampler, p_triplanar_pos.xz) * p_weights.y;
+		samp += texture(p_sampler, p_triplanar_pos.zy * vec2(-1.0, 1.0)) * p_weights.x;
+		return samp;
+	}
+
+	uniform vec3 triplanar_scale = vec3(1.0, 1.0, 1.0);
+	uniform vec3 triplanar_offset;
+	uniform float triplanar_sharpness = 0.5;
+
+	varying vec3 triplanar_power_normal;
+	varying vec3 triplanar_pos;
+
+void vertex() {
+// TextureParameterTriplanar
+	{
+		triplanar_power_normal = pow(abs(NORMAL), vec3(triplanar_sharpness));
+		triplanar_power_normal /= dot(triplanar_power_normal, vec3(1.0));
+		triplanar_pos = VERTEX * triplanar_scale + triplanar_offset;
+		triplanar_pos *= vec3(1.0, -1.0, 1.0);
+	}
+}
 
 void fragment() {
 // Input:4
@@ -266,8 +301,13 @@ void fragment() {
 	vec4 n_out22p0 = mix(n_out3p0, n_out13p0, vec4(n_out29p0));
 
 
+// TextureParameterTriplanar:43
+	vec4 n_out43p0 = triplanar_texture(TextureParameterTriplanar, triplanar_power_normal, triplanar_pos);
+
+
 // Output:0
 	ALBEDO = vec3(n_out22p0.xyz);
+	NORMAL = vec3(n_out43p0.xyz);
 
 
 }
@@ -372,5 +412,11 @@ nodes/fragment/41/node = SubResource("VisualShaderNodeVectorOp_0yxl4")
 nodes/fragment/41/position = Vector2(0, 1060)
 nodes/fragment/42/node = SubResource("VisualShaderNodeFloatConstant_adfut")
 nodes/fragment/42/position = Vector2(-220, 1020)
-nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 4, 0, 3, 0, 5, 0, 7, 2, 6, 0, 8, 2, 7, 0, 9, 0, 11, 0, 10, 2, 4, 0, 7, 0, 4, 0, 8, 0, 4, 0, 10, 0, 21, 0, 13, 0, 18, 0, 14, 0, 21, 0, 18, 0, 21, 0, 19, 0, 21, 0, 20, 0, 3, 0, 22, 0, 13, 0, 22, 1, 3, 0, 23, 0, 25, 0, 24, 2, 12, 0, 13, 2, 16, 0, 18, 2, 15, 0, 19, 2, 17, 0, 20, 2, 24, 0, 29, 2, 29, 0, 22, 2, 30, 0, 31, 0, 31, 0, 29, 0, 31, 1, 29, 1, 35, 0, 34, 0, 28, 0, 34, 1, 34, 0, 36, 0, 36, 0, 37, 0, 37, 0, 38, 0, 2, 0, 40, 0, 5, 0, 40, 1, 6, 0, 40, 2, 22, 0, 0, 0, 38, 0, 41, 0, 41, 0, 24, 0, 42, 0, 41, 1)
+nodes/fragment/43/node = SubResource("VisualShaderNodeTextureParameterTriplanar_u773w")
+nodes/fragment/43/position = Vector2(540, 720)
+nodes/fragment/44/node = SubResource("VisualShaderNodeTransformVecMult_hoak8")
+nodes/fragment/44/position = Vector2(320, -500)
+nodes/fragment/45/node = SubResource("VisualShaderNodeInput_c7loa")
+nodes/fragment/45/position = Vector2(-80, -360)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 4, 0, 3, 0, 5, 0, 7, 2, 6, 0, 8, 2, 7, 0, 9, 0, 11, 0, 10, 2, 4, 0, 7, 0, 4, 0, 8, 0, 4, 0, 10, 0, 21, 0, 13, 0, 18, 0, 14, 0, 21, 0, 18, 0, 21, 0, 19, 0, 21, 0, 20, 0, 3, 0, 22, 0, 13, 0, 22, 1, 3, 0, 23, 0, 25, 0, 24, 2, 12, 0, 13, 2, 16, 0, 18, 2, 15, 0, 19, 2, 17, 0, 20, 2, 24, 0, 29, 2, 29, 0, 22, 2, 30, 0, 31, 0, 31, 0, 29, 0, 31, 1, 29, 1, 35, 0, 34, 0, 28, 0, 34, 1, 34, 0, 36, 0, 36, 0, 37, 0, 37, 0, 38, 0, 2, 0, 40, 0, 5, 0, 40, 1, 6, 0, 40, 2, 22, 0, 0, 0, 38, 0, 41, 0, 41, 0, 24, 0, 42, 0, 41, 1, 43, 0, 0, 8, 45, 0, 44, 0)
 nodes/light/0/position = Vector2(460, 160)
