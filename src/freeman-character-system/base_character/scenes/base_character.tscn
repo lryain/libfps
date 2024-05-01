@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://lra00ytjib80"]
+
+[ext_resource type="Script" path="res://base_character/scripts/base_character.gd" id="1_oxk08"]
+[ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
+[ext_resource type="PackedScene" uid="uid://b77jedwrj1ivk" path="res://character_components/scenes/movement_character_component.tscn" id="4_82axv"]
+[ext_resource type="PackedScene" uid="uid://cuqb74qx3uace" path="res://character_components/scenes/aim_look_character_component.tscn" id="5_j250e"]
+[ext_resource type="Script" path="res://character_head/scripts/character_head.gd" id="5_jve6r"]
+[ext_resource type="Script" path="res://interface/scripts/interface.gd" id="6_kesv3"]
+[ext_resource type="PackedScene" uid="uid://b10fudv2fkjol" path="res://character_components/scenes/crouch_character_component.tscn" id="7_045xv"]
+
+[sub_resource type="Curve" id="Curve_540je"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_ovss0"]
+
+[node name="BaseCharacter" type="CharacterBody3D"]
+wall_min_slide_angle = 0.0872665
+floor_max_angle = 0.802851
+script = ExtResource("1_oxk08")
+snap_distance = 0.1
+release_speed = 5.0
+step_distance = 0.25
+shape_debug = true
+
+[node name="CharacterHead" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("5_jve6r")
+
+[node name="CameraContainer" type="Node3D" parent="CharacterHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterHead/CameraContainer"]
+fov = 85.0
+
+[node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
+character_movement_component = NodePath("../MovementCharacterComponent")
+
+[node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
+script = ExtResource("6_kesv3")
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent")]
+
+[node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
+joypad_sensitivity_curve = SubResource("Curve_540je")
+
+[node name="MovementCharacterComponent" parent="." instance=ExtResource("4_82axv")]
+walking_acceleration = 151.0
+walking_crouch_acceleration = 89.4
+running_acceleration = 205.0
+sliding_acceleration = 0.75
+sliding_floor_friction = 10.0
+sliding_floor_friction_exp = 0.25
+sliding_floor_min_friction = 5.0
+falling_acceleration = 10.0
+falling_friction = 1.0
+falling_friction_exp = 0.75
+
+[node name="CrouchCharacterComponent" parent="." instance=ExtResource("7_045xv")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.365003, 0, 0, 0, 0.365003, 0, 0, 0, 0.365003, 0, 0, 0)
+mesh = SubResource("SphereMesh_ovss0")

@@ -1,0 +1,3599 @@
+[gd_scene load_steps=8 format=3 uid="uid://lce4fgfavpyo"]
+
+[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://base_character/scenes/base_character.tscn" id="1_cexgo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1lll1"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_nowms"]
+sky_material = SubResource("ProceduralSkyMaterial_1lll1")
+
+[sub_resource type="Environment" id="Environment_txlln"]
+background_mode = 2
+sky = SubResource("Sky_nowms")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.75
+sdfgi_y_scale = 2
+sdfgi_energy = 2.0
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.0
+fog_sky_affect = 0.0
+fog_height = -10.37
+fog_height_density = 5.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.015
+volumetric_fog_albedo = Color(0.847059, 0.827451, 0.709804, 1)
+volumetric_fog_emission = Color(0.309804, 0.309804, 0.309804, 1)
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnupu"]
+albedo_color = Color(0.929412, 1, 1, 1)
+metallic = 1.0
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sttq3"]
+albedo_color = Color(0.501961, 0.501961, 0.501961, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_io8h0"]
+transparency = 1
+albedo_color = Color(0.67451, 0.67451, 0.788235, 0.478431)
+roughness = 0.25
+backlight = Color(0.34902, 0.34902, 0.34902, 1)
+refraction_scale = 0.01
+
+[node name="buildings_scene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_txlln")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.49018, 0.098623, -1.86264e-09, 0.197245, 0.980354, -0.500003, 0.84901, -0.170819, 0, 0, 0)
+light_color = Color(0.937255, 0.937255, 0.905882, 1)
+light_energy = 2.0
+light_indirect_energy = 2.0
+light_volumetric_fog_energy = 10.0
+shadow_enabled = true
+
+[node name="BaseCharacter" parent="." instance=ExtResource("1_cexgo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0463009, 2, 11.25)
+
+[node name="Elevator" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1, -16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator"]
+light_color = Color(0, 1, 0, 1)
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 10.454
+omni_attenuation = 1.6818
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator7" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -16, 3.75, 16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator7"]
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator7/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator7"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator6" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 16, 1.25, -16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator6"]
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 21.509
+omni_attenuation = 1.1487
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator6/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator6"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator3" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 16, -9, 16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator3/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator3"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Elevator3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="Elevator2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -106.75, -16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator2"]
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator2/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator2"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator5" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -11, -16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator5"]
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator5/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator5"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator10" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -16, -8.25, 16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator10"]
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator10/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator10"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator8" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -16, -102, 16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator8"]
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator8/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator8"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator9" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 16, -104.5, -16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator9"]
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 21.509
+omni_attenuation = 1.1487
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator9/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator9"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="Elevator4" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 16, -114.75, 16)
+material_overlay = SubResource("StandardMaterial3D_tnupu")
+use_collision = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator4"]
+light_energy = 1.13
+light_indirect_energy = 1.02
+light_volumetric_fog_energy = 1.005
+shadow_enabled = true
+omni_range = 8.324
+omni_attenuation = 1.7411
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 3.5
+height = 6.0
+sides = 32
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator4/CSGCylinder3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+operation = 2
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elevator4"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 2, -1.25, 2)
+operation = 2
+size = Vector3(4, 4, 6)
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Elevator4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+radius = 3.0
+height = 4.0
+sides = 32
+
+[node name="Floor" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Hole2" type="CSGCylinder3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+use_collision = true
+radius = 6.0
+height = 1.0
+sides = 32
+
+[node name="Hole" type="CSGCylinder3D" parent="Floor"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -1, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -1, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -121.25, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor2"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor2/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor2/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor2/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor2"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor2/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Hole2" type="CSGCylinder3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+use_collision = true
+radius = 6.0
+height = 1.0
+sides = 32
+
+[node name="Hole" type="CSGCylinder3D" parent="Floor2"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -1, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -1, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -1, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor3" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.75, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor3"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor3/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor3/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor3/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor3"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor3/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Hole2" type="CSGCylinder3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+use_collision = true
+radius = 6.0
+height = 1.0
+sides = 32
+
+[node name="GlassDomeCeiling2" type="CSGCylinder3D" parent="Floor3"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+height = 4.93
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.25, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.25, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.25, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.25, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor4" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor4"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor4/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor4/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor4/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor4"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor4/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Hole2" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 1.00222e-21, 0, 1.00222e-21, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+use_collision = true
+radius = 6.0
+height = 1.0
+sides = 32
+
+[node name="GlassDomeCeiling2" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+height = 3.015
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor5" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor5"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor5/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor5/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor5/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor5"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor5/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="GlassDomeCeiling2" type="CSGCylinder3D" parent="Floor5"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor6" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor6"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor6/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor6/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor6/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor6"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor6/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="GlassDomeCeiling2" type="CSGCylinder3D" parent="Floor6"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Floor7" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -23, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Floor2" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor3" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+size = Vector3(3.5, 1, 32)
+
+[node name="Floor4" type="CSGBox3D" parent="Floor7"]
+size = Vector3(32, 1, 32)
+
+[node name="Floor5" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="Floor6" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.625)
+size = Vector3(32, 1, 3.75)
+
+[node name="FloorCorner" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor7/FloorCorner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner2" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 17.75, 0, -17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor7/FloorCorner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner3" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(-1, 3.82137e-15, 8.74228e-08, -3.82137e-15, 1, -8.74228e-08, -8.74228e-08, -8.74228e-08, -1, 17.75, 6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor7/FloorCorner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="FloorCorner4" type="CSGBox3D" parent="Floor7"]
+transform = Transform3D(1.31134e-07, 3.82137e-15, 1, -8.74228e-08, 1, 7.64274e-15, -1, -8.74228e-08, 1.31134e-07, -17.75, -6.78293e-14, 17.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="Floor7/FloorCorner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="GlassDomeCeiling2" type="CSGCylinder3D" parent="Floor7"]
+material_override = SubResource("StandardMaterial3D_io8h0")
+operation = 2
+use_collision = true
+radius = 5.5
+height = 1.785
+sides = 32
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 16)
+operation = 2
+radius = 3.5
+height = 4.0
+sides = 32
+
+[node name="Wall" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall2/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall2/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall2/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall2/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall2/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall2/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall2/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall2/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall4/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall4/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall4/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall4/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall4/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall4/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall4/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall4/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall6" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall6/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall6/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall6/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall6/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall6/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall6/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall6/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall6/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 1, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall3/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall3/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall3/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall3/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall3/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall3/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall3/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall3/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="Wall5" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall5/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall5/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall5/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall5/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall5/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall5/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall5/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall5/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="Wall7" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall7/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall7/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall7/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall7/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall7/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall7/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall7/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall7/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="Wall8" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall8/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall8/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall8/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall8/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall8/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall8/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall8/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall8/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="Wall9" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall9/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall9/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall9/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall9/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall9/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall9/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 4, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall9/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall9/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 4.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 4, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 0.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="Wall10" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -72.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+metadata/_edit_group_ = true
+
+[node name="Corner" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -18)
+use_collision = true
+size = Vector3(4, 100, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall10/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall10/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18, 0, -18)
+use_collision = true
+size = Vector3(4, 100, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall10/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall10/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 18)
+use_collision = true
+size = Vector3(4, 100, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall10/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall10/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -18, 0, 18)
+use_collision = true
+size = Vector3(4, 100, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="Wall10/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="Wall10/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 100.0
+sides = 32
+smooth_faces = false
+
+[node name="Wall" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.75)
+use_collision = true
+size = Vector3(32, 100, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall2" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.75)
+use_collision = true
+size = Vector3(32, 100, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall3" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -19.75, 0, -8.633e-07)
+use_collision = true
+size = Vector3(32, 100, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Wall4" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 0, 8.633e-07)
+use_collision = true
+size = Vector3(32, 100, 0.5)
+metadata/_edit_group_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 47.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 47.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 47.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 47.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 47.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 47.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 47.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 47.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 42.25, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 42.25, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 42.25, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 42.25, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 42.25, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 42.25, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 42.25, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 42.25, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 38, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 38, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 38, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 38, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 38, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 38, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 38, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 38, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 34, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 34, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 34, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 34, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 34, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 34, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 34, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 34, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 28.75, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 28.75, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 28.75, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 28.75, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 28.75, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 28.75, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 28.75, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 28.75, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 24.5, 19.75)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 24.5, -20)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 24.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 19.75, 24.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 24.5, 4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="Wall10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20, 24.5, -4)
+operation = 2
+size = Vector3(4, 3, 1)
+
+[node name="DomeWall" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="DomeWall" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 9.75)
+use_collision = true
+size = Vector3(12, 8, 0.5)
+
+[node name="DomeWall2" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -9.75)
+use_collision = true
+size = Vector3(12, 8, 0.5)
+
+[node name="DomeWall3" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.75, 4.5, 0)
+use_collision = true
+size = Vector3(12, 8, 0.5)
+
+[node name="DomeWall4" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.75, 4.5, 0)
+use_collision = true
+size = Vector3(12, 8, 0.5)
+
+[node name="Door" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.125, -9.75)
+size = Vector3(2.5, 3.25, 1)
+
+[node name="DoorHole" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -9.75)
+operation = 2
+size = Vector3(2, 3, 1.75)
+
+[node name="Door2" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.125, 9.75)
+size = Vector3(2.5, 3.25, 1)
+
+[node name="DoorHole2" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.75)
+operation = 2
+size = Vector3(2, 3, 1.75)
+
+[node name="Door3" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.75, 2.125, 4.26186e-07)
+size = Vector3(2.5, 3.25, 1)
+
+[node name="DoorHole3" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.75, 2, 4.26186e-07)
+operation = 2
+size = Vector3(2, 3, 1.75)
+
+[node name="Door4" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.75, 2.125, -4.26186e-07)
+size = Vector3(2.5, 3.25, 1)
+
+[node name="DoorHole4" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.75, 2, -4.26186e-07)
+operation = 2
+size = Vector3(2, 3, 1.75)
+
+[node name="Corner" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, -8)
+use_collision = true
+size = Vector3(4, 8, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8, 4.5, -8)
+use_collision = true
+size = Vector3(4, 8, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8, 4.5, 8)
+use_collision = true
+size = Vector3(4, 8, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="DomeWall"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -8, 4.5, 8)
+use_collision = true
+size = Vector3(4, 8, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 8.0
+sides = 32
+smooth_faces = false
+
+[node name="DomeWall2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="DomeWall" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.5, 9.75)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall6" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.5, 9.75)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall2" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4.5, -9.75)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall8" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.5, -9.75)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall3" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.75, 4.5, 4)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall7" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.75, 4.5, -4)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall4" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.75, 4.5, -4)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="DomeWall5" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.75, 4.5, 4)
+use_collision = true
+size = Vector3(4, 1, 0.5)
+
+[node name="Corner" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, -8)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall2/Corner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall2/Corner/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner2" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8, 4.5, -8)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall2/Corner2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall2/Corner2/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner3" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8, 4.5, 8)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall2/Corner3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall2/Corner3/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Corner4" type="CSGBox3D" parent="DomeWall2"]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -8, 4.5, 8)
+use_collision = true
+size = Vector3(4, 1, 4)
+metadata/_edit_group_ = true
+
+[node name="OuterCorner" type="CSGCylinder3D" parent="DomeWall2/Corner4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+operation = 1
+calculate_tangents = false
+radius = 4.0
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="InsideCorner" type="CSGCylinder3D" parent="DomeWall2/Corner4/OuterCorner"]
+operation = 2
+calculate_tangents = false
+radius = 3.5
+height = 1.0
+sides = 32
+smooth_faces = false
+
+[node name="Glass" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 8, 0)
+material_override = SubResource("StandardMaterial3D_io8h0")
+use_collision = true
+radius = 7.5
+height = 0.1
+sides = 32
+
+[node name="DomeCeiling" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="DomeCeiling"]
+radius = 8.0
+height = 1.1
+sides = 32
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="DomeCeiling"]
+size = Vector3(12, 1, 12)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.75)
+size = Vector3(12, 1, 3.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -7.75, 0, 0)
+size = Vector3(12, 1, 3.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.75, 0, 0)
+size = Vector3(12, 1, 3.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.75)
+size = Vector3(12, 1, 3.5)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="DomeCeiling"]
+operation = 2
+radius = 7.5
+sides = 32
+
+[node name="Floor2" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 0, -7.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="DomeCeiling/Floor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Floor3" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.75, 0, -7.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="DomeCeiling/Floor3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Floor4" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7.75, 0, 7.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="DomeCeiling/Floor4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="Floor5" type="CSGBox3D" parent="DomeCeiling"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7.75, 0, 7.75)
+size = Vector3(3.5, 1, 3.5)
+metadata/_edit_group_ = true
+
+[node name="FloorCorner" type="CSGCylinder3D" parent="DomeCeiling/Floor5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 1.75)
+operation = 1
+calculate_tangents = false
+radius = 3.5
+sides = 32
+
+[node name="DomeRamp" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="DomeRamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 16)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="DomeRamp"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.5, 14)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="DomeRamp"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2, 4.5, 8)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0, 6, -0.5)
+depth = 4.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DomeRamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 15)
+use_collision = true
+size = Vector3(4, 0.5, 2)
+
+[node name="DomeRamp2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="DomeRamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.64949e-08, 0.5, 16)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="DomeRamp2"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -8.74228e-08, 0.5, 14)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="DomeRamp2"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2, 4.5, 8)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0, 6, -0.5)
+depth = 4.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DomeRamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 15)
+use_collision = true
+size = Vector3(4, 0.5, 2)
+
+[node name="DomeRamp3" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="DomeRamp3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5299e-07, 0.5, 16)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="DomeRamp3"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.74846e-07, 0.5, 14)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="DomeRamp3"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2, 4.5, 8)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0, 6, -0.5)
+depth = 4.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DomeRamp3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 15)
+use_collision = true
+size = Vector3(4, 0.5, 2)
+
+[node name="DomeRamp4" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_sttq3")
+use_collision = true
+metadata/_edit_group_ = true
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="DomeRamp4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.29485e-07, 0.5, 16)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="DomeRamp4"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2.62268e-07, 0.5, 14)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0)
+depth = 2.0
+
+[node name="CSGPolygon3D3" type="CSGPolygon3D" parent="DomeRamp4"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, -2, 4.5, 8)
+use_collision = true
+polygon = PackedVector2Array(5.75, -0.25, 2, 3.5, 2, 4, 6, 0, 6, -0.5)
+depth = 4.0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="DomeRamp4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 15)
+use_collision = true
+size = Vector3(4, 0.5, 2)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D2" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D3" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D4" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D5" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D6" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D7" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGCombiner3D8" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.5, 8.5)
+size = Vector3(1, 22, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.875, -8.5, 18.125)
+use_collision = true
+size = Vector3(1.25, 2, 2.75)
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="."]
+transform = Transform3D(0.891584, 0, 0.452855, 0, 1, 0, -0.452855, 0, 0.891584, -12.2554, -7.46606, 18.4976)
+use_collision = true
+size = Vector3(1.43665, 0.0678711, 1.3938)
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="."]
+transform = Transform3D(0.891584, 0, 0.452855, 0, 1, 0, -0.452855, 0, 0.891584, -16.5615, -6.35891, 15.1729)
+use_collision = true
+size = Vector3(1.43665, 0.830933, 1.3938)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.375, -8.875, 16.25)
+use_collision = true
+size = Vector3(1.25, 1.25, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.625, -9.125, 17.625)
+use_collision = true
+size = Vector3(1.25, 0.75, 1.75)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.875, -9.125, 18.125)
+use_collision = true
+size = Vector3(1.25, 0.75, 0.75)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 11.3574, -9.125, 16.9431)
+use_collision = true
+size = Vector3(1.25, 0.75, 0.75)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 11.8015, -8.375, 17.6676)
+use_collision = true
+size = Vector3(1.25, 0.75, 0.75)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 16.0684, -7, 17.1713)
+use_collision = true
+size = Vector3(3.25, 1, 2)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, -4, -2.25, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, -4.75, -1.75, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, -3.5, -2.75, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 3.66667, -11.9167, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 3.16667, -12.6667, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, 4.16667, -11.4167, 20.125)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.707107, 0.707107, 0, -0.707107, 0.707107, -4.37114e-08, 20.1667, -11.9167, 4.375)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.707107, 0.707107, 0, -0.707107, 0.707107, -4.37114e-08, 20.1667, -12.6667, 4.875)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.707107, 0.707107, 0, -0.707107, 0.707107, -4.37114e-08, 20.1667, -11.4167, 3.875)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.965926, -0.258819, 3.78552e-08, 0.258819, 0.965926, -2.18557e-08, 20.1667, -11.9583, -4.05283)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.965926, -0.258819, 3.78552e-08, 0.258819, 0.965926, -2.18557e-08, 20.1667, -12.7663, -4.45235)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.965926, -0.258819, 3.78552e-08, 0.258819, 0.965926, -2.18557e-08, 20.1667, -11.2753, -3.86982)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.866025, 0.5, 1.13133e-08, -0.5, 0.866025, -4.2222e-08, 20.1667, -7.61474, 4.48058)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.866025, 0.5, 1.13133e-08, -0.5, 0.866025, -4.2222e-08, 20.1667, -8.46859, 4.76942)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 0.866025, 0.5, 1.13133e-08, -0.5, 0.866025, -4.2222e-08, 20.1667, -6.16667, 3.875)
+use_collision = true
+size = Vector3(0.5, 6.75, 0.25)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.09086e-08, 3.09086e-08, 1, 1, -1.49012e-07, 3.09086e-08, 1.49012e-07, 1, -3.09086e-08, 20.1667, -8.01635, -4.82735)
+use_collision = true
+size = Vector3(0.5, 6, 0.25)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 21, -6.375, 1.875)
+use_collision = true
+size = Vector3(2, 0.25, 15.25)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -10.125, -12.125)
+use_collision = true
+size = Vector3(2, 0.25, 15.25)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 19, -9.875, -21.625)
+use_collision = true
+size = Vector3(2, 0.25, 6.75)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 0, 1, 0, 1, 0, -1, 0, -2.98023e-08, 14.75, -10.375, -21.625)
+use_collision = true
+size = Vector3(2, 0.25, 6.75)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 0, 1, 0, 1, 0, -1, 0, -2.98023e-08, 4.25, -8.375, -21.125)
+use_collision = true
+size = Vector3(2, 0.25, 6.75)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 0, 1, 0, 1, 0, -1, 0, -2.98023e-08, 0.125, -7.75, -21.125)
+use_collision = true
+size = Vector3(2, 1.5, 1.5)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 0, 1, 0, 1, 0, -1, 0, -2.98023e-08, -1.125, -7.375, -21.125)
+use_collision = true
+size = Vector3(2, 2.25, 1)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.87868e-08, 0.258819, 0.965926, 7.71341e-09, 0.965926, -0.258819, -1, 0, -2.98023e-08, -3.48631, -5.31129, -20.875)
+use_collision = true
+size = Vector3(1.5, 0.25, 6)
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 5.13869, -3.81129, -20.625)
+use_collision = true
+size = Vector3(1.5, 0.25, 12.25)
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 12.8887, -3.56129, -21.5)
+use_collision = true
+size = Vector3(3.25, 0.25, 7.25)
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 9.76369, -2.18629, -20.625)
+use_collision = true
+size = Vector3(1.5, 2.5, 1)
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.87868e-08, 0.258819, 0.965926, 7.71341e-09, 0.965926, -0.258819, -1, 0, -2.98023e-08, 5.63869, 0.188711, -20.875)
+use_collision = true
+size = Vector3(1.5, 0.25, 4.75)
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 10.7637, -2.56129, -20.625)
+use_collision = true
+size = Vector3(1.5, 1.75, 1)
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 11.7637, -2.93629, -20.625)
+use_collision = true
+size = Vector3(1.5, 1, 1)
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.98023e-08, 1.49012e-08, 1, 1.33227e-15, 1, 2.64698e-23, -1, 0, -2.98023e-08, 12.7637, -3.18629, -20.625)
+use_collision = true
+size = Vector3(1.5, 0.5, 1)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="."]
+transform = Transform3D(-2.87868e-08, 0.258819, 0.965926, 7.71341e-09, 0.965926, -0.258819, -1, 0, -2.98023e-08, 10.9444, -8.97758, -21.375)
+use_collision = true
+size = Vector3(2, 0.25, 9)
