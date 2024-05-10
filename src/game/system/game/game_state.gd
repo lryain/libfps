@@ -18,11 +18,10 @@ func _ready() -> void:
 	%Characters.set_multiplayer_authority(1)
 	%Characters.position = spatial_origin_position
 
-	%CharacterSpawner.clear_spawnable_scenes()
-	%CharacterSpawner.add_spawnable_scene("res://system/character/character.tscn")
-	if is_server:
-		%CharacterSpawner.add_spawnable_scene("res://system/character/character_server.tscn")
-		%CharacterSpawner.add_spawnable_scene("res://system/character/character_client.tscn")
+	%CharacterSpawner.add_spawnable_scene("res://system/character/base_character/scenes/base_character.tscn")
+	#if is_server:
+		#%CharacterSpawner.add_spawnable_scene("res://system/character/character_server.tscn")
+		#%CharacterSpawner.add_spawnable_scene("res://system/character/character_client.tscn")
 		#%CharacterSpawner.add_spawnable_scene("res://system/character/character_real.tscn")
 
 
@@ -70,28 +69,23 @@ func _spawn_function(data : Dictionary) -> Node:
 	if not is_server:
 		var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
 		if data.client_id == multiplayer.get_unique_id():
-			character.instance_is_state = Character.CharacterInstanceState.CLIENT_LOCAL
+			#character.instance_is_state = Character.CharacterInstanceState.CLIENT_LOCAL
 			character.name = str(data.client_id).left(3) + "-client_local"
 			character.set_multiplayer_authority(data.client_id)
 		else:
 			character.name = str(data.client_id).left(3) + "-server_remote"
 			character.set_multiplayer_authority(1)
-			character.instance_is_state = Character.CharacterInstanceState.SERVER_REMOTE
+			#character.instance_is_state = Character.CharacterInstanceState.SERVER_REMOTE
 
 		character.position = data.position
 		return character
 	else:
-		var server_local : Node = load(%CharacterSpawner.get_spawnable_scene(1)).instantiate()
-		var client_remote : Node = load(%CharacterSpawner.get_spawnable_scene(2)).instantiate()
-		server_local.instance_is_state = Character.CharacterInstanceState.SERVER_LOCAL
-		server_local.name = str(data.client_id).left(3) + "-server_local"
-		client_remote.instance_is_state = Character.CharacterInstanceState.CLIENT_REMOTE
-		%Characters.add_child(server_local)
-		client_remote.name = str(data.client_id).left(3) + "-client_remote"
-		client_remote.set_multiplayer_authority(data.client_id)
-		server_local.set_multiplayer_authority(1)
-		server_local.assigned_instance = client_remote
-		client_remote.assigned_instance = server_local
-		client_remote.position = data.position
-		server_local.position = data.position
-		return client_remote
+		var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
+
+		character.name = str(data.client_id).left(3) + "-character"
+		#client_remote.instance_is_state = Character.CharacterInstanceState.CLIENT_REMOTE
+		%Characters.add_child(character)
+		character.set_multiplayer_authority(1)
+		character.position = data.position
+		return character
+

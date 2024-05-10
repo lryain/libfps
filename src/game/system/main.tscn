@@ -26,9 +26,12 @@ glow_enabled = true
 [node name="Main" type="Node"]
 script = ExtResource("1_r1mlg")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
+enabled = false
 
-[node name="ControlPanel" type="Control" parent="CanvasLayer"]
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ControlPanel" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
@@ -39,7 +42,7 @@ grow_horizontal = 2
 focus_mode = 1
 mouse_filter = 1
 
-[node name="HSlider" type="HSlider" parent="CanvasLayer/ControlPanel"]
+[node name="HSlider" type="HSlider" parent="UI/ControlPanel"]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 0
 offset_left = 21.0
@@ -51,7 +54,7 @@ focus_mode = 1
 max_value = 60.0
 value = 60.0
 
-[node name="Label" type="Label" parent="CanvasLayer/ControlPanel/HSlider"]
+[node name="Label" type="Label" parent="UI/ControlPanel/HSlider"]
 layout_mode = 2
 offset_left = 38.0
 offset_top = 15.0
@@ -59,7 +62,7 @@ offset_right = 113.0
 offset_bottom = 38.0
 text = "FPS limit: "
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ControlPanel"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/ControlPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,23 +71,20 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="CreateServer" type="Button" parent="CanvasLayer/ControlPanel/HBoxContainer"]
+[node name="CreateServer" type="Button" parent="UI/ControlPanel/HBoxContainer"]
 layout_mode = 2
 focus_mode = 0
 text = "Create server"
 
-[node name="ConnectCLientToServer" type="Button" parent="CanvasLayer/ControlPanel/HBoxContainer"]
+[node name="ConnectCLientToServer" type="Button" parent="UI/ControlPanel/HBoxContainer"]
 layout_mode = 2
 focus_mode = 0
 text = " Create client 1"
 
-[node name="ConnectCLientToServer2" type="Button" parent="CanvasLayer/ControlPanel/HBoxContainer"]
+[node name="ConnectCLientToServer2" type="Button" parent="UI/ControlPanel/HBoxContainer"]
 layout_mode = 2
 focus_mode = 0
 text = " Create client 2"
-
-[node name="UnrealiableNetworkBridge" parent="." instance=ExtResource("6_5ca2m")]
-enabled = false
 
 [node name="SplitContainer" type="SplitContainer" parent="."]
 anchors_preset = 15
@@ -148,9 +148,9 @@ current = true
 size = 11.099
 far = 1164.69
 
-[connection signal="value_changed" from="CanvasLayer/ControlPanel/HSlider" to="." method="_on_h_slider_value_changed"]
-[connection signal="pressed" from="CanvasLayer/ControlPanel/HBoxContainer/CreateServer" to="SplitContainer/ServerSide/Server" method="create_server"]
-[connection signal="pressed" from="CanvasLayer/ControlPanel/HBoxContainer/ConnectCLientToServer" to="SplitContainer/ClientSide/Client1/Client" method="connect_to_server"]
-[connection signal="pressed" from="CanvasLayer/ControlPanel/HBoxContainer/ConnectCLientToServer2" to="SplitContainer/ClientSide/Client2/Client" method="connect_to_server"]
+[connection signal="value_changed" from="UI/ControlPanel/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="UI/ControlPanel/HBoxContainer/CreateServer" to="SplitContainer/ServerSide/Server" method="create_server"]
+[connection signal="pressed" from="UI/ControlPanel/HBoxContainer/ConnectCLientToServer" to="SplitContainer/ClientSide/Client1/Client" method="connect_to_server"]
+[connection signal="pressed" from="UI/ControlPanel/HBoxContainer/ConnectCLientToServer2" to="SplitContainer/ClientSide/Client2/Client" method="connect_to_server"]
 
 [editable path="SplitContainer/ServerSide/Server"]

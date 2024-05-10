@@ -1,0 +1,3041 @@
+[gd_scene load_steps=9 format=3 uid="uid://biriy72tor8jn"]
+
+[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://base_character/scenes/base_character.tscn" id="1_5o5pt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
+sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)
+sky_horizon_color = Color(0.207843, 0.258824, 0.368627, 1)
+ground_bottom_color = Color(0.207843, 0.258824, 0.368627, 1)
+ground_horizon_color = Color(0.207843, 0.258824, 0.368627, 1)
+
+[sub_resource type="Sky" id="Sky_aw38f"]
+sky_material = SubResource("ProceduralSkyMaterial_d8n8d")
+
+[sub_resource type="Environment" id="Environment_wop46"]
+background_mode = 2
+sky = SubResource("Sky_aw38f")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.75
+tonemap_white = 2.0
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.75
+sdfgi_y_scale = 2
+glow_enabled = true
+fog_light_color = Color(0.454902, 0.560784, 0.690196, 1)
+fog_aerial_perspective = 0.505
+fog_height = 9.0
+fog_height_density = 0.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.015
+volumetric_fog_albedo = Color(0.694118, 0.694118, 0.694118, 1)
+volumetric_fog_emission = Color(0.333333, 0.333333, 0.333333, 1)
+volumetric_fog_anisotropy = 0.75
+volumetric_fog_length = 128.0
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_sky_affect = 0.025
+volumetric_fog_temporal_reprojection_enabled = false
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.15
+adjustment_saturation = 0.65
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cvlhh"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 25.0
+dof_blur_far_transition = 75.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 1.5
+dof_blur_near_transition = 0.5
+dof_blur_amount = 0.05
+
+[sub_resource type="PrismMesh" id="PrismMesh_d7p70"]
+left_to_right = 0.0
+size = Vector3(9, 9, 4)
+
+[sub_resource type="PrismMesh" id="PrismMesh_66iv6"]
+left_to_right = 0.0
+size = Vector3(2, 1, 2)
+
+[sub_resource type="PrismMesh" id="PrismMesh_n5ya8"]
+left_to_right = 0.0
+
+[node name="test_scene_3" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.898528, -0.333042, -0.285884, -0.438387, 0.71293, 0.547309, 0.0215384, 0.617101, -0.786589, 0, 1.5, 0)
+light_color = Color(0.333333, 0.403922, 0.584314, 1)
+light_indirect_energy = 25.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wop46")
+camera_attributes = SubResource("CameraAttributesPractical_cvlhh")
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(100, 2, 100)
+
+[node name="BaseCharacter" parent="." instance=ExtResource("1_5o5pt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 3)
+floor_snap_length = 1.0
+snap_distance = 1.0
+release_speed = 100.0
+
+[node name="Building 1" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="Building" type="CSGBox3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.5, 0)
+use_collision = true
+size = Vector3(20, 37, 20)
+
+[node name="Room" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room2" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room3" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room4" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="RoomConnection" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection2" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection3" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection4" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 18, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="DoorHole" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole2" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole3" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole4" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="Stair" type="CSGMesh3D" parent="Building 1/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, -13, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -13, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair2" type="CSGMesh3D" parent="Building 1/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, -4, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar2" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, -4, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair3" type="CSGMesh3D" parent="Building 1/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 5, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar3" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair4" type="CSGMesh3D" parent="Building 1/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, 14, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar4" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, 14, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Window" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window12" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window13" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window14" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window15" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window16" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -16.25, -9.5)
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window17" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -16.125, -9.5)
+size = Vector3(0.25, 0.75, 0.25)
+
+[node name="Window18" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -16.25, -9.5)
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window2" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.75, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window3" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window4" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.25, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window19" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window20" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window23" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window25" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window27" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window28" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window31" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window33" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 10.875, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.75, 0.25)
+
+[node name="Window34" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window35" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window36" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window37" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 13.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window38" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window39" type="CSGBox3D" parent="Building 1/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Ramp" type="CSGMesh3D" parent="Building 1"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.5, 12)
+use_collision = true
+mesh = SubResource("PrismMesh_66iv6")
+
+[node name="Border" type="CSGCombiner3D" parent="Building 1"]
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 9, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border2"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border2"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border2"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border2"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border3"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border3"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border3"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border3"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border7" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border7"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border7"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border7"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border7"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border4"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border4"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border4"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border4"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border5" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border5"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border5"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border5"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border5"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border6" type="CSGCombiner3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 1/Border6"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 1/Border6"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 1/Border6"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 1/Border6"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 1/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 1/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 1/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 1/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 39, 2.375)
+use_collision = true
+size = Vector3(6, 4, 14.75)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Building 1/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76837e-07, -0.25, -2.875)
+operation = 2
+size = Vector3(4, 3.5, 9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 33, -7.75)
+use_collision = true
+size = Vector3(1.5, 2, 2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 32.75, 3.625)
+use_collision = true
+size = Vector3(1.5, 2, 5.25)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Building 1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 13.75, -5.5)
+use_collision = true
+size = Vector3(1.5, 2, 3)
+
+[node name="Building 2" type="Node3D" parent="."]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 0, 0, -30)
+
+[node name="Building" type="CSGBox3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.5, 0)
+use_collision = true
+size = Vector3(20, 37, 20)
+
+[node name="Room" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="RoomConnection" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 18, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="DoorHole" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="Stair" type="CSGMesh3D" parent="Building 2/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, -13, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -13, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair2" type="CSGMesh3D" parent="Building 2/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, -4, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, -4, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair3" type="CSGMesh3D" parent="Building 2/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 5, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair4" type="CSGMesh3D" parent="Building 2/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, 14, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, 14, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Window" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window13" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -16.25, -9.5)
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window19" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -13.25, -9.5)
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window14" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window15" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window16" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window17" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window18" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.75, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.25, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window20" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window21" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window22" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window24" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window25" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window27" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window28" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window30" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window31" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window33" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window35" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window36" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window37" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window38" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window39" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.375, -6.75, -2.875)
+operation = 2
+size = Vector3(6.25, 3.5, 3.75)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -8.25, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -7.75, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -7.25, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -6.75, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -6.25, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -5.75, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -5.25, -0.924997)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -5, -2.175)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -5, -4.425)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -8.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -7.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -7.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -6.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -6.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.025, -5.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -8.25, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -7.75, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -7.25, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -6.75, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -6.25, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -5.75, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -8.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -7.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -7.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -6.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 0.5)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -6.25, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -5.75, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -5, -4.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -5, -2.675)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Building 2/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.025, -5, -0.924998)
+operation = 2
+size = Vector3(0.5, 0.2, 1)
+
+[node name="Ramp" type="CSGMesh3D" parent="Building 2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.5, 12)
+use_collision = true
+mesh = SubResource("PrismMesh_66iv6")
+
+[node name="Border" type="CSGCombiner3D" parent="Building 2"]
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 9, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border2"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border2"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border2"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border2"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border3"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border3"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border3"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border3"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border7" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border7"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border7"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border7"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border7"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border4"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border4"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border4"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border4"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border5" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border5"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border5"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border5"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border5"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border6" type="CSGCombiner3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 2/Border6"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 2/Border6"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 2/Border6"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 2/Border6"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 2/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 2/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 2/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 2/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 39, 2.375)
+use_collision = true
+size = Vector3(6, 4, 14.75)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Building 2/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -2.875)
+operation = 2
+size = Vector3(4, 3.5, 9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 33, -7.75)
+use_collision = true
+size = Vector3(1.5, 2, 2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 32.75, 3.625)
+use_collision = true
+size = Vector3(1.5, 2, 5.25)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Building 2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 13.75, -5.5)
+use_collision = true
+size = Vector3(1.5, 2, 3)
+
+[node name="Building 3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, -34, 0, -30)
+
+[node name="Building" type="CSGBox3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.5, 0)
+use_collision = true
+size = Vector3(20, 37, 20)
+
+[node name="Room" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room2" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room3" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room4" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="RoomConnection" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection2" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection3" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection4" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 18, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="DoorHole" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole2" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole3" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole4" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="Stair" type="CSGMesh3D" parent="Building 3/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, -13, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -13, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair2" type="CSGMesh3D" parent="Building 3/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, -4, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar2" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, -4, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair3" type="CSGMesh3D" parent="Building 3/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 5, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar3" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair4" type="CSGMesh3D" parent="Building 3/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, 14, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar4" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, 14, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Window" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window14" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window15" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window16" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window17" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window18" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window2" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.75, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window3" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window4" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.25, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window20" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window21" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window22" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window25" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window27" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window28" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window29" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window30" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window31" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window34" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window35" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.00001, 10.5989, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.197754, 0.25)
+
+[node name="Window36" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.00001, 13.8814, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.237183, 0.25)
+
+[node name="Window40" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 10.6396, 9.75)
+use_collision = true
+size = Vector3(0.25, 0.279297, 0.25)
+
+[node name="Window37" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window38" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window39" type="CSGBox3D" parent="Building 3/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Ramp" type="CSGMesh3D" parent="Building 3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.5, 12)
+use_collision = true
+mesh = SubResource("PrismMesh_66iv6")
+
+[node name="Border" type="CSGCombiner3D" parent="Building 3"]
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 9, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border2"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border2"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border2"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border2"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border3"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border3"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border3"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border3"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border7" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border7"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border7"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border7"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border7"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border4"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border4"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border4"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border4"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border5" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border5"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border5"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border5"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border5"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border6" type="CSGCombiner3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 3/Border6"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 3/Border6"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 3/Border6"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 3/Border6"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 3/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 3/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 3/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 3/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 39, 2.375)
+use_collision = true
+size = Vector3(6, 4, 14.75)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Building 3/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.90735e-06, -0.25, -2.875)
+operation = 2
+size = Vector3(4, 3.5, 9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 33, -7.75)
+use_collision = true
+size = Vector3(1.5, 2, 2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 32.75, 3.625)
+use_collision = true
+size = Vector3(1.5, 2, 5.25)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Building 3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 13.75, -5.5)
+use_collision = true
+size = Vector3(1.5, 2, 3)
+
+[node name="Building 4" type="Node3D" parent="."]
+transform = Transform3D(-4.37112e-08, 0, 1, 0, 1, 0, -1, 0, -4.37112e-08, -34, 0, 2)
+
+[node name="Building" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(0.999995, 0, -0.00331612, 0, 1, 0, 0.00331612, 0, 0.999995, 0, 18.5, 0)
+use_collision = true
+size = Vector3(20, 37, 20)
+
+[node name="Room" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room3" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="Room4" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, 0)
+operation = 2
+size = Vector3(18, 8, 18)
+
+[node name="RoomConnection" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection3" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 9, 2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="RoomConnection4" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 18, -2.5)
+operation = 2
+size = Vector3(4, 1, 13)
+
+[node name="DoorHole" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole3" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="DoorHole4" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -9.5)
+operation = 2
+size = Vector3(2, 3, 1)
+
+[node name="Stair" type="CSGMesh3D" parent="Building 4/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, -13, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -13, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair2" type="CSGMesh3D" parent="Building 4/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, -4, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, -4, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair3" type="CSGMesh3D" parent="Building 4/Building"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 5, 0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar3" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, 7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Stair4" type="CSGMesh3D" parent="Building 4/Building"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 7, 14, -0.5)
+use_collision = true
+mesh = SubResource("PrismMesh_d7p70")
+
+[node name="Pillar4" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7, 14, -7)
+use_collision = true
+size = Vector3(4, 9, 4)
+
+[node name="Window" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window12" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window15" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window16" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window17" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window18" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -14.75, -9.5)
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.75, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window3" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window4" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19209e-07, 12.25, 9.5)
+operation = 2
+size = Vector3(8, 3.5, 1)
+
+[node name="Window20" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.75, -9.5)
+use_collision = true
+size = Vector3(0.25, 0.5, 0.25)
+
+[node name="Window21" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.875, -9.5)
+use_collision = true
+size = Vector3(0.25, 0.25, 0.25)
+
+[node name="Window22" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window23" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window24" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window25" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.25, -9.5)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window29" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window30" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window31" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5.75, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window36" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window37" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window38" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Window39" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.25, 9.75)
+use_collision = true
+size = Vector3(0.25, 3.5, 0.25)
+
+[node name="Damage2" type="CSGBox3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 12.5, 6.25)
+operation = 2
+size = Vector3(2, 3.5, 3)
+
+[node name="Damage" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 11.5, 5.25)
+operation = 2
+radius = 1.49
+
+[node name="Damage3" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 11.5, 6.5)
+operation = 2
+radius = 1.49
+
+[node name="Damage4" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 11.25, 8.5)
+operation = 2
+radius = 1.49
+
+[node name="Damage5" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 13.25, 8.75)
+operation = 2
+radius = 1.67
+
+[node name="Damage6" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 14.25, 7.5)
+operation = 2
+radius = 1.285
+
+[node name="Damage7" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 14.25, 8.5)
+operation = 2
+radius = 1.285
+
+[node name="Damage8" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 14.25, 4.75)
+operation = 2
+radius = 1.75
+
+[node name="Damage9" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 12.75, 4.75)
+operation = 2
+radius = 1.75
+
+[node name="Damage10" type="CSGSphere3D" parent="Building 4/Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 14.75, 6.25)
+operation = 2
+radius = 1.75
+
+[node name="Ramp" type="CSGMesh3D" parent="Building 4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.5, 12)
+use_collision = true
+mesh = SubResource("PrismMesh_66iv6")
+
+[node name="Border" type="CSGCombiner3D" parent="Building 4"]
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 9, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border2"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border2"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border2"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border2"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border2"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border3"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border3"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border3"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border3"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border3"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border7" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border7"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border7"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border7"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border7"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border5" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.25, 0.5, 10.5)
+size = Vector3(1.5, 1, 1)
+
+[node name="Border6" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12)
+size = Vector3(16, 1, 4)
+
+[node name="Border8" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border9" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1, 12.25)
+size = Vector3(0.5, 2, 4.5)
+
+[node name="Border7" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 14.25)
+size = Vector3(16, 2, 0.5)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 27, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border4"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border4"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border4"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border4"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border4"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border5" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border5"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border5"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border5"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border5"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border5"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border6" type="CSGCombiner3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37, 0)
+use_collision = true
+
+[node name="Corner" type="CSGMesh3D" parent="Building 4/Border6"]
+transform = Transform3D(1.91069e-15, 1, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1, 0, -4.37114e-08, 10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner2" type="CSGMesh3D" parent="Building 4/Border6"]
+transform = Transform3D(1, -4.37114e-08, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -4.37114e-08, -1, -4.37114e-08, 10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner3" type="CSGMesh3D" parent="Building 4/Border6"]
+transform = Transform3D(-8.74228e-08, -1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1, -1, 8.74228e-08, 4.37114e-08, -10.5, 0.5, -10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Corner4" type="CSGMesh3D" parent="Building 4/Border6"]
+transform = Transform3D(-1, 1.31134e-07, 4.37114e-08, 4.37114e-08, -4.37114e-08, 1, 1.31134e-07, 1, 4.37114e-08, -10.5, 0.5, 10.5)
+mesh = SubResource("PrismMesh_n5ya8")
+
+[node name="Border" type="CSGBox3D" parent="Building 4/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border2" type="CSGBox3D" parent="Building 4/Border6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+size = Vector3(20, 1, 1)
+
+[node name="Border3" type="CSGBox3D" parent="Building 4/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="Border4" type="CSGBox3D" parent="Building 4/Border6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -10.5, 0.5, 0)
+size = Vector3(20, 1, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(0.0642657, -0.159874, 0.985043, 0.927843, 0.372972, 3.07776e-08, -0.367393, 0.913965, 0.172307, 19.2925, 20.4171, 7.62336)
+use_collision = true
+size = Vector3(0.050293, 7.35828, 2.34924)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(0.976871, 0, -0.213832, 0, 1, 0, 0.213832, 0, 0.97687, 18.9477, 20.2584, 8.20083)
+use_collision = true
+size = Vector3(1.20312, 0.5, 0.562988)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(-2.18557e-08, -0.866026, 0.5, 1, 1.91069e-15, 4.37114e-08, -3.78552e-08, 0.5, 0.866025, 16.1092, 28.0586, 4.94521)
+use_collision = true
+size = Vector3(0.050293, 13, 0.5)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(-2.18557e-08, -0.866026, 0.5, 1, 1.91069e-15, 4.37114e-08, -3.78552e-08, 0.5, 0.866025, 16.1672, 28.0586, 4.04569)
+use_collision = true
+size = Vector3(0.050293, 13, 0.5)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(-2.18557e-08, -0.866026, 0.5, 1, 1.91069e-15, 4.37114e-08, -3.78552e-08, 0.5, 0.866025, 16.0087, 28.0586, 3.27117)
+use_collision = true
+size = Vector3(0.050293, 13, 0.5)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(3.78552e-08, -0.5, -0.866025, 1, 1.34329e-16, 4.37114e-08, -2.18557e-08, -0.866026, 0.5, 19.0812, 28.1135, 2.38365)
+size = Vector3(0.050293, 3.59167, 2.14929)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(4.29632e-08, -0.432338, -0.901712, 1, 1.13133e-08, 4.2222e-08, -8.05277e-09, -0.901712, 0.432337, 15.9527, 28.1135, 4.09543)
+size = Vector3(0.050293, 3, 1)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(2.72957e-08, -0.592829, -0.805329, 1, -1.13133e-08, 4.22219e-08, -3.41414e-08, -0.805329, 0.592829, 12.7717, 28.1135, 5.99143)
+size = Vector3(0.050293, 3, 0.435913)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(2.72957e-08, -0.592829, -0.805329, 1, -1.13133e-08, 4.22219e-08, -3.41414e-08, -0.805329, 0.592829, 13.2532, 28.1135, 5.68824)
+size = Vector3(0.050293, 3, 0.435913)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(2.72957e-08, -0.592829, -0.805329, 1, -1.13133e-08, 4.22219e-08, -3.41414e-08, -0.805329, 0.592829, 13.6976, 28.1135, 5.35283)
+size = Vector3(0.050293, 3, 0.435913)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(2.72957e-08, -0.592829, -0.805329, 1, -1.13133e-08, 4.22219e-08, -3.41414e-08, -0.805329, 0.592829, 14.1425, 28.1135, 4.97343)
+size = Vector3(0.050293, 3, 0.435913)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(2.72957e-08, -0.592829, -0.805329, 1, -1.13133e-08, 4.22219e-08, -3.41414e-08, -0.805329, 0.592829, 14.1425, 28.1135, 4.97343)
+size = Vector3(0.050293, 3, 0.435913)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 39, 2.375)
+use_collision = true
+size = Vector3(6, 4, 14.75)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Building 4/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -2.875)
+operation = 2
+size = Vector3(4, 3.5, 9)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 33, -7.75)
+use_collision = true
+size = Vector3(1.5, 2, 2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 32.75, 3.625)
+use_collision = true
+size = Vector3(1.5, 2, 5.25)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Building 4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.75, 13.75, -5.5)
+use_collision = true
+size = Vector3(1.5, 2, 3)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 8.25, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 17, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 25.5, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 34.5, 0)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 8.25, -30.25)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 17, -30.25)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 25.5, -30.25)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 34.5, -30.25)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.25, -29)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 17, -29)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 25.5, -29)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D16" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 34.5, -29)
+light_color = Color(0.996078, 0.945098, 0.917647, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 6.41733, 38.5, -10.5332)
+use_collision = true
+size = Vector3(1, 1, 1.75)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, -0.258819, 8.79538, 38.5, -10.3114)
+use_collision = true
+size = Vector3(1, 1, 1.75)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.00616096, 0.022993, -0.999717, 0.965926, 0.258819, -9.31059e-10, 0.258746, -0.965652, -0.0238041, 8.40891, 38.1983, -6.71028)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -0.0470304, 28.0586, -15.1471)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 3.91504)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 7.56529)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 6.86013)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 6.19909)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 5.54824)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 4.75965)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 3.9051)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 2.77999)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 1.82036)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, 0.98928)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -0.00757766)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -0.990651)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -1.98681)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -2.96302)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -3.71532)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -4.57046)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -5.84548)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -6.83487)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -13.2035, 19.0972, -7.90866)
+use_collision = true
+size = Vector3(0.050293, 0.531927, 6.36133)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="."]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 1.91069e-15, 4.37114e-08, 0, 1, -4.37114e-08, -12.8134, 19.1668, -0.167829)
+use_collision = true
+size = Vector3(0.050293, 16.0136, 5.58105)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.0716716, 4.3599e-08, 0.997428, 0.997429, 3.13287e-09, 0.0716716, 0, 1, -4.37114e-08, -16.4285, 10.5392, -30.0757)
+use_collision = true
+size = Vector3(0.050293, 3.61846, 14.656)
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, -1.01601)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, -0.189013)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, 0.642693)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, 1.38329)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, 2.01444)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -17.2025, 10.0363, 2.70518)
+use_collision = true
+size = Vector3(0.050293, 0.563136, 13.6278)
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="."]
+transform = Transform3D(1.91069e-15, 4.37114e-08, 1, 1, -4.37114e-08, 0, 4.37114e-08, 1, -4.37114e-08, -22.9647, 10.1067, 1.62857)
+use_collision = true
+size = Vector3(0.050293, 2.71635, 2.10345)
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="."]
+transform = Transform3D(7.11588e-09, 0.162792, 0.98666, 1, -4.37114e-08, 0, 4.31283e-08, 0.986661, -0.162792, -16.1069, 10.1067, 0.895377)
+use_collision = true
+size = Vector3(0.050293, 4.37429, 2.10345)
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="."]
+transform = Transform3D(-3.27369e-08, -0.748933, 0.662646, 1, -4.37114e-08, -4.38165e-16, 2.89652e-08, 0.662646, 0.748932, -12.2866, 10.1067, 0.895377)
+use_collision = true
+size = Vector3(0.050293, 4.37429, 2.10345)
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.00949678, -0.0669621, 0.99771, 0.990093, -0.140417, 4.94162e-08, 0.140096, 0.987826, 0.0676322, -13.847, 19.8926, -3.17253)
+use_collision = true
+size = Vector3(0.050293, 10.0636, 2.86292)
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7484, 19.4426, -4.96271)
+use_collision = true
+size = Vector3(5.46667, 0.5, 5.74109)
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7484, 20.0253, -7.16936)
+use_collision = true
+size = Vector3(5.46667, 0.667053, 0.759003)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.00805296, 0.030054, -0.999516, 0.965926, 0.258819, 9.29074e-10, 0.258694, -0.965458, -0.0311142, 7.76075, 38.1983, -6.71028)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(0.00797165, -0.0297507, -0.999526, 0.965926, 0.258819, 9.17917e-10, 0.258696, -0.965468, 0.0308001, 7.04682, 38.1983, -6.71028)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.13133e-08, 4.2222e-08, -1, 0.965926, 0.258819, 0, 0.258819, -0.965926, -4.37114e-08, 6.35817, 38.1983, -6.71028)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.13133e-08, 4.2222e-08, -1, 0.965926, 0.258819, 0, 0.258819, -0.965926, -4.37114e-08, 6.68208, 38.4462, -7.84575)
+size = Vector3(0.050293, 0.926825, 1.00745)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.13133e-08, 4.2222e-08, -1, 0.965926, 0.258819, 0, 0.258819, -0.965926, -4.37114e-08, 8.06278, 38.7834, -9.10427)
+size = Vector3(0.050293, 0.768681, 2.44241)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.88953e-08, -0.193344, -0.981131, 0.965926, 0.253935, -0.0500411, 0.258819, -0.9477, 0.186756, 7.80082, 38.0137, -6.25065)
+size = Vector3(0.050293, 1.83991, 2.96632)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="."]
+transform = Transform3D(9.06089e-09, -0.233853, -0.972272, 0.965926, 0.251643, -0.0605255, 0.258819, -0.939143, 0.225884, 7.69354, 37.6908, -4.6554)
+size = Vector3(0.0385132, 1.83991, 2.96632)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="."]
+transform = Transform3D(0.013216, -0.152214, -0.988259, 0.953833, 0.298494, -0.0332193, 0.300046, -0.942195, 0.149132, 7.69183, 38.5124, -7.63086)
+size = Vector3(0.0385132, 1.83991, 2.96632)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.0131079, -0.0489195, -0.998717, 0.965926, 0.258819, -7.54673e-10, 0.258487, -0.964686, 0.0506452, 9.2092, 38.1983, -6.71028)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.422363)
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.00616096, 0.022993, -0.999717, 0.968912, 0.247408, -0.000280848, 0.247332, -0.968639, -0.0238024, 1.40891, 10.5691, -7.01782)
+use_collision = true
+size = Vector3(0.050293, 4.354, 0.359619)
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.00805296, 0.030054, -0.999516, 0.968911, 0.247411, -0.000367087, 0.24728, -0.968445, -0.0311121, 0.760745, 10.5691, -7.01782)
+use_collision = true
+size = Vector3(0.050293, 4.354, 0.359619)
+
+[node name="CSGBox3D59" type="CSGBox3D" parent="."]
+transform = Transform3D(0.00797165, -0.0297507, -0.999526, 0.968911, 0.24741, 0.000363388, 0.247282, -0.968454, 0.030798, 0.0468183, 10.5691, -7.01782)
+use_collision = true
+size = Vector3(0.050293, 4.354, 0.359619)
+
+[node name="CSGBox3D60" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.13133e-08, 4.2222e-08, -1, 0.968912, 0.247405, -5.15715e-10, 0.247405, -0.968912, -4.37083e-08, -0.64183, 10.5691, -7.01782)
+use_collision = true
+size = Vector3(0.050293, 4.354, 0.359619)
+
+[node name="CSGBox3D61" type="CSGBox3D" parent="."]
+transform = Transform3D(0.0131079, -0.0489195, -0.998717, 0.968908, 0.24742, 0.000597515, 0.247073, -0.967673, 0.0506417, 2.2092, 10.5691, -7.01782)
+use_collision = true
+size = Vector3(0.050293, 4.354, 0.422363)
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -40.333, 38.5, -19.5169)
+use_collision = true
+size = Vector3(1, 1, 1.75)
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="."]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, -42.711, 38.5, -19.7387)
+use_collision = true
+size = Vector3(1, 1, 1.75)
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="."]
+transform = Transform3D(0.00616093, -0.0229929, 0.999717, 0.965926, 0.258819, -2.21682e-09, -0.258746, 0.965652, 0.023804, -42.3245, 38.1983, -23.3399)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="."]
+transform = Transform3D(0.00805296, -0.030054, 0.999516, 0.965926, 0.258819, 2.31639e-09, -0.258694, 0.965458, 0.0311142, -41.6764, 38.1983, -23.3399)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.0079717, 0.0297507, 0.999526, 0.965926, 0.258819, 1.77749e-09, -0.258696, 0.965468, -0.0308002, -40.9624, 38.1983, -23.3399)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="."]
+transform = Transform3D(-1.13133e-08, 4.2222e-08, 1, 0.965926, 0.258819, 0, -0.258819, 0.965926, -4.37114e-08, -40.2738, 38.1983, -23.3399)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.359619)
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="."]
+transform = Transform3D(9.69352e-09, 0.233853, 0.972272, 0.965926, 0.251642, -0.0605255, -0.258819, 0.939143, -0.225884, -41.6092, 37.6908, -25.3948)
+size = Vector3(0.0385132, 1.83991, 2.96632)
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.013216, 0.152214, 0.988259, 0.953833, 0.298494, -0.0332192, -0.300046, 0.942195, -0.149132, -41.6075, 38.5124, -22.4193)
+size = Vector3(0.0385132, 1.83991, 2.96632)
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="."]
+transform = Transform3D(-0.013108, 0.0489196, 0.998717, 0.965926, 0.258819, -3.42245e-09, -0.258487, 0.964686, -0.0506453, -43.1248, 38.1983, -23.3399)
+use_collision = true
+size = Vector3(0.050293, 9.04926, 0.422363)
