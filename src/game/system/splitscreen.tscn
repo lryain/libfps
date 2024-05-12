@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://c5d8q8pcq8q31"]
 
-[ext_resource type="Script" path="res://system/main.gd" id="1_r1mlg"]
+[ext_resource type="Script" path="res://system/splitscreen.gd" id="1_r1mlg"]
 [ext_resource type="PackedScene" uid="uid://ccma0h434t544" path="res://system/networking/client/client.tscn" id="2_2wwo8"]
 [ext_resource type="Script" path="res://system/game/game_config.gd" id="4_evf74"]
 [ext_resource type="PackedScene" uid="uid://diihec50d6dhe" path="res://system/networking/unreliable_network_bridge.tscn" id="6_5ca2m"]
