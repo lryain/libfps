@@ -1,6 +1,7 @@
 class_name Server extends Node
 
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
+@export var server_name : String = "my Liblast server"
 @export var game_config : GameConfig
 
 @export var spatial_origin_position : Vector3

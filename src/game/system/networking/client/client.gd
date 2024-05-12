@@ -1,4 +1,4 @@
-class_name Client extends SubViewport
+class_name Client extends Node
 
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
