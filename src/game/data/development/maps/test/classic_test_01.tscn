@@ -1,8 +1,8 @@
 [gd_scene load_steps=2 format=3 uid="uid://ba30xk2po2pco"]
 
-[ext_resource type="PackedScene" uid="uid://balchsbp88occ" path="res://system/map/map.tscn" id="1_umgl8"]
+[ext_resource type="PackedScene" uid="uid://balchsbp88occ" path="res://system/map/map.tscn" id="1_whduf"]
 
-[node name="Map" instance=ExtResource("1_umgl8")]
+[node name="Map" instance=ExtResource("1_whduf")]
 map_name = "Test 01"
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." index="0"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bwf1u365sv7ug"]
 
-[ext_resource type="Script" path="res://character_component/scripts/character_component_connector.gd" id="1_vc4m2"]
+[ext_resource type="Script" path="res://system/character/character_component/scripts/character_component_connector.gd" id="1_vc4m2"]
 
 [node name="CharacterComponent" type="Node"]
 process_priority = -1

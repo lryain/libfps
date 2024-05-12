@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://biriy72tor8jn"]
 
-[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://base_character/scenes/base_character.tscn" id="1_5o5pt"]
+[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://system/character/base_character/scenes/base_character.tscn" id="1_5o5pt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
 sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)

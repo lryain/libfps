@@ -1,8 +1,8 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cu2ollyqc43r4"]
 
-[ext_resource type="Shader" path="res://character/shaders/character_collision_shape_editor_debug.gdshader" id="1_amofs"]
+[ext_resource type="Shader" path="res://system/character/character/shaders/character_collision_shape_editor_debug.gdshader" id="1_2ls5n"]
 
 [resource]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("1_amofs")
+shader = ExtResource("1_2ls5n")

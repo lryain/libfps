@@ -1,6 +1,6 @@
 [gd_scene load_steps=36 format=3 uid="uid://c2at54b2yja46"]
 
-[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://base_character/scenes/base_character.tscn" id="1_x25nq"]
+[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://system/character/base_character/scenes/base_character.tscn" id="1_x25nq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sr81x"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)

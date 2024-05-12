@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b10fudv2fkjol"]
 
-[ext_resource type="PackedScene" uid="uid://bwf1u365sv7ug" path="res://character_component/scenes/character_component.tscn" id="1_67fgc"]
-[ext_resource type="Script" path="res://character_components/scenes/crouch_character_component.gd" id="2_6in0p"]
+[ext_resource type="PackedScene" uid="uid://bwf1u365sv7ug" path="res://system/character/character_component/scenes/character_component.tscn" id="1_67fgc"]
+[ext_resource type="Script" path="res://system/character/character_components/scripts/crouch_character_component.gd" id="2_6in0p"]
 
 [node name="CrouchCharacterComponent" instance=ExtResource("1_67fgc")]
 script = ExtResource("2_6in0p")

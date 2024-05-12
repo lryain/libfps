@@ -18,8 +18,8 @@ class_name Character
 
 #WARNING Set default paths to character materials once this is merged on main!.
 @export_group("Materials (Set default paths!)")
-var editor_debug_material: Material = load("res://character/materials/character_collision_shape_editor_debug.tres")
-var debug_material: Material = load("res://character/materials/character_collision_shape_debug.tres")
+var editor_debug_material: Material = preload("../materials/character_collision_shape_editor_debug.tres")
+var debug_material: Material = preload("../materials/character_collision_shape_debug.tres")
 
 const DESTRUCTOR_NAME: String = "CharacterDestructor"
 const COLLISION_SHAPE_NAME: String = "CharacterCollisionShape"

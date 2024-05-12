@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://b77jedwrj1ivk"]
 
-[ext_resource type="PackedScene" uid="uid://bwf1u365sv7ug" path="res://character_component/scenes/character_component.tscn" id="1_ghxfd"]
-[ext_resource type="Script" path="res://character_components/scripts/movement_character_component.gd" id="2_2rl4x"]
+[ext_resource type="PackedScene" uid="uid://bwf1u365sv7ug" path="res://system/character/character_component/scenes/character_component.tscn" id="1_ghxfd"]
+[ext_resource type="Script" path="res://system/character/character_components/scripts/movement_character_component.gd" id="2_2rl4x"]
 
 [node name="MovementCharacterComponent" instance=ExtResource("1_ghxfd")]
 script = ExtResource("2_2rl4x")

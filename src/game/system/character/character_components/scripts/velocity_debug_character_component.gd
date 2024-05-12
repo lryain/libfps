@@ -17,13 +17,13 @@ func _ready():
 	if !character_movement_component:
 		state_label.queue_free()
 		state_label = null
-	
+
 
 
 func _process(_delta):
 	if state_label:
 		state_label.text = "State: " + character_movement_component.state
-	
+
 	total_velocity_label.text = "Total velocity: " + str(character.velocity)
 	total_speed_label.text = "Total speed: " + str(character.velocity.length())
 	coplanar_velocity_label.text = "coplanar velocity: " + str(character.velocity.slide(character.up_direction))
