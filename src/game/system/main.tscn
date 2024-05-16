@@ -28,6 +28,14 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/ServerMenu"]
+layout_mode = 2
+
+[node name="ServerMapPath" type="LineEdit" parent="Menu/ServerMenu/VBoxContainer"]
+layout_mode = 2
+text = "res://data/development/maps/test/test_level_01.tscn"
+expand_to_text_length = true
+
 [node name="HBoxContainer" type="HBoxContainer" parent="Menu/ServerMenu"]
 layout_mode = 2
 
@@ -36,8 +44,15 @@ unique_name_in_owner = true
 clip_contents = true
 custom_minimum_size = Vector2(168, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 text = "my Liblast server"
 placeholder_text = "server name"
+expand_to_text_length = true
+
+[node name="DedicatedServer" type="CheckBox" parent="Menu/ServerMenu/HBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "dedicated"
 
 [node name="CreateServer" type="Button" parent="Menu/ServerMenu/HBoxContainer"]
 layout_mode = 2
@@ -57,6 +72,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "localhost"
 placeholder_text = "server address"
+
+[node name="PlayerName" type="LineEdit" parent="Menu/ServerMenu/ClientMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "player"
+placeholder_text = "player name"
 
 [node name="CreateClient" type="Button" parent="Menu/ServerMenu/ClientMenu"]
 layout_mode = 2

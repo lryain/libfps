@@ -14,10 +14,15 @@ func _process(delta: float) -> void:
 func _on_create_server_pressed() -> void:
 	%Menu.hide()
 	%Server.server_name = %ServerName.text
+	var game_config = GameConfig.new()
+	game_config.map_scene_path = $ServerMenu/VBoxContainer/ServerMapPath.text
+	%Server.game_config = game_config
 	%Server.create_server()
+	DisplayServer.window_set_title("SERVER")
 
 
 func _on_create_client_pressed() -> void:
 	%Menu.hide()
 	%Client.address = %ServerAddress.text
 	%Client.connect_to_server()
+	DisplayServer.window_set_title("CLIENT")

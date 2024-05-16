@@ -12,6 +12,8 @@ var map : Node3D
 
 
 func _ready() -> void:
+	Logger.set_multiplayer(multiplayer)
+
 	# only the server is allowed so spawn or despawn characters
 	%CharacterSpawner.set_multiplayer_authority(1)
 	%CharacterSpawner.spawn_function = _spawn_function
@@ -25,33 +27,45 @@ func _ready() -> void:
 		#%CharacterSpawner.add_spawnable_scene("res://system/character/character_real.tscn")
 
 
-
 @rpc("authority", "reliable", "call_remote")
 func load_map():
-	print("Loading map packed scene from ", game_config.map_scene_path)
-	if is_instance_valid(map):
+	Logger.log(["Loading map packed scene from   ", game_config.map_scene_path])
+	if is_instance_valid(map): # refuse to load a map twice
 		return
 	var map_scene = load(game_config.map_scene_path)
 	var map_instance = map_scene.instantiate()
+	assert(map_instance is Map, "Game State loaded a map that is of type " + str(map_instance))
+
 	map_instance.name = "Map"
 	add_child(map_instance)
 	map_instance.global_position = spatial_origin_position
 	map = map_instance
-	print("Map spawned")
+	Logger.log(["Map spawned"])
 	map_ready.emit()
 
 
 @rpc("authority", "reliable", "call_local")
 func spawn_character(client_id) -> void:
-	# TEST using fixed spawn position for now
-	var position = Vector3(0,6,0)
-	# TODO Replace with asking the map for a spawnpoint matching constraints
-	#var position = get_tree().get_nodes_in_group(&"character_spawners").pick_random().get_global_position()
+	if multiplayer.is_server:
+		Logger.log(["Server spawning character"])
+	else:
+		Logger.log(["Client spawning character - not allowed"])
+		return
+
+	# Ask the map for a spawn point
+	var spawnpoint : Node3D = map.get_spawn_point()
+	assert(is_instance_valid(spawnpoint), "Map did not provide a valid spawnpoint: " + str(spawnpoint))
+
+	var spawn_pos = spawnpoint.get_global_position()
+	var spawn_aim = Vector2(0, spawnpoint.get_global_rotation().y)
+
 	%CharacterSpawner.spawn({
 		"client_id" = client_id,
-		"position" = position,
+		"position" = spawn_pos,
+		"aim" = spawn_aim,
 		})
-	print("Spawned character %d on peer %d." % [client_id, multiplayer.get_unique_id()])
+
+	Logger.log(["Spawned character %d on peer %d." % [client_id, multiplayer.get_unique_id()]])
 
 
 @rpc("authority", "reliable", "call_local")
@@ -59,33 +73,32 @@ func destroy_character(client_id : int) -> void:
 	var character = %Characters.get_node_or_null(str(client_id))
 	if is_instance_valid(character):
 		character.queue_free()
-		print("Destroyed character %d on peer %d." % [client_id, multiplayer.get_unique_id()])
+		Logger.log(["Destroyed character %d on peer %d." % [client_id, multiplayer.get_unique_id()]])
 	else:
 		var data = [client_id, str(character)]
 		push_error("Attempted to destroy character %d, but the character is %s" % data)
 
 
 func _spawn_function(data : Dictionary) -> Node:
+	var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
+	character.name = str(data.client_id)
+	character.position = data.position
+	character.rotation.y = data.aim.y
+
+	# CLIENT
 	if not is_server:
-		var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
 		if data.client_id == multiplayer.get_unique_id():
-			#character.instance_is_state = Character.CharacterInstanceState.CLIENT_LOCAL
-			character.name = str(data.client_id).left(3) + "-client_local"
-			character.set_multiplayer_authority(data.client_id)
+			Logger.log(["Spawning client local character"])
+			character.set_multiplayer_authority(data.client_id) # client has authority over themselves?
+			character.camera.set_current(true)
 		else:
-			character.name = str(data.client_id).left(3) + "-server_remote"
+			Logger.log(["Spawning client", data.client_id, "remote character"])
 			character.set_multiplayer_authority(1)
-			#character.instance_is_state = Character.CharacterInstanceState.SERVER_REMOTE
-
-		character.position = data.position
-		return character
+			character.camera.set_current(false)
+	# SERVER
 	else:
-		var character : Node = load(%CharacterSpawner.get_spawnable_scene(0)).instantiate()
-
-		character.name = str(data.client_id).left(3) + "-character"
-		#client_remote.instance_is_state = Character.CharacterInstanceState.CLIENT_REMOTE
-		%Characters.add_child(character)
+		Logger.log(["Spawning client", data.client_id, "authoritative character"])
 		character.set_multiplayer_authority(1)
-		character.position = data.position
-		return character
+		character.camera.set_current(false)
 
+	return character
