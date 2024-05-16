@@ -2,17 +2,20 @@ extends Node
 
 ## Liblast Logger
 
+## Multiplayer API override; GameState should set this
 var _multiplayer : MultiplayerAPI
 
-var line_marker : String = '»'
+## Character that will be used to delimit the log messages
+var _line_marker : String = '»'
 
+## Generate a unique color from a network peer id
 func _get_color_from_pid(pid : int) -> Color:
 	var color : Color
 	var hue = fmod(float(pid) / 10000.0, 0.3)
 	color = Color.from_ok_hsl(hue + 0.2, 1, 0.85)
 	return color
 
-
+## Set multiplayer API override
 func set_multiplayer(new_multiplayer: MultiplayerAPI):
 	_multiplayer = new_multiplayer
 
@@ -41,9 +44,10 @@ func log(what : Variant) -> void:
 			log_color = _get_color_from_pid(pid)
 			log_prefix = str(pid).left(6)
 
+	# Convert the log message to a string, trying to do a clean job
 	var args : Array
 	args.append(log_color.to_html(false)) # color
-	args.append(line_marker)
+	args.append(_line_marker)
 	args.append(log_prefix)
 	var msg : String
 	if what is Array:
@@ -51,8 +55,8 @@ func log(what : Variant) -> void:
 			msg += str(str(i).strip_edges()) + ' '
 	else:
 		msg = str(what)
-
 	msg.strip_edges()
+
 	args.append(msg)
 
 	print_rich("[color=%s]%c [b]%s[/b] [i]%s" % args)
