@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=10 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://system/character/character_head/scripts/character_head.gd" id="5_jve6r"]
 [ext_resource type="Script" path="res://system/character/interface/scripts/interface.gd" id="6_kesv3"]
 [ext_resource type="PackedScene" uid="uid://b10fudv2fkjol" path="res://system/character/character_components/scenes/crouch_character_component.tscn" id="7_045xv"]
+[ext_resource type="PackedScene" uid="uid://dqt5gsqb2mko0" path="res://system/character/character_components/scenes/multiplayer_character_component.tscn" id="8_27gby"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_ovss0"]
 
@@ -37,13 +38,15 @@ visible = false
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent")]
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent")]
 
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
 [node name="MovementCharacterComponent" parent="." instance=ExtResource("4_82axv")]
 
 [node name="CrouchCharacterComponent" parent="." instance=ExtResource("7_045xv")]
+
+[node name="MultiplayerCharacterComponent" parent="." instance=ExtResource("8_27gby")]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.365003, 0, 0, 0, 0.365003, 0, 0, 0, 0.365003, 0, 0, 0)

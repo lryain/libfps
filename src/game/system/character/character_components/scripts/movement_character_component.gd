@@ -2,7 +2,6 @@ extends CharacterComponent
 class_name MovementCharacterComponent
 ##Documented test
 
-
 #WARNING: I did everything possible to not allow bunny hop.
 #If people insist we will have to remove air control on the moving direction.
 #I wish they don't, because that would make moving on air stiffer.
@@ -18,8 +17,6 @@ class_name MovementCharacterComponent
 #BUG:Sometimes, while using a cylinder shape, after crouching next to a wall
 #and moving parallel to it friction isn't applied. Probably a collision detection issue.
 #I'm unsure if we can do something about it. -YoSoyFreeman
-
-
 
 @export var gravity: float = 19.6
 @export var jump_impulse: float = 7.5
@@ -74,10 +71,12 @@ class_name MovementCharacterComponent
 @export var constant_floor_friction: bool = true
 @export var constant_floor_acceleration: bool = true
 
+
 var state: StringName:
 	set = set_state
 
 var crouch_character_component: CrouchCharacterComponent
+var multiplayer_character_component: MultiplayerCharacterComponent
 var last_velocity: Vector3
 var was_crouched: bool
 var slide_impulse_ready: bool = true
@@ -104,6 +103,8 @@ func _init():
 	for implement in interface.implements:
 		if implement is CrouchCharacterComponent:
 			crouch_character_component = implement
+		elif implement is MultiplayerCharacterComponent:
+			multiplayer_character_component = implement
 
 
 func _process(_delta):
@@ -145,7 +146,7 @@ func get_new_state() -> StringName:
 					return "sliding"
 
 			if get_wish_direction():
-				if Input.is_action_pressed("run"):
+				if Input.is_action_pressed(character.get_action_name(&"run")):
 					if !is_crouched():
 						return "running"
 
@@ -160,7 +161,7 @@ func get_new_state() -> StringName:
 			if !get_wish_direction():
 				return state
 
-			if Input.is_action_pressed("run") and !is_crouched():
+			if Input.is_action_pressed(character.get_action_name(&"run")) and !is_crouched():
 				return "running"
 
 			return "walking"
@@ -175,7 +176,7 @@ func get_new_state() -> StringName:
 			if is_crouched():
 				return state
 
-			if Input.is_action_pressed("run"):
+			if Input.is_action_pressed(character.get_action_name(&"run")):
 				return "running"
 
 		"running":
@@ -185,7 +186,7 @@ func get_new_state() -> StringName:
 			if !get_wish_direction():
 				return "standing"
 
-			if !Input.is_action_pressed("run"):
+			if !Input.is_action_pressed(character.get_action_name(&"run")):
 				return "walking"
 
 			if is_crouched():
@@ -204,7 +205,7 @@ func get_new_state() -> StringName:
 				if !get_wish_direction():
 					return "standing"
 
-				if Input.is_action_pressed("run"):
+				if Input.is_action_pressed(character.get_action_name(&"run")):
 					return "running"
 
 
@@ -212,7 +213,7 @@ func get_new_state() -> StringName:
 				if !get_wish_direction():
 					return "standing"
 
-				if !Input.is_action_pressed("run"):
+				if !Input.is_action_pressed(character.get_action_name(&"run")):
 					return "running"
 
 				return "walking"
@@ -261,10 +262,10 @@ func exit_state(_new_state: StringName)-> void:
 
 func get_wish_direction()-> Vector3:
 	var input_vector: Vector2 = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_backward",
-		"move_forward")
+		character.get_action_name(&"move_left"),
+		character.get_action_name(&"move_right"),
+		character.get_action_name(&"move_backward"),
+		character.get_action_name(&"move_forward"))
 
 	var wish_direction: Vector3 = Vector3.ZERO
 
@@ -303,7 +304,7 @@ func jump()-> void:
 func standing()-> void:
 	apply_floor_friction(standing_friction, standing_min_friction, standing_friction_exp)
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed(character.get_action_name(&"jump")):
 		jump()
 
 
@@ -313,7 +314,7 @@ func walking()-> void:
 	apply_floor_acceleration(get_wish_direction() * acceleration)
 	apply_floor_friction(walking_friction, walking_min_friction, walking_friction_exp)
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed(character.get_action_name(&"jump")):
 		jump()
 
 
@@ -323,7 +324,7 @@ func running()-> void:
 	apply_floor_acceleration(get_wish_direction() * acceleration)
 	apply_floor_friction(running_friction, running_min_friction, running_friction_exp)
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed(character.get_action_name(&"jump")):
 		jump()
 
 
@@ -396,7 +397,7 @@ func sliding(delta: float)-> void:
 	#Apply the new velocity.
 	character.velocity = new_velocity
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed(character.get_action_name(&"jump")):
 		jump()
 
 

@@ -4,7 +4,7 @@ extends Node
 func _ready():
 	$Server.create_server()
 	$Client.connect_to_server()
-	
+
 	$Server.multiplayer.peer_connected.connect(success)
 
 

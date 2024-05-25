@@ -86,19 +86,18 @@ func _spawn_function(data : Dictionary) -> Node:
 	character.rotation.y = data.aim.y
 
 	# CLIENT
-	if not is_server:
+	if not is_server: # LOCAL
 		if data.client_id == multiplayer.get_unique_id():
 			Logger.log(["Spawning client local character"])
 			character.set_multiplayer_authority(data.client_id) # client has authority over themselves?
 			character.camera.set_current(true)
-		else:
+		else: # REMOTE
 			Logger.log(["Spawning client", data.client_id, "remote character"])
-			character.set_multiplayer_authority(1)
+			character.set_multiplayer_authority(data.client_id)#1)
 			character.camera.set_current(false)
 	# SERVER
 	else:
 		Logger.log(["Spawning client", data.client_id, "authoritative character"])
-		character.set_multiplayer_authority(1)
+		character.set_multiplayer_authority(data.client_id)#1)
 		character.camera.set_current(false)
-
 	return character

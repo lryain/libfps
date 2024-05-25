@@ -4,8 +4,6 @@
 
 [node name="GameState" type="Node"]
 script = ExtResource("1_we18r")
-is_server = null
-spatial_origin_position = null
 
 [node name="CharacterSpawner" type="MultiplayerSpawner" parent="."]
 unique_name_in_owner = true

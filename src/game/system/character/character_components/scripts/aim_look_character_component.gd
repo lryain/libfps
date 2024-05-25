@@ -10,7 +10,6 @@ class_name AimLookCharacterComponent
 @export var joypad_sensitivity_curve: Curve
 
 
-
 func _ready():
 	character = get_parent() # assuming we're a direct child of Character
 	await character.ready

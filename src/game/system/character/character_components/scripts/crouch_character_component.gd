@@ -31,6 +31,9 @@ var can_stand: bool = true
 var speed: float
 var hold_crouch: bool
 
+
+
+
 func set_state(new_state: StringName):
 	if Engine.is_editor_hint():
 			return

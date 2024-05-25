@@ -23,6 +23,61 @@ class_name CharacterController
 @export var min_pitch: float = -89
 
 
+var multiplayer_character_component: MultiplayerCharacterComponent
+
+const ACTIONS : Array[StringName] = [
+	&"look_up",
+	&"look_down",
+	&"look_left",
+	&"look_right",
+	&"move_forward",
+	&"move_backward",
+	&"move_left",
+	&"move_right",
+	&"jump",
+	&"crouch",
+	&"hold_crouch",
+	&"run",
+]
+
+## Translates a local action name to a player-specific action name that is controlled through the multiplayer_character_component. -unfa
+func get_action_name(action_name : StringName) -> StringName:
+	if multiplayer_character_component: # is this character controller networked?
+		# if so - all actions will be parsed through it
+		return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
+	else: # if it's single-plkayer only
+		return action_name # we use the default actions
+
+	# TODO This was very, very explicit. I shortened it to a single if above but just in case I'm leaving it here...
+		#match multiplayer_character_component.multiplayer_role:
+			#MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
+				#return action_name
+			#MultiplayerCharacterComponent.MultiplayerRole.REMOTE:
+				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
+			#MultiplayerCharacterComponent.MultiplayerRole.SERVER:
+				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
+			#_:
+				#return action_name
+
+func _init() -> void:
+	super()
+
+	await ready
+
+	var interface = Interface.get_interface(self) as Interface
+
+	for implement in interface.implements:
+		if implement is MultiplayerCharacterComponent:
+			multiplayer_character_component = implement
+
+	# determine our multiplayer role
+	if multiplayer.is_server():
+		multiplayer_character_component.multiplayer_role = MultiplayerCharacterComponent.MultiplayerRole.SERVER
+	elif int(str(name)) == multiplayer.get_unique_id():
+		multiplayer_character_component.multiplayer_role = MultiplayerCharacterComponent.MultiplayerRole.LOCAL
+	else:
+		multiplayer_character_component.multiplayer_role = MultiplayerCharacterComponent.MultiplayerRole.REMOTE
+
 #WARNING:
 #Don't even hope this to work with Godot Physics. Godot Jolt is a must.  Mihe <3
 #NOTE: Godot jolt allow to set the iterations and percentage of depenetration

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqt5gsqb2mko0"]
+
+[ext_resource type="Script" path="res://system/character/character_components/scripts/multiplayer_character_component.gd" id="1_6iu3a"]
+
+[node name="MultiplayerCharacterComponent" type="Node"]
+script = ExtResource("1_6iu3a")

@@ -11,8 +11,8 @@ var _line_marker : String = '»'
 ## Generate a unique color from a network peer id
 func _get_color_from_pid(pid : int) -> Color:
 	var color : Color
-	var hue = fmod(float(pid) / 10000.0, 0.3)
-	color = Color.from_ok_hsl(hue + 0.2, 1, 0.85)
+	var hue = roundf(fmod(float(pid) / 10000.0, 1) * 16) / 16.0;
+	color = Color.from_ok_hsl(hue, 1, 0.85)
 	return color
 
 ## Set multiplayer API override

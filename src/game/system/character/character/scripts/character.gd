@@ -125,6 +125,7 @@ class CharacterCollisionShape:
 
 		push_warning(warning + " (Path: " + path + ")" )
 
+
 class CharacterDestructor:
 	extends Node
 
@@ -148,10 +149,12 @@ func character_constructor():
 	create_character_destructor()
 	create_character_collision_shape()
 
+
 func create_character_destructor():
 	character_destructor = CharacterDestructor.new()
 	character_destructor.name = DESTRUCTOR_NAME
 	add_child(character_destructor, true, INTERNAL_MODE_FRONT)
+
 
 func create_character_collision_shape():
 	character_collision_shape = CharacterCollisionShape.new()
@@ -164,6 +167,7 @@ func create_character_collision_shape():
 	character_collision_shape.add_child(collision_shape_mesh, true, INTERNAL_MODE_FRONT)
 
 	set_shape(shape)
+
 
 func protect_character():
 	var protected: bool
@@ -244,6 +248,7 @@ func set_height(value):
 
 	set_radius(current_radius)
 
+
 func set_radius(value):
 	value = max(value, 0.001)
 	radius = value
@@ -275,6 +280,7 @@ func set_shape_debug(value) -> void:
 
 	character_collision_shape.visible = true if Engine.is_editor_hint() or shape_debug else false
 	collision_shape_mesh.mesh.material = debug_material if shape_debug else editor_debug_material
+
 
 func set_vertical_position() -> void:
 	character_collision_shape.position.y = height / 2
