@@ -29,9 +29,10 @@ func _ready() -> void:
 
 @rpc("authority", "reliable", "call_remote")
 func load_map():
-	Logger.log(["Loading map packed scene from   ", game_config.map_scene_path])
+	Logger.log(["Loading map packed scene from   ", game_config.map_scene_path], Logger.MessageType.INFO)
 	if is_instance_valid(map): # refuse to load a map twice
 		return
+	var time_msec = Time.get_ticks_msec()
 	var map_scene = load(game_config.map_scene_path)
 	var map_instance = map_scene.instantiate()
 	assert(map_instance is Map, "Game State loaded a map that is of type " + str(map_instance))
@@ -40,16 +41,17 @@ func load_map():
 	add_child(map_instance)
 	map_instance.global_position = spatial_origin_position
 	map = map_instance
-	Logger.log(["Map spawned"])
+	time_msec = Time.get_ticks_msec() - time_msec
+	Logger.log(["Map loaded and spawned in", time_msec, "msec"], Logger.MessageType.SUCCESS)
 	map_ready.emit()
 
 
 @rpc("authority", "reliable", "call_local")
 func spawn_character(client_id) -> void:
 	if multiplayer.is_server:
-		Logger.log(["Server spawning character"])
+		Logger.log(["Server spawning character"], Logger.MessageType.INFO)
 	else:
-		Logger.log(["Client spawning character - not allowed"])
+		Logger.log(["Client spawning character - not allowed"], Logger.MessageType.ERROR)
 		return
 
 	# Ask the map for a spawn point
@@ -65,7 +67,7 @@ func spawn_character(client_id) -> void:
 		"aim" = spawn_aim,
 		})
 
-	Logger.log(["Spawned character %d on peer %d." % [client_id, multiplayer.get_unique_id()]])
+	Logger.log(["Spawning character %d on peer %d." % [client_id, multiplayer.get_unique_id()]], Logger.MessageType.INFO)
 
 
 @rpc("authority", "reliable", "call_local")
@@ -73,7 +75,7 @@ func destroy_character(client_id : int) -> void:
 	var character = %Characters.get_node_or_null(str(client_id))
 	if is_instance_valid(character):
 		character.queue_free()
-		Logger.log(["Destroyed character %d on peer %d." % [client_id, multiplayer.get_unique_id()]])
+		Logger.log(["Destroyed character %d on peer %d." % [client_id, multiplayer.get_unique_id()]], Logger.MessageType.SUCCESS)
 	else:
 		var data = [client_id, str(character)]
 		push_error("Attempted to destroy character %d, but the character is %s" % data)
@@ -88,16 +90,18 @@ func _spawn_function(data : Dictionary) -> Node:
 	# CLIENT
 	if not is_server: # LOCAL
 		if data.client_id == multiplayer.get_unique_id():
-			Logger.log(["Spawning client local character"])
-			character.set_multiplayer_authority(data.client_id) # client has authority over themselves?
-			character.camera.set_current(true)
+			Logger.log(["Spawned client local character"], Logger.MessageType.SUCCESS)
+			#character.set_multiplayer_authority(1)
+			#character.camera.set_current(true)
 		else: # REMOTE
-			Logger.log(["Spawning client", data.client_id, "remote character"])
-			character.set_multiplayer_authority(data.client_id)#1)
-			character.camera.set_current(false)
+			Logger.log(["Spawned client", data.client_id, "remote character"], Logger.MessageType.SUCCESS)
+			#character.set_multiplayer_authority(1)
+			#character.camera.set_current(false)
+
 	# SERVER
 	else:
-		Logger.log(["Spawning client", data.client_id, "authoritative character"])
-		character.set_multiplayer_authority(data.client_id)#1)
-		character.camera.set_current(false)
+		Logger.log(["Spawned client", data.client_id, "authoritative character"], Logger.MessageType.SUCCESS)
+		#character.set_multiplayer_authority(1)
+		#character.camera.set_current(false)
+
 	return character

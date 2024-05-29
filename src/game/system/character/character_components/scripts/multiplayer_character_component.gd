@@ -9,8 +9,8 @@ enum MultiplayerRole {
 	SERVER, ## takes in player's local control and state, processes it and distributes to otehr peers
 	}
 
-var multiplayer_role : MultiplayerRole:
-	get: print_debug("multiplayer_role was read!"); return multiplayer_role;
+var multiplayer_role : MultiplayerRole#:
+	#get: print_debug("multiplayer_role was read!"); return multiplayer_role;
 
 
 var player_id : int :
@@ -62,13 +62,10 @@ const ACTIONS : Array[StringName] = [
 
 
 func _ready():
-	if get_parent() is Character:
-		character = get_parent()
-	else:
-		push_error("MutliplayerCharacterComponent must be a direct child of the character!")
+	assert(get_parent() is Character, "MutliplayerCharacterComponent must be a direct child of the character!")
+	character = get_parent()
 
 	# Add actions for this player.
-
 	for action in ACTIONS:
 		InputMap.add_action(action + "_PID_%d" % player_id)
 	if player_id == multiplayer.get_unique_id():

@@ -2,6 +2,7 @@ class_name Client extends Node
 
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
+@export var client_name : String = "default"
 
 @export var spatial_origin_position : Vector3
 
@@ -41,6 +42,7 @@ func on_connected():
 	print("Spawning GameState... ")
 	spawn_client_game_state()
 	print("OK")
+	DisplayServer.window_set_title("CLIENT ID " + str(multiplayer.get_unique_id()))
 
 
 func on_connection_failed():
@@ -80,14 +82,43 @@ func spawn_client_character() -> void:
 	#game_state.spawn_character(multiplayer.get_remote_sender_id())
 
 
+## CLIENT GETS SERVER's QUERY and SENDS REPLY
+func _auth_callback(client_id: int, buf : PackedByteArray):
+	var dict:Dictionary = bytes_to_var(buf)
+	Logger.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Logger.MessageType.QUESTION)
+
+	if dict.protocol != 'liblast':
+		Logger.log(["Server protocol mismatch"], Logger.MessageType.ERROR)
+		peer.disconnect_peer(1)
+
+	if dict.protocol_version > 1:
+		Logger.log(["Server protocol version too new"], Logger.MessageType.ERROR)
+		peer.disconnect_peer(1)
+
+	if dict.host_token != 'bruh im legit':
+		Logger.log(["Server untrustworthy"], Logger.MessageType.PANIC)
+		peer.disconnect_peer(1)
+
+	dict = {
+		'client_token' : "me2",
+		'client_name' : client_name,
+	}
+
+	buf = var_to_bytes(dict)
+	multiplayer.send_auth(1, buf)
+	multiplayer.complete_auth(1)
+
+
 func connect_to_server(network_peer := ENetMultiplayerPeer.new()):
 	# creating network client
 	self.peer = network_peer
 	custom_multiplayer = SceneMultiplayer.new()
 	get_tree().set_multiplayer(custom_multiplayer, get_path())
+	multiplayer.server_relay = false
 	multiplayer.connected_to_server.connect(on_connected)
 	multiplayer.connection_failed.connect(on_connection_failed)
 	multiplayer.server_disconnected.connect(on_server_disconnected)
+	multiplayer.auth_callback = _auth_callback
 	var err = peer.create_client(address, port)
 	multiplayer.multiplayer_peer = peer # custom high-level multiplayer
 	if err != OK:

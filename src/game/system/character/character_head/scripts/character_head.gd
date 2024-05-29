@@ -7,6 +7,7 @@ var character: Character
 @export var offset: float = 0.5:
 	set = set_offset
 
+
 func set_offset(value):
 	if !character:
 		offset = 0
@@ -47,7 +48,7 @@ func _get_configuration_warnings()-> PackedStringArray:
 
 	return []
 
-
+## TODO This might have some overhead, room for optimization
 func _process(_delta):
 	protect_position()
 	protect_rotation()
@@ -78,6 +79,7 @@ func protect_position():
 		return
 
 	push_warning(warning + " (Path: " + path + ")" )
+
 
 func protect_rotation():
 	if !character:

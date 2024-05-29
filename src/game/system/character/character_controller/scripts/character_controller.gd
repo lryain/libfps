@@ -78,6 +78,11 @@ func _init() -> void:
 	else:
 		multiplayer_character_component.multiplayer_role = MultiplayerCharacterComponent.MultiplayerRole.REMOTE
 
+	Logger.log(["Character", name,"determined it's multiplayer role to be",\
+	MultiplayerCharacterComponent.MultiplayerRole.keys()[multiplayer_character_component.multiplayer_role]],\
+	Logger.MessageType.INFO)
+
+
 #WARNING:
 #Don't even hope this to work with Godot Physics. Godot Jolt is a must.  Mihe <3
 #NOTE: Godot jolt allow to set the iterations and percentage of depenetration
@@ -186,22 +191,78 @@ func apply_friction(friction: float, min_friction: float = 0, exponent: float = 
 	velocity += up_velocity if ignore_up_velocity else Vector3.ZERO
 
 
+# ensure only local and server can influence a character
+func check_rpc_privilage(method: Callable):
+	if multiplayer_character_component: # do we have network at all?
+		match multiplayer.get_remote_sender_id():
+			0: # is local call
+				return true
+			1: # from server
+				return true
+			multiplayer_character_component.player_id: # from owner
+				if not multiplayer.is_server(): # only server is allowed to listen to the peer directly
+					Logger.log(["Denied ", method, " RPC recieved by PID ", multiplayer_character_component.player_id, " coming from PID ", multiplayer.get_remote_sender_id()], Logger.MessageType.WARNING)
+					return false
+			_: #everyone else:
+				Logger.log(["Denied ", method, " rpc for PID ", multiplayer_character_component.player_id, " coming from PID ", multiplayer.get_remote_sender_id()], Logger.MessageType.WARNING)
+				return false
+	else: # no network, no problem!
+		return true
+
+
 #Rotates the character around the local Y axis by a given amount (In degrees) to achieve yaw.
+@rpc("any_peer", "call_remote", "reliable")
 func add_yaw(amount)-> void:
 	if is_zero_approx(amount):
 		return
+
+	check_rpc_privilage(add_yaw) # this will deny any illegitimate calls to this method
 
 	rotate_object_local(Vector3.DOWN, deg_to_rad(amount))
 	orthonormalize()
 
 #TODO what if no head
 #Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
+@rpc("any_peer", "call_remote", "reliable")
 func add_pitch(amount)-> void:
+	if not head:
+		Logger.log(["Can't apply pitch rotation with no head!"], Logger.MessageType.ERROR)
+		push_error("Can't apply_pitch with no head!")
+		return
+
 	if is_zero_approx(amount):
 		return
 
+	check_rpc_privilage(add_pitch)
+
 	head.rotate_object_local(Vector3.RIGHT, deg_to_rad(amount))
 	head.orthonormalize()
+
+	clamp_pitch()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
+	if not head:
+		Logger.log(["Can't set_aim_absolute with no head!"], Logger.MessageType.ERROR)
+		push_error("Can't set_aim_absolute with no head!")
+		return
+
+	check_rpc_privilage(set_aim_absolute)
+
+	rotation.y = body_yaw
+	head.rotation.x = head_pitch
+
+	self.orthonormalize()
+	head.orthonormalize()
+	Logger.log(["Set aim absolute", body_yaw, head_pitch], Logger.MessageType.INFO)
+
+
+@rpc("authority", "call_remote", "reliable")
+func set_posision_absolute(pos : Vector3) -> void:
+	check_rpc_privilage(set_aim_absolute)
+	self.position = pos
+	Logger.log(["Set pos absolute", pos], Logger.MessageType.INFO)
 
 
 #Clamps the pitch between min_pitch and max_pitch.

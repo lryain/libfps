@@ -9,6 +9,34 @@ class_name AimLookCharacterComponent
 #TODO Set default path once is merged!
 @export var joypad_sensitivity_curve: Curve
 
+var multiplayer_character_component : MultiplayerCharacterComponent
+
+#var recieve_remote_input : bool = false
+var transmit_remote_input : bool = false
+
+
+func _init():
+	await ready
+
+	var interface = Interface.get_interface(character) as Interface
+
+	for implement in interface.implements:
+		if implement is MultiplayerCharacterComponent:
+			multiplayer_character_component = implement
+
+	# Check what multiplayer role do we have and set parameters accordingly
+	if multiplayer_character_component:
+		match multiplayer_character_component.multiplayer_role:
+			MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
+				#recieve_remote_input = false
+				transmit_remote_input = true
+			MultiplayerCharacterComponent.MultiplayerRole.REMOTE:
+				#recieve_remote_input = true
+				transmit_remote_input = false
+			MultiplayerCharacterComponent.MultiplayerRole.SERVER:
+				#recieve_remote_input = true
+				transmit_remote_input = false
+
 
 func _ready():
 	character = get_parent() # assuming we're a direct child of Character
@@ -18,11 +46,17 @@ func _ready():
 	assert(character.head, "AimLookCharacterComponent requires the Character to have a CharacterHead as a child of Character. " + " (Path: " + path + ")" )
 
 
+## Only called on LOCAL character
 func _unhandled_input(event)-> void:
+	if multiplayer_character_component.multiplayer_role !=\
+		MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
+		return
+
+
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventKey:
 			if event.is_action_pressed("ui_cancel"):
-				get_tree().quit()
+				pass #get_tree().quit()
 
 		if event is InputEventMouseButton:
 			if event.button_index == 1:
@@ -45,14 +79,23 @@ func _process(delta):
 
 
 func mouse_aim_look(event: InputEventMouseMotion)-> void:
+	if not transmit_remote_input:
+		return
+
 	var viewport_transform: Transform2D = get_tree().root.get_final_transform()
 	var motion: Vector2 = event.xformed_by(viewport_transform).relative
 
 	motion *= mouse_sensitivity
 
+	# do it locally
 	character.add_yaw(motion.x)
 	character.add_pitch(-motion.y)
-	character.clamp_pitch()
+
+	# tell the server
+	character.add_yaw.rpc_id(1, motion.x)
+	character.add_pitch.rpc_id(1, -motion.y)
+
+	#character.clamp_pitch() # this is done automatically in the character controller now
 
 
 func joypad_aim_look(delta)-> void:
