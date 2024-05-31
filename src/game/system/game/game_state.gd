@@ -63,6 +63,7 @@ func spawn_character(client_id) -> void:
 
 	%CharacterSpawner.spawn({
 		"client_id" = client_id,
+		#"client_name" = client_name,
 		"position" = spawn_pos,
 		"aim" = spawn_aim,
 		})

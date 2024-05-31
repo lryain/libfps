@@ -35,7 +35,6 @@ const ACTIONS : Array[StringName] = [
 #var movement_character_component : MovementCharacterComponent
 #var aim_look_character_component : AimLookCharacterComponent
 
-
 #func _init():
 	#await ready
 	#var interface = Interface.get_interface(character) as Interface
@@ -82,27 +81,67 @@ func _exit_tree():
 		InputMap.erase_action(StringName(action + "_PID_%d" % player_id))
 
 
-## Poll and trigger inputs foir multiplayer character
+## Poll and trigger inputs for multiplayer character
 func _process(delta):
+
+	# decide who gets the rpc call
+	var rpc_target_id : int
+	if multiplayer_role == MultiplayerRole.LOCAL:
+		rpc_target_id = 1
+	elif multiplayer_role == MultiplayerRole.SERVER:
+		rpc_target_id = -player_id
+	else:
+		rpc_target_id = 0 # this will make the rpc call get skipped
+
 	for i in range(ACTIONS.size()):
 		var action := ACTIONS[i]
 		if Input.is_action_just_pressed(action):
-			trigger.rpc(i, true)
+			trigger(i, true) # LOCAL
+			if rpc_target_id != 0:
+				trigger.rpc_id(rpc_target_id, i, true) # to SERVER or REMOTE
 		if Input.is_action_just_released(action):
-			trigger.rpc(i, false)
+			trigger(i, false) # LOCAL
+			if rpc_target_id != 0:
+				trigger.rpc_id(rpc_target_id, i, false) # to SERVER or REMOTE
 
 
 ## Trigger an action
-@rpc("call_local")
+@rpc("call_local", "any_peer", "unreliable_ordered")
 func trigger(idx: int, pressed: bool, strength: float = 1.0):
+	match multiplayer.get_remote_sender_id():
+		0: # LOCAL call ?
+			#Logger.log([character.name, "recieved RPC fom PID 0"], Logger.MessageType.QUESTION)
+			if player_id == multiplayer.get_unique_id():
+				pass
+			else:
+				push_warning("Character recieved an invalid local call")
+		1: # SERVER
+			if multiplayer.is_server() == false:
+				pass
+			else:
+				push_warning("Character recieved an invalid server local call")
+		_: # other
+			if multiplayer.get_remote_sender_id() == player_id:
+				#prints(character.name, "recieved appropriate call to trigger action", ACTIONS[idx])
+				pass # LOCAL
+			else:
+				push_warning("Character", character.name, " recieved unsolicited call from PID ", multiplayer.get_remote_sender_id())
+				return
+
+	#print("Action passed tests")
+
 	if idx >= ACTIONS.size() or idx < 0:
+		push_error("Action is invalid")
 		return
 	var action := StringName(ACTIONS[idx] + "_PID_%d" % player_id)
 	if Input.is_action_pressed(action) == pressed:
+		#prints("Ignoring already pressed action", ACTIONS[idx])
 		return
 
 	if pressed:
+		#Logger.log(["Pressing action", action], Logger.MessageType.INFO)
 		Input.action_press(action, strength)
 	else:
+		#Logger.log(["Releasing action", action], Logger.MessageType.INFO)
 		Input.action_release(action)
 

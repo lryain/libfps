@@ -101,14 +101,12 @@ func _auth_callback(client_id: int, buf : PackedByteArray):
 	var dict:Dictionary = bytes_to_var(buf)
 	Logger.log(["_auth_callback recieved data ", str(dict), "from PID", client_id, "or", multiplayer.get_remote_sender_id()], Logger.MessageType.QUESTION)
 	if multiplayer is SceneMultiplayer:
-		multiplayer.complete_auth(client_id)
 		if dict.client_token != "me2":
 			Logger.log(["Client untrustworthy"], Logger.MessageType.ERROR)
 			peer.disconnect_peer(client_id)
-
+			return
 		Logger.log(["Client ", dict.client_name, "authenticated"], Logger.MessageType.SUCCESS)
 		multiplayer.complete_auth(client_id)
-
 
 func create_server(network_peer := ENetMultiplayerPeer.new()):
 	peer = network_peer

@@ -112,6 +112,7 @@ func _process(_delta):
 	last_velocity = character.velocity
 	was_crouched = is_crouched()
 
+
 func _physics_process(delta)-> void:
 	match state:
 		"standing":
@@ -131,6 +132,23 @@ func _physics_process(delta)-> void:
 
 		_:
 			assert(false, "The state ''" + state + "'' does not exist.")
+
+	# LOCAL character must report position and aim to server
+	if multiplayer_character_component:
+		if multiplayer_character_component.multiplayer_role ==\
+				multiplayer_character_component.MultiplayerRole.LOCAL:
+
+			character.set_position_absolute.rpc_id(1, character.global_position)
+			character.set_aim_absolute.rpc_id(1, character.global_rotation.y, character.head.rotation.x)
+
+		elif multiplayer_character_component.multiplayer_role ==\
+				multiplayer_character_component.MultiplayerRole.SERVER:
+
+			# TODO add prediction discrepancy analysis and server reconciliation here
+			character.set_position_absolute.rpc_id(-multiplayer_character_component.player_id,\
+					character.global_position) # forward position to peers
+			character.set_aim_absolute.rpc_id(-multiplayer_character_component.player_id,\
+					character.global_rotation.y, character.head.rotation.x) # forward aim to peers
 
 
 func get_new_state() -> StringName:

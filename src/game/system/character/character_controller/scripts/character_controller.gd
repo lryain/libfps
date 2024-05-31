@@ -45,7 +45,7 @@ func get_action_name(action_name : StringName) -> StringName:
 	if multiplayer_character_component: # is this character controller networked?
 		# if so - all actions will be parsed through it
 		return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
-	else: # if it's single-plkayer only
+	else: # if it's single-plkayer onlya
 		return action_name # we use the default actions
 
 	# TODO This was very, very explicit. I shortened it to a single if above but just in case I'm leaving it here...
@@ -58,6 +58,21 @@ func get_action_name(action_name : StringName) -> StringName:
 				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
 			#_:
 				#return action_name
+
+func set_character_visible_color_and_name() -> void:
+	var material := StandardMaterial3D.new()
+	var character_color: Color
+	var character_name: String
+	if not multiplayer_character_component:
+		character_color = Color.WEB_GRAY
+		character_name = "single player character"
+	else:
+		character_color = Logger._get_color_from_pid(int(str(name)))
+		character_name = character_name
+
+	material.albedo_color = character_color
+	collision_shape_mesh.set_surface_override_material(0, material)
+
 
 func _init() -> void:
 	super()
@@ -79,8 +94,11 @@ func _init() -> void:
 		multiplayer_character_component.multiplayer_role = MultiplayerCharacterComponent.MultiplayerRole.REMOTE
 
 	Logger.log(["Character", name,"determined it's multiplayer role to be",\
-	MultiplayerCharacterComponent.MultiplayerRole.keys()[multiplayer_character_component.multiplayer_role]],\
-	Logger.MessageType.INFO)
+			MultiplayerCharacterComponent.MultiplayerRole.keys()[multiplayer_character_component.multiplayer_role]],\
+			Logger.MessageType.INFO)
+
+	# TODO Characetr metadata needs it's own class/resource and path
+	set_character_visible_color_and_name()
 
 
 #WARNING:
@@ -191,22 +209,36 @@ func apply_friction(friction: float, min_friction: float = 0, exponent: float = 
 	velocity += up_velocity if ignore_up_velocity else Vector3.ZERO
 
 
+func check_server_passthrough(remote_sender_id: int) -> bool:
+	if multiplayer.is_server() and\
+			remote_sender_id == multiplayer_character_component.player_id:
+		return true
+	else:
+		return false
+
+
 # ensure only local and server can influence a character
-func check_rpc_privilage(method: Callable):
+func check_rpc_privilage(remote_sender_id: int, method: Callable) -> bool:
 	if multiplayer_character_component: # do we have network at all?
-		match multiplayer.get_remote_sender_id():
+		match remote_sender_id:
 			0: # is local call
+				#Logger.log(["Allowed", method, "recieved by PID", multiplayer_character_component.player_id, "coming from PID", remote_sender_id], Logger.MessageType.SUCCESS)
 				return true
 			1: # from server
+				#Logger.log(["Allowed", method, "recieved by PID", multiplayer_character_component.player_id, "coming from PID", remote_sender_id], Logger.MessageType.SUCCESS)
 				return true
 			multiplayer_character_component.player_id: # from owner
 				if not multiplayer.is_server(): # only server is allowed to listen to the peer directly
-					Logger.log(["Denied ", method, " RPC recieved by PID ", multiplayer_character_component.player_id, " coming from PID ", multiplayer.get_remote_sender_id()], Logger.MessageType.WARNING)
+					#Logger.log(["Denied", method, "recieved by PID ", multiplayer_character_component.player_id, "coming from PID", remote_sender_id], Logger.MessageType.WARNING)
 					return false
+				else:
+					#Logger.log(["Allowed", method, "recieved by PID", multiplayer_character_component.player_id, "coming from PID", remote_sender_id], Logger.MessageType.SUCCESS)
+					return true
 			_: #everyone else:
-				Logger.log(["Denied ", method, " rpc for PID ", multiplayer_character_component.player_id, " coming from PID ", multiplayer.get_remote_sender_id()], Logger.MessageType.WARNING)
+				#Logger.log(["Denied", method, "for PID", multiplayer_character_component.player_id, "coming from PID", remote_sender_id], Logger.MessageType.WARNING)
 				return false
 	else: # no network, no problem!
+		#Logger.log(["Allowed", method, "as the game is single-player"], Logger.MessageType.SUCCESS)
 		return true
 
 
@@ -216,24 +248,29 @@ func add_yaw(amount)-> void:
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(add_yaw) # this will deny any illegitimate calls to this method
+	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_yaw) # this will deny any illegitimate calls to this method
 
 	rotate_object_local(Vector3.DOWN, deg_to_rad(amount))
 	orthonormalize()
+
+	# If we're the server and this is processing the call from character owner
+	if check_server_passthrough(multiplayer.get_remote_sender_id()):
+		add_yaw.rpc_id(-multiplayer.get_remote_sender_id(), amount)
+
 
 #TODO what if no head
 #Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
 @rpc("any_peer", "call_remote", "reliable")
 func add_pitch(amount)-> void:
 	if not head:
-		Logger.log(["Can't apply pitch rotation with no head!"], Logger.MessageType.ERROR)
+		#Logger.log(["Can't apply pitch rotation with no head!"], Logger.MessageType.ERROR)
 		push_error("Can't apply_pitch with no head!")
 		return
 
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(add_pitch)
+	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_pitch)
 
 	head.rotate_object_local(Vector3.RIGHT, deg_to_rad(amount))
 	head.orthonormalize()
@@ -244,26 +281,32 @@ func add_pitch(amount)-> void:
 @rpc("any_peer", "call_remote", "reliable")
 func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 	if not head:
-		Logger.log(["Can't set_aim_absolute with no head!"], Logger.MessageType.ERROR)
+		#Logger.log(["Can't set_aim_absolute with no head!"], Logger.MessageType.ERROR)
 		push_error("Can't set_aim_absolute with no head!")
 		return
 
-	check_rpc_privilage(set_aim_absolute)
+	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_aim_absolute)
 
 	rotation.y = body_yaw
 	head.rotation.x = head_pitch
 
 	self.orthonormalize()
 	head.orthonormalize()
-	Logger.log(["Set aim absolute", body_yaw, head_pitch], Logger.MessageType.INFO)
+	#Logger.log(["Set aim absolute", body_yaw, head_pitch], Logger.MessageType.INFO)
+
+	# SERVER PASSTHROUGH
+	if check_server_passthrough(multiplayer.get_remote_sender_id()):
+		set_aim_absolute.rpc_id(-multiplayer.get_remote_sender_id(), body_yaw, head_pitch)
 
 
-@rpc("authority", "call_remote", "reliable")
-func set_posision_absolute(pos : Vector3) -> void:
-	check_rpc_privilage(set_aim_absolute)
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func set_position_absolute(pos : Vector3) -> void:
+	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_position_absolute)
 	self.position = pos
-	Logger.log(["Set pos absolute", pos], Logger.MessageType.INFO)
+	#Logger.log(["Set pos absolute", pos], Logger.MessageType.INFO)
 
+	if check_server_passthrough(multiplayer.get_remote_sender_id()):
+		set_position_absolute.rpc_id(-multiplayer.get_remote_sender_id(), pos)
 
 #Clamps the pitch between min_pitch and max_pitch.
 func clamp_pitch()-> void:

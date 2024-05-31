@@ -215,8 +215,8 @@ func set_shape(value):
 
 
 	collision_shape_mesh.mesh = CapsuleMesh.new() if shape == "CapsuleShape3D" else CylinderMesh.new()
-	collision_shape_mesh.mesh.radial_segments = 16
-	collision_shape_mesh.mesh.rings = 2 if shape == "CapsuleShape3D" else 1
+	collision_shape_mesh.mesh.radial_segments = 24
+	collision_shape_mesh.mesh.rings = 3 if shape == "CapsuleShape3D" else 1
 	collision_shape_mesh.set("gi_mode", 0)
 
 	set_shape_debug(shape_debug)
