@@ -1,0 +1,5373 @@
+{
+	"lib": [
+		{
+			"connections": [
+				{
+					"from": "blend_10",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "blend_11",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 6
+				},
+				{
+					"from": "blend_2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 7
+				},
+				{
+					"from": "blend_6",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "blend_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "blend_8",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "blend_9",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 9,
+					"to": "blend_6",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 10,
+					"to": "blend_7",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 11,
+					"to": "blend_8",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 12,
+					"to": "blend_9",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 14,
+					"to": "blend_10",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 15,
+					"to": "blend_11",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 16,
+					"to": "blend_2",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 13,
+					"to": "blend_3",
+					"to_port": 1
+				},
+				{
+					"from": "blend_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_10",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_11",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_6",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_7",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_8",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_9",
+					"to_port": 2
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_3",
+					"to_port": 2
+				},
+				{
+					"from": "math",
+					"from_port": 0,
+					"to": "reroute",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "shape",
+					"to_port": 1
+				},
+				{
+					"from": "shape",
+					"from_port": 0,
+					"to": "blend_6",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "shape",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend_2",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "shape_2",
+					"to_port": 1
+				},
+				{
+					"from": "shape_2",
+					"from_port": 0,
+					"to": "blend_7",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "shape_2",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "shape_4",
+					"to_port": 1
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "shape_4",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "shape_3",
+					"to_port": 1
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "shape_3",
+					"to_port": 0
+				},
+				{
+					"from": "uniform",
+					"from_port": 0,
+					"to": "shape_5",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "shape_5",
+					"to_port": 1
+				},
+				{
+					"from": "shape_3",
+					"from_port": 0,
+					"to": "blend_9",
+					"to_port": 0
+				},
+				{
+					"from": "shape_4",
+					"from_port": 0,
+					"to": "blend_8",
+					"to_port": 0
+				},
+				{
+					"from": "shape_5",
+					"from_port": 0,
+					"to": "blend_3",
+					"to_port": 0
+				},
+				{
+					"from": "shape_6",
+					"from_port": 0,
+					"to": "blend_10",
+					"to_port": 0
+				},
+				{
+					"from": "shape_7",
+					"from_port": 0,
+					"to": "blend_11",
+					"to_port": 0
+				},
+				{
+					"from": "shape_8",
+					"from_port": 0,
+					"to": "blend_2",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale_2",
+					"from_port": 0,
+					"to": "shape_6",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "shape_7",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale_2",
+					"from_port": 0,
+					"to": "shape_8",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "shape_9",
+					"to_port": 1
+				},
+				{
+					"from": "shape_9",
+					"from_port": 0,
+					"to": "math",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale_3",
+					"from_port": 0,
+					"to": "shape_9",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "shape_6",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "shape_7",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 8,
+					"to": "shape_8",
+					"to_port": 1
+				}
+			],
+			"icon_data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAfBJREFUaIHtmj9Iw0AUh38XK622TUrBSaGLcxdXJ8HJSXByEpzERVwEF3ERXMRFnAQnJ8HJSXBydensUnATJFetVmyNw2u1f9ImV0jvepePUO7evZR77zuyJMxLAg7gALnWoP3qCdazqMDizKqA8ebA4sziYBVmcVhtv+xv2qimwW1wG67THHAbrg3uP3U80GW3Bv/jn46phTEnLkA2cQGyiQuQTWKIe/KpRl70ngyQAWYDsljxWfSPx96AcAGJlBfFPgivNCd6i2kGZiJsP+GVbaF8owzMR95+wnMFkkMXsDCi3RMuD5tpyBFaGmn7iXIlVJoJBlYltJ8ovQXnaG9gQ1r7iYf3gISBBexI3j1xWx20qvEROlCi/cTVR98lXQ2cKNR+4vzTP66lgQvl2k8c13yCPQVcK7p7Yv+rO6LZEbpTuv3E9nfHVDMDy0zSNgQ4m+yYamYAwJrSEo6S3RE/A5uK1rCX8gnqd4SIXeUkbE35x3U1AOBQIQnr032XNDYA4FQJCSvpQatBBi4l17CYCUjQ+wgRN9IkFLPBOSYYAHAvQUIh3KsmQwwAeByphJwTNlPEwNOIamA5gWRzjhDxErkEVgj3aqmFaQaAei1CCSZ+rTLM90KvtYmovhtF6Mdni7E3EBcgm7gA2cQFyOYXa5uL46/PFawAAAAASUVORK5CYII=",
+			"label": "PBR Blend",
+			"longdesc": "",
+			"name": "graph_29",
+			"nodes": [
+				{
+					"name": "blend_8",
+					"node_position": {
+						"x": 1223.222412,
+						"y": -57.547791
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 3
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_7",
+					"node_position": {
+						"x": 1230.222412,
+						"y": -184.547791
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 0
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_6",
+					"node_position": {
+						"x": 1232.624146,
+						"y": -312.426025
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 0
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_9",
+					"node_position": {
+						"x": 1224.222412,
+						"y": 65.452209
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 0
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_10",
+					"node_position": {
+						"x": 1219.422485,
+						"y": 297.532227
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 2
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_11",
+					"node_position": {
+						"x": 1213.422485,
+						"y": 421.532227
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 0
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 206.422485,
+						"y": -129.781815
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 0,
+							"name": "Opacity",
+							"type": "f"
+						},
+						{
+							"group_size": 8,
+							"longdesc": "",
+							"name": "FG Albedo",
+							"shortdesc": "FG Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Rougness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "FG AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "FG Alpha",
+							"type": "f"
+						},
+						{
+							"group_size": 8,
+							"name": "BG Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "BG Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "BG Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "BG Emision",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "BG normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "BG AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "BG Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "BG Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1842.624146,
+						"y": 132.218185
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 1123.01123,
+						"y": -950.506042
+					},
+					"parameters": {
+						"opacity": 1,
+						"param0": 0,
+						"param1": 0,
+						"param10": 3,
+						"param11": 0,
+						"param12": 2,
+						"param13": 0,
+						"param14": 0,
+						"param15": 0,
+						"param2": 0,
+						"param3": 0,
+						"param4": 4,
+						"param5": 0,
+						"param6": 0,
+						"param7": 0,
+						"param8": 0,
+						"param9": 0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"default": 1,
+							"label": "Opacity",
+							"max": 1,
+							"min": 0,
+							"name": "opacity",
+							"shortdesc": "Opacity",
+							"step": 0.01,
+							"type": "named_parameter"
+						},
+						{
+							"label": "Albedo Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_6",
+									"widget": "amount"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Metallic Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_7",
+									"widget": "amount"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_8",
+									"widget": "amount"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Emission Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_9",
+									"widget": "amount"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_3",
+									"widget": "amount"
+								}
+							],
+							"name": "param15",
+							"type": "linked_control"
+						},
+						{
+							"label": "AO Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_10",
+									"widget": "amount"
+								}
+							],
+							"name": "param5",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_11",
+									"widget": "amount"
+								}
+							],
+							"name": "param6",
+							"type": "linked_control"
+						},
+						{
+							"label": "Alpha Mix",
+							"linked_widgets": [
+								{
+									"node": "blend_2",
+									"widget": "amount"
+								}
+							],
+							"name": "param7",
+							"type": "linked_control"
+						},
+						{
+							"label": "Albedo Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_6",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param8",
+							"type": "linked_control"
+						},
+						{
+							"label": "Metallic Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_7",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param9",
+							"type": "linked_control"
+						},
+						{
+							"label": "Roughness Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_8",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param10",
+							"type": "linked_control"
+						},
+						{
+							"label": "Emission Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_9",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param11",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_3",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						},
+						{
+							"label": "AO Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_10",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param12",
+							"type": "linked_control"
+						},
+						{
+							"label": "Depth Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_11",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param13",
+							"type": "linked_control"
+						},
+						{
+							"label": "Alpha Mode",
+							"linked_widgets": [
+								{
+									"node": "blend_2",
+									"widget": "blend_type"
+								}
+							],
+							"name": "param14",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "blend_2",
+					"node_position": {
+						"x": 1215.275635,
+						"y": 542.003784
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 0
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "blend_3",
+					"node_position": {
+						"x": 1225.821045,
+						"y": 180.458313
+					},
+					"parameters": {
+						"amount": 0,
+						"blend_type": 4
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "math",
+					"node_position": {
+						"x": 829.039185,
+						"y": 595.951599
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": "$opacity",
+						"op": 2
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "reroute",
+					"node_position": {
+						"x": 1086.422485,
+						"y": 620.218201
+					},
+					"parameters": {
+
+					},
+					"seed": 32555,
+					"type": "reroute"
+				},
+				{
+					"name": "shape",
+					"node_position": {
+						"x": 843.67804,
+						"y": -256.896515
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "rgb"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"rgb": "$in($uv)",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "uniform_greyscale",
+					"node_position": {
+						"x": 361.066956,
+						"y": -284.452057
+					},
+					"parameters": {
+						"color": 0
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "shape_2",
+					"node_position": {
+						"x": 842.594727,
+						"y": -164.979858
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "shape_3",
+					"node_position": {
+						"x": 848.122498,
+						"y": 38.325745
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "rgb"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"rgb": "$in($uv)",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "shape_4",
+					"node_position": {
+						"x": 846.142578,
+						"y": -50.646484
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "shape_5",
+					"node_position": {
+						"x": 856.142517,
+						"y": 130.353516
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "rgb"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"rgb": "$in($uv)",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "uniform",
+					"node_position": {
+						"x": 377.142578,
+						"y": -361.646484
+					},
+					"parameters": {
+						"color": {
+							"a": 1,
+							"b": 0,
+							"g": 0.501961,
+							"r": 0.501961,
+							"type": "Color"
+						}
+					},
+					"seed_int": 0,
+					"type": "uniform"
+				},
+				{
+					"name": "shape_6",
+					"node_position": {
+						"x": 851.142578,
+						"y": 222.353516
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "shape_7",
+					"node_position": {
+						"x": 867.142578,
+						"y": 322.353516
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "shape_8",
+					"node_position": {
+						"x": 856.142578,
+						"y": 426.353516
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "uniform_greyscale_2",
+					"node_position": {
+						"x": 367.58252,
+						"y": -210.686554
+					},
+					"parameters": {
+						"color": 1
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "shape_9",
+					"node_position": {
+						"x": 623.58252,
+						"y": 566.313477
+					},
+					"parameters": {
+
+					},
+					"seed": -39526,
+					"shader_model": {
+						"code": "",
+						"global": "",
+						"inputs": [
+							{
+								"default": "vec3(0.0)",
+								"label": "Default",
+								"name": "default",
+								"type": "f"
+							},
+							{
+								"default": "$default($uv)",
+								"label": "Input",
+								"name": "in",
+								"type": "f"
+							}
+						],
+						"instance": "",
+						"name": "Default value",
+						"outputs": [
+							{
+								"f": "$in($uv)",
+								"type": "f"
+							}
+						],
+						"parameters": [
+
+						]
+					},
+					"type": "shader"
+				},
+				{
+					"name": "uniform_greyscale_3",
+					"node_position": {
+						"x": 361.58252,
+						"y": 564.313477
+					},
+					"parameters": {
+						"color": 1
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				}
+			],
+			"parameters": {
+				"opacity": 1,
+				"param0": 0,
+				"param1": 0,
+				"param10": 3,
+				"param11": 0,
+				"param12": 2,
+				"param13": 0,
+				"param14": 0,
+				"param15": 0,
+				"param2": 0,
+				"param3": 0,
+				"param4": 4,
+				"param5": 0,
+				"param6": 0,
+				"param7": 0,
+				"param8": 0,
+				"param9": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"tree_item": "PBR Blend",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "transform2_7",
+					"to_port": 0
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "transform2_7",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "transform2_7",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "transform2_7",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "transform2_7",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "transform2_7",
+					"to_port": 5
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "transform2_7",
+					"to_port": 6
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "transform2_7",
+					"to_port": 7
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 4,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 6,
+					"to": "gen_outputs",
+					"to_port": 6
+				},
+				{
+					"from": "transform2_7",
+					"from_port": 7,
+					"to": "gen_outputs",
+					"to_port": 7
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 8,
+					"to": "transform2_7",
+					"to_port": 8
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 9,
+					"to": "transform2_7",
+					"to_port": 9
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 10,
+					"to": "transform2_7",
+					"to_port": 10
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 11,
+					"to": "transform2_7",
+					"to_port": 11
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 12,
+					"to": "transform2_7",
+					"to_port": 12
+				}
+			],
+			"icon_data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAphJREFUaIHV2LFv00AUx/HvnaFVhRoiUaNKlVgYmFBXNjJU6sRSCSliKxsSLOwIqv4BLP0HmNmYI4E6lBmVpRsDXXAGFlqFNDFD1OAmjWO/e3fRvSFKh8SfX9/54nsmZ3G1CincLbxe/XNwh8zYrkkykq6xmUkybNckmbEZyeiNjVqfkSwogJL+4ndzEQH09PxaCx5AVU8WOIC2PmwHPOgDdsCPPlQHvOmDdMCn3n8HPOs9d8C/3mcHgujJUj8BQulXz5c9BAioT3O0A4TVp0PdAMH1qh1YhF6vA/P0w/RxspKr69Mco3CkLNFvT379x7+3FPXp0D3AtP7FZ+61Sj6x129q6Z07MNa/esuzd9U/1x6kKnq3Doz1XyXfsTnccNevyW/i4v9eVN/sqbu+gawDxXX/yWkNmpMtFz0IOjBx17pV/qDjoq8fYHrPca5850Csp94Sqr9jVi/T7gj0dQJc+2v1WnOyah7+rKun6hKa9VurV63drkBPpQ7UeVIQl1nvCfTM70AQPSDTzwtQ/oypWjI9ZQHmPSEr1v2GUD87QIXne8UAYv2MABXOVnb5i2YAqf66ANVOht97S1r640O5nslttOa59unSH/cAz1fkeq50oP6pfK/fdA/goi8EkM4U2gPX/chFfxnAbSKyOdwQ64/2nfSAyZXmOX3zQ3D5Dzed9IDVmkaZk61aFz7aV9ADJn+kOUvLdw5KLnZ8yPtt17t2KsAT5Ulg/ublxDVcnhTmllWfY5p2B2jtds16r3Hbrx644WMKKztbyWryJvY0Q/ak5/8SilNPsQMx6hl3IFI9ow7EqwfMxVnEesBGrQfi1gM2aj1go9YDcesBG7UeItcz2kbj1XO5C8Wqp7iEYtQzXkKR6oF/YFLx1zCHiMUAAAAASUVORK5CYII=",
+			"label": "PBR Transform",
+			"longdesc": "",
+			"name": "graph_5",
+			"nodes": [
+				{
+					"generic_size": 8,
+					"name": "transform2_7",
+					"node_position": {
+						"x": 1463.887329,
+						"y": -77.329788
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 1,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"seed": -51458,
+					"type": "transform2"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 949.622925,
+						"y": -77.74614
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"longdesc": "",
+							"name": "albedo",
+							"shortdesc": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "metallic",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "normal",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "ao",
+							"shortdesc": "Ambient Occlusion",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "transparency",
+							"shortdesc": "Transparency",
+							"type": "f"
+						},
+						{
+							"name": "Translate X",
+							"type": "f"
+						},
+						{
+							"name": "Translate Y",
+							"type": "f"
+						},
+						{
+							"name": "Rotate",
+							"type": "f"
+						},
+						{
+							"name": "Scale X",
+							"type": "f"
+						},
+						{
+							"name": "Scale Y",
+							"type": "f"
+						}
+					],
+					"seed": -8324,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1823.811035,
+						"y": -77.420975
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"longdesc": "",
+							"name": "albedo",
+							"shortdesc": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "metallic",
+							"shortdesc": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "roughness",
+							"shortdesc": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "normal",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "ao",
+							"shortdesc": "Ambient Occlusion",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "depth",
+							"shortdesc": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"longdesc": "",
+							"name": "transparency",
+							"shortdesc": "Transparency",
+							"type": "f"
+						}
+					],
+					"seed": 34690,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 1362.026123,
+						"y": -711.104614
+					},
+					"parameters": {
+						"param0": 0,
+						"param1": 0,
+						"param2": 0,
+						"param3": 1,
+						"param4": 1,
+						"param5": 0
+					},
+					"seed": -20667,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Translate X",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "translate_x"
+								}
+							],
+							"name": "param0",
+							"shortdesc": "Translate X",
+							"type": "linked_control"
+						},
+						{
+							"label": "Translate Y",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "translate_y"
+								}
+							],
+							"name": "param1",
+							"shortdesc": "Translate Y",
+							"type": "linked_control"
+						},
+						{
+							"label": "Rotate",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "rotate"
+								}
+							],
+							"name": "param2",
+							"shortdesc": "Rotate",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale X",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "scale_x"
+								}
+							],
+							"name": "param3",
+							"shortdesc": "Scale X",
+							"type": "linked_control"
+						},
+						{
+							"label": "Scale Y",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "scale_y"
+								}
+							],
+							"name": "param4",
+							"shortdesc": "Scale Y",
+							"type": "linked_control"
+						},
+						{
+							"label": "Mode",
+							"linked_widgets": [
+								{
+									"node": "transform2_7",
+									"widget": "mode"
+								}
+							],
+							"name": "param5",
+							"shortdesc": "Mode",
+							"type": "linked_control"
+						}
+					]
+				}
+			],
+			"parameters": {
+				"param0": 0,
+				"param1": 0,
+				"param2": 0,
+				"param3": 1,
+				"param4": 1,
+				"param5": 0
+			},
+			"seed": 32296,
+			"shortdesc": "",
+			"tree_item": "PBR Transform",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "graph",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "graph",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "graph_2",
+					"to_port": 0
+				},
+				{
+					"from": "graph_2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "graph_3",
+					"to_port": 0
+				},
+				{
+					"from": "graph_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "graph_4",
+					"to_port": 0
+				},
+				{
+					"from": "graph_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "graph_6",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "graph_7",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "graph_8",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "graph_5",
+					"to_port": 0
+				},
+				{
+					"from": "graph_6",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "graph_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "graph_8",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 6
+				},
+				{
+					"from": "graph_5",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 7
+				}
+			],
+			"icon_data": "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",
+			"label": "PBR Supersampling Buffer",
+			"longdesc": "",
+			"name": "graph_23",
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 432.422485,
+						"y": -120.781815
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 1875.624146,
+						"y": -107.781815
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Metallic",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Roughness",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Emission",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "Normal",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "AO",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Depth",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "Alpha",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 1105.651245,
+						"y": -729.426025
+					},
+					"parameters": {
+						"param0": 0,
+						"param1": 11,
+						"param10": 0,
+						"param2": 1,
+						"param3": 1,
+						"param4": 0,
+						"param5": 0,
+						"param6": 0,
+						"param7": 0,
+						"param8": 0,
+						"param9": 0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Resolution",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param1"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						},
+						{
+							"label": "Supersample Count",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_8",
+									"widget": "param2"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param2"
+								}
+							],
+							"name": "param2",
+							"type": "linked_control"
+						},
+						{
+							"label": "Supersample Width",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_8",
+									"widget": "param3"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param3"
+								}
+							],
+							"name": "param3",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Albedo",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param0"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Metallic",
+							"linked_widgets": [
+								{
+									"node": "graph_2",
+									"widget": "param0"
+								}
+							],
+							"name": "param4",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Roughness",
+							"linked_widgets": [
+								{
+									"node": "graph_3",
+									"widget": "param0"
+								}
+							],
+							"name": "param5",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Emission",
+							"linked_widgets": [
+								{
+									"node": "graph_4",
+									"widget": "param0"
+								}
+							],
+							"name": "param6",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Normal",
+							"linked_widgets": [
+								{
+									"node": "graph_6",
+									"widget": "param0"
+								}
+							],
+							"name": "param7",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer AO",
+							"linked_widgets": [
+								{
+									"node": "graph_7",
+									"widget": "param0"
+								}
+							],
+							"name": "param8",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Depth",
+							"linked_widgets": [
+								{
+									"node": "graph_8",
+									"widget": "param0"
+								}
+							],
+							"name": "param9",
+							"type": "linked_control"
+						},
+						{
+							"label": "Buffer Alpha",
+							"linked_widgets": [
+								{
+									"node": "graph_5",
+									"widget": "param0"
+								}
+							],
+							"name": "param10",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph",
+					"node_position": {
+						"x": 1215.467651,
+						"y": -151.828415
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 11
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 11,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 11,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 11,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_2",
+					"node_position": {
+						"x": 1214.741211,
+						"y": -15.072571
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_3",
+					"node_position": {
+						"x": 1213.10437,
+						"y": 119.5495
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_4",
+					"node_position": {
+						"x": 1212.37793,
+						"y": 256.305359
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_5",
+					"node_position": {
+						"x": 1215.577393,
+						"y": 811.457031
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_6",
+					"node_position": {
+						"x": 1218.667114,
+						"y": 403.323242
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_7",
+					"node_position": {
+						"x": 1217.940674,
+						"y": 540.079102
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "buffer_2",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "supersample",
+							"to_port": 0
+						},
+						{
+							"from": "supersample",
+							"from_port": 0,
+							"to": "buffer_2",
+							"to_port": 0
+						}
+					],
+					"label": "Toggleble Supersampling Buffer",
+					"longdesc": "",
+					"name": "graph_8",
+					"node_position": {
+						"x": 1216.303833,
+						"y": 674.701172
+					},
+					"nodes": [
+						{
+							"name": "buffer_2",
+							"node_position": {
+								"x": 1391.487793,
+								"y": -162.708374
+							},
+							"parameters": {
+								"size": 10
+							},
+							"seed_int": 0,
+							"type": "buffer",
+							"version": 1
+						},
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 1758.607422,
+								"y": -47.788452
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 0
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 728.487793,
+								"y": -58.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 2020.607422,
+								"y": -47.748413
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "port0",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 1214.547607,
+								"y": -457.708374
+							},
+							"parameters": {
+								"param0": 0,
+								"param1": 10,
+								"param2": 1,
+								"param3": 1
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Buffer Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Resolution",
+									"linked_widgets": [
+										{
+											"node": "buffer_2",
+											"widget": "size"
+										},
+										{
+											"node": "supersample",
+											"widget": "size"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Count",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "count"
+										}
+									],
+									"name": "param2",
+									"type": "linked_control"
+								},
+								{
+									"label": "Supersample Width",
+									"linked_widgets": [
+										{
+											"node": "supersample",
+											"widget": "width"
+										}
+									],
+									"name": "param3",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "supersample",
+							"node_position": {
+								"x": 1141.847656,
+								"y": -170.140381
+							},
+							"parameters": {
+								"count": 1,
+								"size": 10,
+								"width": 1
+							},
+							"seed_int": 0,
+							"type": "supersample"
+						}
+					],
+					"parameters": {
+						"param0": 0,
+						"param1": 10,
+						"param2": 1,
+						"param3": 1
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				}
+			],
+			"parameters": {
+				"param0": 0,
+				"param1": 11,
+				"param10": 0,
+				"param2": 1,
+				"param3": 1,
+				"param4": 0,
+				"param5": 0,
+				"param6": 0,
+				"param7": 0,
+				"param8": 0,
+				"param9": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"tree_item": "PBR Supersampling Buffer",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "gen_outputs",
+					"to_port": 7
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "graph",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "graph_2",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "graph_3",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "graph_4",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "graph_5",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "graph_6",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "graph_7",
+					"to_port": 1
+				},
+				{
+					"from": "graph",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "graph_2",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "graph_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "graph_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "graph_5",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "graph_6",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "graph_7",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 6
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_2",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_3",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_4",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_5",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_6",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph_7",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "graph",
+					"to_port": 0
+				},
+				{
+					"from": "edge_detect_2",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "edge_detect_2",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "reroute",
+					"to_port": 0
+				}
+			],
+			"icon_data": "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",
+			"label": "PBR Output Adapter",
+			"longdesc": "",
+			"name": "graph_3",
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -1483.872925,
+						"y": -252.230576
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"longdesc": "",
+							"name": "Albedo",
+							"shortdesc": "",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port1",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port2",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port3",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port4",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port5",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port6",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port7",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 671.092102,
+						"y": -269.894409
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port1",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port2",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port3",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port4",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port5",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port6",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port7",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 17.767639,
+						"y": -468.5672
+					},
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Dilate",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param0"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param0"
+								}
+							],
+							"name": "param0",
+							"type": "linked_control"
+						},
+						{
+							"label": "Resolution",
+							"linked_widgets": [
+								{
+									"node": "graph",
+									"widget": "param1"
+								},
+								{
+									"node": "edge_detect_2",
+									"widget": "size"
+								},
+								{
+									"node": "graph_2",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_3",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_4",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_5",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_6",
+									"widget": "param1"
+								},
+								{
+									"node": "graph_7",
+									"widget": "param1"
+								}
+							],
+							"name": "param1",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "edge_detect_2",
+					"node_position": {
+						"x": -954.269897,
+						"y": 303.140656
+					},
+					"parameters": {
+						"size": 11,
+						"threshold": 0,
+						"width": 1
+					},
+					"seed_int": 0,
+					"type": "edge_detect"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph",
+					"node_position": {
+						"x": 158.526901,
+						"y": -272.090088
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_2",
+					"node_position": {
+						"x": 158.341995,
+						"y": -186.909683
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_3",
+					"node_position": {
+						"x": 159.281815,
+						"y": -99.510582
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_4",
+					"node_position": {
+						"x": 160.221497,
+						"y": -13.05127
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_5",
+					"node_position": {
+						"x": 153.53447,
+						"y": 80.996597
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_6",
+					"node_position": {
+						"x": 148.193161,
+						"y": 168.30191
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "dilate",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "dilate",
+							"to_port": 1
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 1,
+							"to": "switch",
+							"to_port": 0
+						},
+						{
+							"from": "dilate",
+							"from_port": 0,
+							"to": "switch",
+							"to_port": 2
+						},
+						{
+							"from": "switch",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						}
+					],
+					"label": "Dilate Channel",
+					"longdesc": "",
+					"name": "graph_7",
+					"node_position": {
+						"x": 154.771652,
+						"y": 252.881714
+					},
+					"nodes": [
+						{
+							"name": "switch",
+							"node_position": {
+								"x": 355.756287,
+								"y": 141.488495
+							},
+							"parameters": {
+								"choices": 2,
+								"outputs": 2,
+								"source": 1
+							},
+							"seed_int": 0,
+							"type": "switch"
+						},
+						{
+							"name": "dilate",
+							"node_position": {
+								"x": 138.910095,
+								"y": -8.137267
+							},
+							"parameters": {
+								"param0": 11,
+								"param1": 1,
+								"param2": 1,
+								"param3": 0,
+								"param4": true
+							},
+							"seed_int": 0,
+							"type": "dilate"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -358.265625,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Mask",
+									"type": "f"
+								},
+								{
+									"name": "Input",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 655.756287,
+								"y": 141.16568
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"name": "Output",
+									"type": "rgb"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 48.745331,
+								"y": -159.15715
+							},
+							"parameters": {
+								"param0": 1,
+								"param1": 11
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "Enabled",
+									"linked_widgets": [
+										{
+											"node": "switch",
+											"widget": "source"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "Res",
+									"linked_widgets": [
+										{
+											"node": "dilate",
+											"widget": "param0"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						}
+					],
+					"parameters": {
+						"param0": 1,
+						"param1": 11
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": -649.549744,
+						"y": 273.178833
+					},
+					"parameters": {
+						"clamp": true,
+						"default_in1": 1,
+						"default_in2": 0,
+						"op": 1
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "reroute",
+					"node_position": {
+						"x": -165.249084,
+						"y": 314.036835
+					},
+					"parameters": {
+
+					},
+					"seed": -4033,
+					"type": "reroute"
+				}
+			],
+			"parameters": {
+				"param0": 1,
+				"param1": 11
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"tree_item": "PBR Dilate",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "gen_inputs",
+					"from_port": 7,
+					"to": "gen_outputs",
+					"to_port": 7
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 2,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 3,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 4,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 5,
+					"to": "gen_outputs",
+					"to_port": 5
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 6,
+					"to": "gen_outputs",
+					"to_port": 6
+				}
+			],
+			"icon_data": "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",
+			"label": "PBR Dilate",
+			"longdesc": "",
+			"name": "graph_2",
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 242.718857,
+						"y": -269.00528
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 8,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port1",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port2",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port3",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port4",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port5",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port6",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port7",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 661.447021,
+						"y": -268.929901
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 7,
+							"name": "Albedo",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port1",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port2",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port3",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port4",
+							"type": "rgb"
+						},
+						{
+							"group_size": 0,
+							"name": "port5",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port6",
+							"type": "f"
+						},
+						{
+							"group_size": 0,
+							"name": "port7",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 694.156555,
+						"y": -475.511658
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+
+					]
+				}
+			],
+			"parameters": {
+
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"tree_item": "PBR Output",
+			"type": "graph"
+		}
+	],
+	"name": "PBR Tools 1.0"
+}
