@@ -82,7 +82,7 @@ func _exit_tree():
 
 
 ## Poll and trigger inputs for multiplayer character
-func _process(delta):
+func _process(_delta):
 
 	# decide who gets the rpc call
 	var rpc_target_id : int

@@ -138,7 +138,8 @@ func move()-> void:
 	if !is_on_floor() and was_on_floor:
 		apply_floor_snap()
 
-	var travel: Vector3 = (global_position - start_position)
+	#FIXME This variable is never used
+	var _travel: Vector3 = (global_position - start_position)
 
 	var new_velocity: Vector3 = get_real_velocity()
 
@@ -218,7 +219,7 @@ func check_server_passthrough(remote_sender_id: int) -> bool:
 
 
 # ensure only local and server can influence a character
-func check_rpc_privilage(remote_sender_id: int, method: Callable) -> bool:
+func check_rpc_privilage(remote_sender_id: int) -> bool: #method: Callable) -> bool:
 	if multiplayer_character_component: # do we have network at all?
 		match remote_sender_id:
 			0: # is local call
@@ -248,7 +249,7 @@ func add_yaw(amount)-> void:
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_yaw) # this will deny any illegitimate calls to this method
+	check_rpc_privilage(multiplayer.get_remote_sender_id()) # this will deny any illegitimate calls to this method
 
 	rotate_object_local(Vector3.DOWN, deg_to_rad(amount))
 	orthonormalize()
@@ -270,7 +271,7 @@ func add_pitch(amount)-> void:
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_pitch)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 
 	head.rotate_object_local(Vector3.RIGHT, deg_to_rad(amount))
 	head.orthonormalize()
@@ -285,7 +286,7 @@ func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 		push_error("Can't set_aim_absolute with no head!")
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_aim_absolute)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 
 	rotation.y = body_yaw
 	head.rotation.x = head_pitch
@@ -301,7 +302,7 @@ func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func set_position_absolute(pos : Vector3) -> void:
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_position_absolute)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 	self.position = pos
 	#Logger.log(["Set pos absolute", pos], Logger.MessageType.INFO)
 

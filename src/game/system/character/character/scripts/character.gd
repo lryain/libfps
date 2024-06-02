@@ -211,10 +211,10 @@ func set_shape(value):
 	if !character_collision_shape:
 		return
 
-	character_collision_shape.shape = CapsuleShape3D.new() if shape == "CapsuleShape3D" else CylinderShape3D.new()
+	character_collision_shape.shape = CapsuleShape3D.new() as Shape3D if shape == "CapsuleShape3D" else CylinderShape3D.new() as Shape3D
 
 
-	collision_shape_mesh.mesh = CapsuleMesh.new() if shape == "CapsuleShape3D" else CylinderMesh.new()
+	collision_shape_mesh.mesh = CapsuleMesh.new() as Mesh if shape == "CapsuleShape3D" else CylinderMesh.new() as Mesh
 	collision_shape_mesh.mesh.radial_segments = 24
 	collision_shape_mesh.mesh.rings = 3 if shape == "CapsuleShape3D" else 1
 	collision_shape_mesh.set("gi_mode", 0)
