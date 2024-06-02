@@ -8,7 +8,7 @@ class_name Server extends Node
 
 var game_state_scene_path := "res://system/game/game_state.tscn"
 var game_state_scene : PackedScene
-var game_state : Node
+var game_state : GameState
 var map_ready := false
 
 

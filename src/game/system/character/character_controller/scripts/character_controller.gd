@@ -210,6 +210,7 @@ func apply_friction(friction: float, min_friction: float = 0, exponent: float = 
 	velocity += up_velocity if ignore_up_velocity else Vector3.ZERO
 
 
+## Verifies if we're the server and the RPC being processed came from the character's owner (player)
 func check_server_passthrough(remote_sender_id: int) -> bool:
 	if multiplayer.is_server() and\
 			remote_sender_id == multiplayer_character_component.player_id:
@@ -218,7 +219,7 @@ func check_server_passthrough(remote_sender_id: int) -> bool:
 		return false
 
 
-# ensure only local and server can influence a character
+## Ensure only local and server can influence a character
 func check_rpc_privilage(remote_sender_id: int) -> bool: #method: Callable) -> bool:
 	if multiplayer_character_component: # do we have network at all?
 		match remote_sender_id:
@@ -243,7 +244,7 @@ func check_rpc_privilage(remote_sender_id: int) -> bool: #method: Callable) -> b
 		return true
 
 
-#Rotates the character around the local Y axis by a given amount (In degrees) to achieve yaw.
+## Rotates the character around the local Y axis by a given amount (In degrees) to achieve yaw.
 @rpc("any_peer", "call_remote", "reliable")
 func add_yaw(amount)-> void:
 	if is_zero_approx(amount):
@@ -259,8 +260,7 @@ func add_yaw(amount)-> void:
 		add_yaw.rpc_id(-multiplayer.get_remote_sender_id(), amount)
 
 
-#TODO what if no head
-#Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
+## Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
 @rpc("any_peer", "call_remote", "reliable")
 func add_pitch(amount)-> void:
 	if not head:
@@ -279,6 +279,7 @@ func add_pitch(amount)-> void:
 	clamp_pitch()
 
 
+## Sets absolute aim angles (in radians)
 @rpc("any_peer", "call_remote", "reliable")
 func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 	if not head:
@@ -300,6 +301,7 @@ func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 		set_aim_absolute.rpc_id(-multiplayer.get_remote_sender_id(), body_yaw, head_pitch)
 
 
+## Sets absolute (global) position of the character
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func set_position_absolute(pos : Vector3) -> void:
 	check_rpc_privilage(multiplayer.get_remote_sender_id())
@@ -309,7 +311,8 @@ func set_position_absolute(pos : Vector3) -> void:
 	if check_server_passthrough(multiplayer.get_remote_sender_id()):
 		set_position_absolute.rpc_id(-multiplayer.get_remote_sender_id(), pos)
 
-#Clamps the pitch between min_pitch and max_pitch.
+
+## Clamps the pitch between min_pitch and max_pitch.
 func clamp_pitch()-> void:
 	if head.rotation.x > deg_to_rad(min_pitch) and head.rotation.x < deg_to_rad(max_pitch):
 		return

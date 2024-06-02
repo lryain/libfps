@@ -2,6 +2,7 @@
 extends CharacterBody3D
 class_name Character
 
+
 ##Character class
 
 @export_enum("CapsuleShape3D", "CylinderShape3D") var shape = "CapsuleShape3D":
