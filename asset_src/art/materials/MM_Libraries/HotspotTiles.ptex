@@ -1,0 +1,5103 @@
+{
+	"connections": [
+		{
+			"from": "graph_5",
+			"from_port": 0,
+			"to": "tones_range",
+			"to_port": 0
+		},
+		{
+			"from": "graph_5",
+			"from_port": 0,
+			"to": "tones_range_2",
+			"to_port": 0
+		},
+		{
+			"from": "tones_range",
+			"from_port": 0,
+			"to": "blend2_2",
+			"to_port": 0
+		},
+		{
+			"from": "tones_range_2",
+			"from_port": 0,
+			"to": "blend2_2",
+			"to_port": 1
+		},
+		{
+			"from": "graph_5",
+			"from_port": 0,
+			"to": "tones_range_3",
+			"to_port": 0
+		},
+		{
+			"from": "blend2_2",
+			"from_port": 0,
+			"to": "graph_7",
+			"to_port": 0
+		},
+		{
+			"from": "tones_range_3",
+			"from_port": 0,
+			"to": "graph_7",
+			"to_port": 1
+		},
+		{
+			"from": "tones_range_3",
+			"from_port": 0,
+			"to": "graph_2",
+			"to_port": 1
+		},
+		{
+			"from": "tones_range_2",
+			"from_port": 0,
+			"to": "graph_2",
+			"to_port": 0
+		},
+		{
+			"from": "graph_2",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "16168",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"export_paths": {
+
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 30.240004,
+				"y": 102.240013
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"ao": 1,
+				"depth_scale": 0.5,
+				"emission_energy": 1,
+				"flags_transparent": true,
+				"metallic": 0,
+				"normal": 1,
+				"roughness": 1,
+				"size": 11,
+				"sss": 1
+			},
+			"seed_int": 0,
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "bricks3_2",
+					"from_port": 1,
+					"to": "fill_to_position",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position",
+					"from_port": 0,
+					"to": "math_7",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position_2",
+					"from_port": 0,
+					"to": "math_8",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 1,
+					"to": "fill_to_position_2",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "rotate",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 1
+				},
+				{
+					"from": "fill_to_position_3",
+					"from_port": 0,
+					"to": "math_9",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 1,
+					"to": "fill_to_position_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_2",
+					"from_port": 0,
+					"to": "reroute",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 1
+				},
+				{
+					"from": "math_7",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 2
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 3
+				},
+				{
+					"from": "math_8",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 4
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 5
+				},
+				{
+					"from": "math_9",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 6
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "tones_step",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step",
+					"from_port": 0,
+					"to": "fill",
+					"to_port": 0
+				},
+				{
+					"from": "fill",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "normal_map2",
+					"to_port": 0
+				},
+				{
+					"from": "normal_map2",
+					"from_port": 0,
+					"to": "tones_step_4",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "fill_to_position_4",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 1,
+					"to": "fill_to_position_4",
+					"to_port": 0
+				},
+				{
+					"from": "blend2",
+					"from_port": 0,
+					"to": "reroute_6",
+					"to_port": 0
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 8
+				},
+				{
+					"from": "bricks3_6",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 7
+				}
+			],
+			"label": "HotspotTiles (unfa)",
+			"longdesc": "",
+			"name": "graph_4",
+			"node_position": {
+				"x": -805.71051,
+				"y": -140.980026
+			},
+			"nodes": [
+				{
+					"name": "bricks3_2",
+					"node_position": {
+						"x": -4301.662109,
+						"y": 937.005676
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 2,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "math_7",
+					"node_position": {
+						"x": -3600,
+						"y": 1080
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.5,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "bricks3_3",
+					"node_position": {
+						"x": -4297.495605,
+						"y": 1214.783569
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 4,
+						"corner": 0.03,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "reroute_6",
+					"node_position": {
+						"x": -2580,
+						"y": 1200
+					},
+					"parameters": {
+
+					},
+					"seed": -33144,
+					"type": "reroute"
+				},
+				{
+					"name": "math_8",
+					"node_position": {
+						"x": -3540,
+						"y": 1360
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.23,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position_2",
+					"node_position": {
+						"x": -3783.905029,
+						"y": 1381.568726
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_4",
+					"node_position": {
+						"x": -4300.162109,
+						"y": 1492.561279
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 8,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_3",
+					"node_position": {
+						"x": -3750.825195,
+						"y": 1646.161865
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_5",
+					"node_position": {
+						"x": -4292.977539,
+						"y": 1769.862427
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 16,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate",
+					"node_position": {
+						"x": -2540,
+						"y": 1320
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "math_9",
+					"node_position": {
+						"x": -3561.936035,
+						"y": 1638.768799
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.15,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position",
+					"node_position": {
+						"x": -3800,
+						"y": 1120
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "blend_16",
+					"node_position": {
+						"x": -2220,
+						"y": 1160
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 10
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -4800,
+						"y": 400
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": -1420,
+						"y": 1120
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "Tiles",
+							"shortdesc": "Tiles",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "Fill",
+							"shortdesc": "Fill",
+							"type": "fill"
+						},
+						{
+							"longdesc": "",
+							"name": "Normal",
+							"shortdesc": "Normalö",
+							"type": "rgb"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": -5040,
+						"y": 1760
+					},
+					"parameters": {
+						"param0": 0,
+						"param1": 0.01,
+						"param2": 11,
+						"param3": 11,
+						"param4": -0.408147,
+						"param5": -0.495514,
+						"param6": 1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Mortar",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "mortar"
+								}
+							],
+							"name": "param0",
+							"shortdesc": "Mortal of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_6",
+									"widget": "bevel"
+								}
+							],
+							"name": "param1",
+							"shortdesc": "Bevel of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fill resolution",
+							"linked_widgets": [
+								{
+									"node": "fill",
+									"widget": "size"
+								}
+							],
+							"name": "param2",
+							"shortdesc": "Resolution of the fill output",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal map resolution",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "size"
+								}
+							],
+							"name": "param3",
+							"shortdesc": "Resolution of the normal map",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal buffer",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "buffer"
+								}
+							],
+							"name": "param6",
+							"shortdesc": "Use buffer in the normal map node",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample X",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "px"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param4",
+							"shortdesc": "X position of the sample point",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample Y",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "py"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param5",
+							"shortdesc": "Y position of the sample point.",
+							"type": "linked_control"
+						}
+					]
+				},
+				{
+					"name": "reroute",
+					"node_position": {
+						"x": -3388.803711,
+						"y": 969.573608
+					},
+					"parameters": {
+
+					},
+					"seed": -55989,
+					"type": "reroute"
+				},
+				{
+					"generic_size": 4,
+					"name": "blend2",
+					"node_position": {
+						"x": -3000,
+						"y": 1000
+					},
+					"parameters": {
+						"amount1": 1,
+						"amount2": 1,
+						"amount3": 1,
+						"amount4": 1,
+						"blend_type1": 0,
+						"blend_type2": 0,
+						"blend_type3": 0,
+						"blend_type4": 0
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "tones_step",
+					"node_position": {
+						"x": -1960,
+						"y": 1280
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.1,
+						"width": 0
+					},
+					"seed_int": 0,
+					"type": "tones_step"
+				},
+				{
+					"name": "fill",
+					"node_position": {
+						"x": -1720,
+						"y": 1280
+					},
+					"parameters": {
+						"adjust": 0,
+						"remove_edges": 1,
+						"size": 11
+					},
+					"seed_int": 0,
+					"type": "fill2"
+				},
+				{
+					"name": "normal_map2",
+					"node_position": {
+						"x": -1960,
+						"y": 1440
+					},
+					"parameters": {
+						"buffer": 1,
+						"param2": 0,
+						"size": 11,
+						"strength": 1
+					},
+					"seed_int": 0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "tones_step_4",
+					"node_position": {
+						"x": -1780,
+						"y": 1440
+					},
+					"parameters": {
+						"angle": 45,
+						"px": -0.408147,
+						"py": -0.495514
+					},
+					"seed_int": 0,
+					"shader_model": {
+						"code": "",
+						"global": "vec3 calibrate_normal(vec3 n, vec3 r, float a) {\n\tn = normalize(n-vec3(0.5));\n\tr = normalize(r-vec3(0.5));\n\tvec2 r2 = vec2(length(r.xy), r.z);\n\t// update n\n\tn.z /= tan(a)*r2.y/r2.x;\n\treturn normalize(n)*0.5+vec3(0.5);\n}\n",
+						"inputs": [
+							{
+								"default": "vec4(0.5 ,0.5, 0.0)",
+								"label": "",
+								"longdesc": "The input normal map",
+								"name": "in",
+								"shortdesc": "Input",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"longdesc": "Tune a normal map to obtain a speciofic slope at a given location",
+						"name": "Normal calibration",
+						"outputs": [
+							{
+								"longdesc": "The calibrated normal map",
+								"rgb": "calibrate_normal($in($uv), $in(vec2($px+0.5, $py+0.5)), (180.0-$angle)*0.01745329251)",
+								"shortdesc": "Output",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+							{
+								"control": "P1.x",
+								"default": 0,
+								"label": "X",
+								"longdesc": "The X position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "px",
+								"shortdesc": "X",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "P1.y",
+								"default": 0,
+								"label": "Y",
+								"longdesc": "The Y position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "py",
+								"shortdesc": "Y",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 45,
+								"label": "Slope",
+								"longdesc": "The target slope on the sample point",
+								"max": 90,
+								"min": 0,
+								"name": "angle",
+								"shortdesc": "Slope",
+								"step": 0.01,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Normal calibration"
+					},
+					"type": "shader"
+				},
+				{
+					"color": {
+						"a": 1,
+						"b": 0,
+						"g": 0,
+						"r": 0,
+						"type": "Color"
+					},
+					"name": "comment",
+					"node_position": {
+						"x": -4323.662109,
+						"y": 915.005676
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"size": {
+						"x": 3320,
+						"y": 1480
+					},
+					"text": "",
+					"title": "A hotSpot Texture generator made by UNFA and updated by YoSoyFreeman using an experimental calibration node made by Rodzilla",
+					"type": "comment"
+				},
+				{
+					"name": "bricks3_6",
+					"node_position": {
+						"x": -4300,
+						"y": 2060
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 32,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_4",
+					"node_position": {
+						"x": -3780,
+						"y": 1840
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": -3580,
+						"y": 1840
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.09,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				}
+			],
+			"parameters": {
+				"param0": 0,
+				"param1": 0.01,
+				"param2": 11,
+				"param3": 11,
+				"param4": -0.408147,
+				"param5": -0.495514,
+				"param6": 1
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "graph_7",
+					"from_port": 1,
+					"to": "blend2_2",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "invert",
+					"to_port": 0
+				},
+				{
+					"from": "invert",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "graph_6",
+					"from_port": 1,
+					"to": "blend2_2",
+					"to_port": 1
+				},
+				{
+					"from": "graph_5",
+					"from_port": 1,
+					"to": "blend2_2",
+					"to_port": 3
+				},
+				{
+					"from": "blend2_2",
+					"from_port": 0,
+					"to": "rotate",
+					"to_port": 0
+				},
+				{
+					"from": "graph_4",
+					"from_port": 1,
+					"to": "blend2_2",
+					"to_port": 5
+				},
+				{
+					"from": "graph_2",
+					"from_port": 1,
+					"to": "blend2_2",
+					"to_port": 7
+				}
+			],
+			"label": "HotspotMask",
+			"longdesc": "",
+			"name": "graph_5",
+			"node_position": {
+				"x": -1647.177368,
+				"y": 116.383133
+			},
+			"nodes": [
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -4800,
+						"y": 400
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": -3306.953613,
+						"y": 1239.327515
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "Tiles",
+							"shortdesc": "Combined",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": -5040,
+						"y": 1760
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+
+					]
+				},
+				{
+					"connections": [
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_2",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_3",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_3",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_2",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 1
+						},
+						{
+							"from": "tones_step_5",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_4",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 1
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_5",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_4",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_2",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_21",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						}
+					],
+					"label": "Base Trim",
+					"longdesc": "",
+					"name": "graph_2",
+					"node_position": {
+						"x": -4634.792969,
+						"y": 1884.192505
+					},
+					"nodes": [
+						{
+							"name": "tones_step_2",
+							"node_position": {
+								"x": -5893.155273,
+								"y": -2092.658203
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_3",
+							"node_position": {
+								"x": -5893.381348,
+								"y": -2218.183105
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gradient_2",
+							"node_position": {
+								"x": -6284.490234,
+								"y": -2257.404053
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0,
+											"g": 0,
+											"pos": 0,
+											"r": 0
+										},
+										{
+											"a": 1,
+											"b": 1,
+											"g": 1,
+											"pos": 1,
+											"r": 1
+										}
+									],
+									"type": "Gradient"
+								},
+								"repeat": 1,
+								"rotate": 90
+							},
+							"seed_int": 0,
+							"type": "gradient"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_21",
+							"node_position": {
+								"x": -5630.025879,
+								"y": -2144.440674
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -6503.930664,
+								"y": -2344.095215
+							},
+							"parameters": {
+
+							},
+							"ports": [
+
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": -5055.158203,
+								"y": -2387.511475
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"longdesc": "Base Trim output with bevel and mortar",
+									"name": "Base Trim",
+									"shortdesc": "Base Trim",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "Mask",
+									"shortdesc": "Mask",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": -6017.766602,
+								"y": -2875.409912
+							},
+							"parameters": {
+								"bevel": 0,
+								"end_pos": 0.75,
+								"mortar": 0,
+								"st_pos": 0.375
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"default": 0.5,
+									"label": "Start Position",
+									"max": 1,
+									"min": 0,
+									"name": "st_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "End Position",
+									"max": 1,
+									"min": 0,
+									"name": "end_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Bevel",
+									"max": 1,
+									"min": 0,
+									"name": "bevel",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Mortar",
+									"max": 1,
+									"min": 0,
+									"name": "mortar",
+									"step": 0.01,
+									"type": "named_parameter"
+								}
+							]
+						},
+						{
+							"name": "tones_step_4",
+							"node_position": {
+								"x": -5891.739258,
+								"y": -2450.252197
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos-($bevel*0.5)-$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_5",
+							"node_position": {
+								"x": -5899.966309,
+								"y": -2579.777344
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos+($bevel*0.5)+$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_2",
+							"node_position": {
+								"x": -5638.61084,
+								"y": -2530.034912
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 1,
+								"g": 0.273438,
+								"r": 0.372967,
+								"type": "Color"
+							},
+							"name": "comment",
+							"node_position": {
+								"x": -5940.606445,
+								"y": -2611.417236
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 577.595459,
+								"y": 312.204895
+							},
+							"text": "",
+							"title": "Base Trim with bevel",
+							"type": "comment"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 0,
+								"g": 0,
+								"r": 0,
+								"type": "Color"
+							},
+							"name": "comment_2",
+							"node_position": {
+								"x": -5915.381348,
+								"y": -2240.183105
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 539.355469,
+								"y": 275.524902
+							},
+							"text": "",
+							"title": "Base Trim Mask",
+							"type": "comment"
+						}
+					],
+					"parameters": {
+						"bevel": 0,
+						"end_pos": 0.75,
+						"mortar": 0,
+						"st_pos": 0.375
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_2",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_3",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_3",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_2",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 1
+						},
+						{
+							"from": "tones_step_5",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_4",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 1
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_5",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_4",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_2",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_21",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						}
+					],
+					"label": "Base Trim",
+					"longdesc": "",
+					"name": "graph_4",
+					"node_position": {
+						"x": -4635.046387,
+						"y": 1748.353394
+					},
+					"nodes": [
+						{
+							"name": "tones_step_2",
+							"node_position": {
+								"x": -5893.155273,
+								"y": -2092.658203
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_3",
+							"node_position": {
+								"x": -5893.381348,
+								"y": -2218.183105
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gradient_2",
+							"node_position": {
+								"x": -6284.490234,
+								"y": -2257.404053
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0,
+											"g": 0,
+											"pos": 0,
+											"r": 0
+										},
+										{
+											"a": 1,
+											"b": 1,
+											"g": 1,
+											"pos": 1,
+											"r": 1
+										}
+									],
+									"type": "Gradient"
+								},
+								"repeat": 1,
+								"rotate": 90
+							},
+							"seed_int": 0,
+							"type": "gradient"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_21",
+							"node_position": {
+								"x": -5630.025879,
+								"y": -2144.440674
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -6503.930664,
+								"y": -2344.095215
+							},
+							"parameters": {
+
+							},
+							"ports": [
+
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": -5055.158203,
+								"y": -2387.511475
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"longdesc": "Base Trim output with bevel and mortar",
+									"name": "Base Trim",
+									"shortdesc": "Base Trim",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "Mask",
+									"shortdesc": "Mask",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": -6017.766602,
+								"y": -2875.409912
+							},
+							"parameters": {
+								"bevel": 0,
+								"end_pos": 0.375,
+								"mortar": 0,
+								"st_pos": 0.1875
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"default": 0.5,
+									"label": "Start Position",
+									"max": 1,
+									"min": 0,
+									"name": "st_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "End Position",
+									"max": 1,
+									"min": 0,
+									"name": "end_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Bevel",
+									"max": 1,
+									"min": 0,
+									"name": "bevel",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Mortar",
+									"max": 1,
+									"min": 0,
+									"name": "mortar",
+									"step": 0.01,
+									"type": "named_parameter"
+								}
+							]
+						},
+						{
+							"name": "tones_step_4",
+							"node_position": {
+								"x": -5891.739258,
+								"y": -2450.252197
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos-($bevel*0.5)-$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_5",
+							"node_position": {
+								"x": -5899.966309,
+								"y": -2579.777344
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos+($bevel*0.5)+$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_2",
+							"node_position": {
+								"x": -5638.61084,
+								"y": -2530.034912
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 1,
+								"g": 0.273438,
+								"r": 0.372967,
+								"type": "Color"
+							},
+							"name": "comment",
+							"node_position": {
+								"x": -5940.606445,
+								"y": -2611.417236
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 577.595459,
+								"y": 312.204895
+							},
+							"text": "",
+							"title": "Base Trim with bevel",
+							"type": "comment"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 0,
+								"g": 0,
+								"r": 0,
+								"type": "Color"
+							},
+							"name": "comment_2",
+							"node_position": {
+								"x": -5915.381348,
+								"y": -2240.183105
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 539.355469,
+								"y": 275.524902
+							},
+							"text": "",
+							"title": "Base Trim Mask",
+							"type": "comment"
+						}
+					],
+					"parameters": {
+						"bevel": 0,
+						"end_pos": 0.375,
+						"mortar": 0,
+						"st_pos": 0.1875
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_2",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_3",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_3",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_2",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 1
+						},
+						{
+							"from": "tones_step_5",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_4",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 1
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_5",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_4",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_2",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_21",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						}
+					],
+					"label": "Base Trim",
+					"longdesc": "",
+					"name": "graph_5",
+					"node_position": {
+						"x": -4633.045898,
+						"y": 1607.353516
+					},
+					"nodes": [
+						{
+							"name": "tones_step_2",
+							"node_position": {
+								"x": -5893.155273,
+								"y": -2092.658203
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_3",
+							"node_position": {
+								"x": -5893.381348,
+								"y": -2218.183105
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gradient_2",
+							"node_position": {
+								"x": -6284.490234,
+								"y": -2257.404053
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0,
+											"g": 0,
+											"pos": 0,
+											"r": 0
+										},
+										{
+											"a": 1,
+											"b": 1,
+											"g": 1,
+											"pos": 1,
+											"r": 1
+										}
+									],
+									"type": "Gradient"
+								},
+								"repeat": 1,
+								"rotate": 90
+							},
+							"seed_int": 0,
+							"type": "gradient"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_21",
+							"node_position": {
+								"x": -5630.025879,
+								"y": -2144.440674
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -6503.930664,
+								"y": -2344.095215
+							},
+							"parameters": {
+
+							},
+							"ports": [
+
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": -5055.158203,
+								"y": -2387.511475
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"longdesc": "Base Trim output with bevel and mortar",
+									"name": "Base Trim",
+									"shortdesc": "Base Trim",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "Mask",
+									"shortdesc": "Mask",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": -6017.766602,
+								"y": -2875.409912
+							},
+							"parameters": {
+								"bevel": 0,
+								"end_pos": 0.1875,
+								"mortar": 0,
+								"st_pos": 0.09375
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"default": 0.5,
+									"label": "Start Position",
+									"max": 1,
+									"min": 0,
+									"name": "st_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "End Position",
+									"max": 1,
+									"min": 0,
+									"name": "end_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Bevel",
+									"max": 1,
+									"min": 0,
+									"name": "bevel",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Mortar",
+									"max": 1,
+									"min": 0,
+									"name": "mortar",
+									"step": 0.01,
+									"type": "named_parameter"
+								}
+							]
+						},
+						{
+							"name": "tones_step_4",
+							"node_position": {
+								"x": -5891.739258,
+								"y": -2450.252197
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos-($bevel*0.5)-$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_5",
+							"node_position": {
+								"x": -5899.966309,
+								"y": -2579.777344
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos+($bevel*0.5)+$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_2",
+							"node_position": {
+								"x": -5638.61084,
+								"y": -2530.034912
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 1,
+								"g": 0.273438,
+								"r": 0.372967,
+								"type": "Color"
+							},
+							"name": "comment",
+							"node_position": {
+								"x": -5940.606445,
+								"y": -2611.417236
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 577.595459,
+								"y": 312.204895
+							},
+							"text": "",
+							"title": "Base Trim with bevel",
+							"type": "comment"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 0,
+								"g": 0,
+								"r": 0,
+								"type": "Color"
+							},
+							"name": "comment_2",
+							"node_position": {
+								"x": -5915.381348,
+								"y": -2240.183105
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 539.355469,
+								"y": 275.524902
+							},
+							"text": "",
+							"title": "Base Trim Mask",
+							"type": "comment"
+						}
+					],
+					"parameters": {
+						"bevel": 0,
+						"end_pos": 0.1875,
+						"mortar": 0,
+						"st_pos": 0.09375
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_2",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_3",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_3",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_2",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 1
+						},
+						{
+							"from": "tones_step_5",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_4",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 1
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_5",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_4",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_2",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_21",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						}
+					],
+					"label": "Base Trim",
+					"longdesc": "",
+					"name": "graph_6",
+					"node_position": {
+						"x": -4629.046387,
+						"y": 1463.353394
+					},
+					"nodes": [
+						{
+							"name": "tones_step_2",
+							"node_position": {
+								"x": -5893.155273,
+								"y": -2092.658203
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_3",
+							"node_position": {
+								"x": -5893.381348,
+								"y": -2218.183105
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gradient_2",
+							"node_position": {
+								"x": -6284.490234,
+								"y": -2257.404053
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0,
+											"g": 0,
+											"pos": 0,
+											"r": 0
+										},
+										{
+											"a": 1,
+											"b": 1,
+											"g": 1,
+											"pos": 1,
+											"r": 1
+										}
+									],
+									"type": "Gradient"
+								},
+								"repeat": 1,
+								"rotate": 90
+							},
+							"seed_int": 0,
+							"type": "gradient"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_21",
+							"node_position": {
+								"x": -5630.025879,
+								"y": -2144.440674
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -6503.930664,
+								"y": -2344.095215
+							},
+							"parameters": {
+
+							},
+							"ports": [
+
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": -5055.158203,
+								"y": -2387.511475
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"longdesc": "Base Trim output with bevel and mortar",
+									"name": "Base Trim",
+									"shortdesc": "Base Trim",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "Mask",
+									"shortdesc": "Mask",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": -6017.766602,
+								"y": -2875.409912
+							},
+							"parameters": {
+								"bevel": 0,
+								"end_pos": 0.09375,
+								"mortar": 0,
+								"st_pos": 0.046875
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"default": 0.5,
+									"label": "Start Position",
+									"max": 1,
+									"min": 0,
+									"name": "st_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "End Position",
+									"max": 1,
+									"min": 0,
+									"name": "end_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Bevel",
+									"max": 1,
+									"min": 0,
+									"name": "bevel",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Mortar",
+									"max": 1,
+									"min": 0,
+									"name": "mortar",
+									"step": 0.01,
+									"type": "named_parameter"
+								}
+							]
+						},
+						{
+							"name": "tones_step_4",
+							"node_position": {
+								"x": -5891.739258,
+								"y": -2450.252197
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos-($bevel*0.5)-$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_5",
+							"node_position": {
+								"x": -5899.966309,
+								"y": -2579.777344
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos+($bevel*0.5)+$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_2",
+							"node_position": {
+								"x": -5638.61084,
+								"y": -2530.034912
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 1,
+								"g": 0.273438,
+								"r": 0.372967,
+								"type": "Color"
+							},
+							"name": "comment",
+							"node_position": {
+								"x": -5940.606445,
+								"y": -2611.417236
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 577.595459,
+								"y": 312.204895
+							},
+							"text": "",
+							"title": "Base Trim with bevel",
+							"type": "comment"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 0,
+								"g": 0,
+								"r": 0,
+								"type": "Color"
+							},
+							"name": "comment_2",
+							"node_position": {
+								"x": -5915.381348,
+								"y": -2240.183105
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 539.355469,
+								"y": 275.524902
+							},
+							"text": "",
+							"title": "Base Trim Mask",
+							"type": "comment"
+						}
+					],
+					"parameters": {
+						"bevel": 0,
+						"end_pos": 0.09375,
+						"mortar": 0,
+						"st_pos": 0.046875
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"connections": [
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_2",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_3",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_3",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_2",
+							"from_port": 0,
+							"to": "blend2_21",
+							"to_port": 1
+						},
+						{
+							"from": "tones_step_5",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 0
+						},
+						{
+							"from": "tones_step_4",
+							"from_port": 0,
+							"to": "blend2_2",
+							"to_port": 1
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_5",
+							"to_port": 0
+						},
+						{
+							"from": "gradient_2",
+							"from_port": 0,
+							"to": "tones_step_4",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_2",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "blend2_21",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 1
+						}
+					],
+					"label": "Base Trim",
+					"longdesc": "",
+					"name": "graph_7",
+					"node_position": {
+						"x": -4631.056152,
+						"y": 1298.645752
+					},
+					"nodes": [
+						{
+							"name": "tones_step_2",
+							"node_position": {
+								"x": -5893.155273,
+								"y": -2092.658203
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_3",
+							"node_position": {
+								"x": -5893.381348,
+								"y": -2218.183105
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos",
+								"width": 0
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "gradient_2",
+							"node_position": {
+								"x": -6284.490234,
+								"y": -2257.404053
+							},
+							"parameters": {
+								"gradient": {
+									"interpolation": 1,
+									"points": [
+										{
+											"a": 1,
+											"b": 0,
+											"g": 0,
+											"pos": 0,
+											"r": 0
+										},
+										{
+											"a": 1,
+											"b": 1,
+											"g": 1,
+											"pos": 1,
+											"r": 1
+										}
+									],
+									"type": "Gradient"
+								},
+								"repeat": 1,
+								"rotate": 90
+							},
+							"seed_int": 0,
+							"type": "gradient"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_21",
+							"node_position": {
+								"x": -5630.025879,
+								"y": -2144.440674
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": -6503.930664,
+								"y": -2344.095215
+							},
+							"parameters": {
+
+							},
+							"ports": [
+
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": -5055.158203,
+								"y": -2387.511475
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"longdesc": "Base Trim output with bevel and mortar",
+									"name": "Base Trim",
+									"shortdesc": "Base Trim",
+									"type": "f"
+								},
+								{
+									"longdesc": "",
+									"name": "Mask",
+									"shortdesc": "Mask",
+									"type": "f"
+								}
+							],
+							"seed_int": 0,
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": -6017.766602,
+								"y": -2875.409912
+							},
+							"parameters": {
+								"bevel": 0,
+								"end_pos": 0.046875,
+								"mortar": 0,
+								"st_pos": 0.015625
+							},
+							"seed_int": 0,
+							"type": "remote",
+							"widgets": [
+								{
+									"default": 0.5,
+									"label": "Start Position",
+									"max": 1,
+									"min": 0,
+									"name": "st_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "End Position",
+									"max": 1,
+									"min": 0,
+									"name": "end_pos",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Bevel",
+									"max": 1,
+									"min": 0,
+									"name": "bevel",
+									"step": 0.01,
+									"type": "named_parameter"
+								},
+								{
+									"default": 0.5,
+									"label": "Mortar",
+									"max": 1,
+									"min": 0,
+									"name": "mortar",
+									"step": 0.01,
+									"type": "named_parameter"
+								}
+							]
+						},
+						{
+							"name": "tones_step_4",
+							"node_position": {
+								"x": -5891.739258,
+								"y": -2450.252197
+							},
+							"parameters": {
+								"invert": true,
+								"value": "$end_pos-($bevel*0.5)-$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"name": "tones_step_5",
+							"node_position": {
+								"x": -5899.966309,
+								"y": -2579.777344
+							},
+							"parameters": {
+								"invert": false,
+								"value": "$st_pos+($bevel*0.5)+$mortar",
+								"width": "$bevel"
+							},
+							"seed_int": 0,
+							"type": "tones_step"
+						},
+						{
+							"generic_size": 1,
+							"name": "blend2_2",
+							"node_position": {
+								"x": -5638.61084,
+								"y": -2530.034912
+							},
+							"parameters": {
+								"amount1": 1,
+								"blend_type1": 10
+							},
+							"seed_int": 0,
+							"type": "blend2"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 1,
+								"g": 0.273438,
+								"r": 0.372967,
+								"type": "Color"
+							},
+							"name": "comment",
+							"node_position": {
+								"x": -5940.606445,
+								"y": -2611.417236
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 577.595459,
+								"y": 312.204895
+							},
+							"text": "",
+							"title": "Base Trim with bevel",
+							"type": "comment"
+						},
+						{
+							"color": {
+								"a": 1,
+								"b": 0,
+								"g": 0,
+								"r": 0,
+								"type": "Color"
+							},
+							"name": "comment_2",
+							"node_position": {
+								"x": -5915.381348,
+								"y": -2240.183105
+							},
+							"parameters": {
+
+							},
+							"seed_int": 0,
+							"size": {
+								"x": 539.355469,
+								"y": 275.524902
+							},
+							"text": "",
+							"title": "Base Trim Mask",
+							"type": "comment"
+						}
+					],
+					"parameters": {
+						"bevel": 0,
+						"end_pos": 0.046875,
+						"mortar": 0,
+						"st_pos": 0.015625
+					},
+					"seed_int": 0,
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"generic_size": 4,
+					"name": "blend2_2",
+					"node_position": {
+						"x": -4107.335938,
+						"y": 1299.857666
+					},
+					"parameters": {
+						"amount1": 0.8,
+						"amount2": 0.6,
+						"amount3": 0.4,
+						"amount4": 0.2,
+						"blend_type1": 9,
+						"blend_type2": 9,
+						"blend_type3": 9,
+						"blend_type4": 9
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate",
+					"node_position": {
+						"x": -3787.470459,
+						"y": 1293.702271
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": -90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "invert",
+					"node_position": {
+						"x": -3515.430908,
+						"y": 1266.563965
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "invert"
+				}
+			],
+			"parameters": {
+
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "tones_range",
+			"node_position": {
+				"x": -1403.314453,
+				"y": 91.969589
+			},
+			"parameters": {
+				"contrast": 1,
+				"invert": true,
+				"value": 0.03,
+				"width": 0.21
+			},
+			"seed_int": 0,
+			"type": "tones_range"
+		},
+		{
+			"name": "tones_range_2",
+			"node_position": {
+				"x": -1410.443726,
+				"y": 232.149384
+			},
+			"parameters": {
+				"contrast": 1,
+				"invert": true,
+				"value": 0.61,
+				"width": 0.23
+			},
+			"seed_int": 0,
+			"type": "tones_range"
+		},
+		{
+			"generic_size": 1,
+			"name": "blend2_2",
+			"node_position": {
+				"x": -1151.402344,
+				"y": 133.906448
+			},
+			"parameters": {
+				"amount1": 1,
+				"blend_type1": 10
+			},
+			"seed_int": 0,
+			"type": "blend2"
+		},
+		{
+			"name": "tones_range_3",
+			"node_position": {
+				"x": -1423.008667,
+				"y": 386.268799
+			},
+			"parameters": {
+				"contrast": 1,
+				"invert": true,
+				"value": 0.78,
+				"width": 0.35
+			},
+			"seed_int": 0,
+			"type": "tones_range"
+		},
+		{
+			"connections": [
+				{
+					"from": "bricks3_2",
+					"from_port": 1,
+					"to": "fill_to_position",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position",
+					"from_port": 0,
+					"to": "math_7",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position_2",
+					"from_port": 0,
+					"to": "math_8",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 1,
+					"to": "fill_to_position_2",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 1
+				},
+				{
+					"from": "fill_to_position_3",
+					"from_port": 0,
+					"to": "math_9",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 1,
+					"to": "fill_to_position_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_2",
+					"from_port": 0,
+					"to": "reroute",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 1
+				},
+				{
+					"from": "math_7",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 2
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 3
+				},
+				{
+					"from": "math_8",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 4
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 5
+				},
+				{
+					"from": "math_9",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 6
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "tones_step",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step",
+					"from_port": 0,
+					"to": "fill",
+					"to_port": 0
+				},
+				{
+					"from": "fill",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "normal_map2",
+					"to_port": 0
+				},
+				{
+					"from": "normal_map2",
+					"from_port": 0,
+					"to": "tones_step_4",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "fill_to_position_4",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 1,
+					"to": "fill_to_position_4",
+					"to_port": 0
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 8
+				},
+				{
+					"from": "bricks3_6",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 7
+				},
+				{
+					"from": "blend2",
+					"from_port": 0,
+					"to": "transform2_3",
+					"to_port": 0
+				},
+				{
+					"from": "transform2_3",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 1
+				},
+				{
+					"from": "blend2_2",
+					"from_port": 0,
+					"to": "reroute_6",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "invert",
+					"to_port": 0
+				},
+				{
+					"from": "invert",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 2
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "reroute_2",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_2",
+					"from_port": 0,
+					"to": "reroute_3",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "reroute_4",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_4",
+					"from_port": 0,
+					"to": "reroute_5",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_5",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "reroute_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "transform2_3",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend2_3",
+					"from_port": 0,
+					"to": "rotate",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "invert_2",
+					"to_port": 0
+				},
+				{
+					"from": "invert_2",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 2
+				}
+			],
+			"label": "HotspotTiles (extended)",
+			"longdesc": "",
+			"name": "graph_7",
+			"node_position": {
+				"x": -794.604675,
+				"y": 380.479797
+			},
+			"nodes": [
+				{
+					"name": "bricks3_2",
+					"node_position": {
+						"x": -4240.375488,
+						"y": 935.796021
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 2,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "math_7",
+					"node_position": {
+						"x": -3773.352783,
+						"y": 1066.168945
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.49,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "bricks3_3",
+					"node_position": {
+						"x": -4242.430176,
+						"y": 1226.015503
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 4,
+						"corner": 0.03,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "reroute_6",
+					"node_position": {
+						"x": -2408.63623,
+						"y": 1100.834229
+					},
+					"parameters": {
+
+					},
+					"seed": -33144,
+					"type": "reroute"
+				},
+				{
+					"name": "math_8",
+					"node_position": {
+						"x": -3759.439941,
+						"y": 1267.680054
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.23,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position_2",
+					"node_position": {
+						"x": -4008.38501,
+						"y": 1297.168701
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_4",
+					"node_position": {
+						"x": -4249.243652,
+						"y": 1505.866821
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 8,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_3",
+					"node_position": {
+						"x": -3971.14502,
+						"y": 1575.601929
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_5",
+					"node_position": {
+						"x": -4250.353516,
+						"y": 1787.315186
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 16,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate",
+					"node_position": {
+						"x": -2087.833496,
+						"y": 1309.67334
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "math_9",
+					"node_position": {
+						"x": -3721.776123,
+						"y": 1562.448853
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.15,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position",
+					"node_position": {
+						"x": -4026.564697,
+						"y": 1049.115723
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "blend_16",
+					"node_position": {
+						"x": -1667.325562,
+						"y": 1110.162842
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 10
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -4141.906738,
+						"y": 696.451233
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "a slot for an additional horizontal mask to hide splits / merge segments",
+							"name": "horizontal mask",
+							"shortdesc": "horizontal mask",
+							"type": "f"
+						},
+						{
+							"longdesc": "a slot for an additional vertical mask to hide splits / merge segments",
+							"name": "vertical mask",
+							"shortdesc": "",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": -538.136841,
+						"y": 1185.8396
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "Tiles",
+							"shortdesc": "Tiles",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "Fill",
+							"shortdesc": "Fill",
+							"type": "fill"
+						},
+						{
+							"longdesc": "",
+							"name": "normal",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "horizontal",
+							"shortdesc": "Horizontal",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "vertical",
+							"shortdesc": "Vertical",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": -3268.595947,
+						"y": 409.317047
+					},
+					"parameters": {
+						"param0": 0,
+						"param1": 0.01,
+						"param2": 11,
+						"param3": 11,
+						"param4": -0.408147,
+						"param5": -0.495514,
+						"param6": 1,
+						"param7": 0
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Mortar",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "mortar"
+								}
+							],
+							"name": "param0",
+							"shortdesc": "Mortal of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_6",
+									"widget": "bevel"
+								}
+							],
+							"name": "param1",
+							"shortdesc": "Bevel of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fill resolution",
+							"linked_widgets": [
+								{
+									"node": "fill",
+									"widget": "size"
+								}
+							],
+							"name": "param2",
+							"shortdesc": "Resolution of the fill output",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal map resolution",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "size"
+								}
+							],
+							"name": "param3",
+							"shortdesc": "Resolution of the normal map",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal buffer",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "buffer"
+								}
+							],
+							"name": "param6",
+							"shortdesc": "Use buffer in the normal map node",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample X",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "px"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param4",
+							"shortdesc": "X position of the sample point",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample Y",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "py"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param5",
+							"shortdesc": "Y position of the sample point.",
+							"type": "linked_control"
+						},
+						{
+							"configurations": {
+								"0": [
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								],
+								"1": [
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								],
+								"2": [
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								]
+							},
+							"label": "Min Hidden Splits",
+							"linked_widgets": [
+								{
+									"node": "blend2",
+									"widget": "amount4"
+								},
+								{
+									"node": "blend2",
+									"widget": "amount3"
+								},
+								{
+									"node": "blend2",
+									"widget": "amount2"
+								}
+							],
+							"longdesc": "hides smallest splits, can be used as an alternative to using the masks, to avoid having issues with large bevel values",
+							"name": "param7",
+							"shortdesc": "Min Hidden Splits",
+							"type": "config_control"
+						}
+					]
+				},
+				{
+					"name": "reroute",
+					"node_position": {
+						"x": -3616.76416,
+						"y": 973.213684
+					},
+					"parameters": {
+
+					},
+					"seed": -55989,
+					"type": "reroute"
+				},
+				{
+					"generic_size": 4,
+					"name": "blend2",
+					"node_position": {
+						"x": -3436.626221,
+						"y": 1066.663818
+					},
+					"parameters": {
+						"amount1": 1,
+						"amount2": 1,
+						"amount3": 1,
+						"amount4": 1,
+						"blend_type1": 0,
+						"blend_type2": 0,
+						"blend_type3": 0,
+						"blend_type4": 0
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "tones_step",
+					"node_position": {
+						"x": -1170.990234,
+						"y": 1222.654175
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.1,
+						"width": 0
+					},
+					"seed_int": 0,
+					"type": "tones_step"
+				},
+				{
+					"name": "fill",
+					"node_position": {
+						"x": -955.470764,
+						"y": 1221.213867
+					},
+					"parameters": {
+						"adjust": 0,
+						"remove_edges": 1,
+						"size": 11
+					},
+					"seed_int": 0,
+					"type": "fill2"
+				},
+				{
+					"name": "normal_map2",
+					"node_position": {
+						"x": -1181.070312,
+						"y": 1350.973999
+					},
+					"parameters": {
+						"buffer": 1,
+						"param2": 0,
+						"size": 11,
+						"strength": 1
+					},
+					"seed_int": 0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "tones_step_4",
+					"node_position": {
+						"x": -962.190491,
+						"y": 1349.533936
+					},
+					"parameters": {
+						"angle": 45,
+						"px": -0.408147,
+						"py": -0.495514
+					},
+					"seed_int": 0,
+					"shader_model": {
+						"code": "",
+						"global": "vec3 calibrate_normal(vec3 n, vec3 r, float a) {\n\tn = normalize(n-vec3(0.5));\n\tr = normalize(r-vec3(0.5));\n\tvec2 r2 = vec2(length(r.xy), r.z);\n\t// update n\n\tn.z /= tan(a)*r2.y/r2.x;\n\treturn normalize(n)*0.5+vec3(0.5);\n}\n",
+						"inputs": [
+							{
+								"default": "vec4(0.5 ,0.5, 0.0)",
+								"label": "",
+								"longdesc": "The input normal map",
+								"name": "in",
+								"shortdesc": "Input",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"longdesc": "Tune a normal map to obtain a speciofic slope at a given location",
+						"name": "Normal calibration",
+						"outputs": [
+							{
+								"longdesc": "The calibrated normal map",
+								"rgb": "calibrate_normal($in($uv), $in(vec2($px+0.5, $py+0.5)), (180.0-$angle)*0.01745329251)",
+								"shortdesc": "Output",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+							{
+								"control": "P1.x",
+								"default": 0,
+								"label": "X",
+								"longdesc": "The X position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "px",
+								"shortdesc": "X",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "P1.y",
+								"default": 0,
+								"label": "Y",
+								"longdesc": "The Y position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "py",
+								"shortdesc": "Y",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 45,
+								"label": "Slope",
+								"longdesc": "The target slope on the sample point",
+								"max": 90,
+								"min": 0,
+								"name": "angle",
+								"shortdesc": "Slope",
+								"step": 0.01,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Normal calibration"
+					},
+					"type": "shader"
+				},
+				{
+					"color": {
+						"a": 1,
+						"b": 0,
+						"g": 0,
+						"r": 0,
+						"type": "Color"
+					},
+					"name": "comment",
+					"node_position": {
+						"x": -3930.652832,
+						"y": 908.059753
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"size": {
+						"x": 3979.902832,
+						"y": 1491.94397
+					},
+					"text": "",
+					"title": "A hotSpot Texture generator made by UNFA and updated by YoSoyFreeman using an experimental calibration node made by Rodzilla",
+					"type": "comment"
+				},
+				{
+					"name": "bricks3_6",
+					"node_position": {
+						"x": -4246.086426,
+						"y": 2078.662354
+					},
+					"parameters": {
+						"bevel": 0.01,
+						"columns": 32,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_4",
+					"node_position": {
+						"x": -3952.960449,
+						"y": 1819.520142
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": -3729.240479,
+						"y": 1809.319946
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.09,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"generic_size": 1,
+					"name": "transform2_3",
+					"node_position": {
+						"x": -3175.982178,
+						"y": 1068.592773
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 8.83,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"seed_int": 0,
+					"type": "transform2"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_2",
+					"node_position": {
+						"x": -2843.129395,
+						"y": 932.88208
+					},
+					"parameters": {
+						"amount1": 1,
+						"blend_type1": 9
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "uniform_greyscale",
+					"node_position": {
+						"x": -3187.679932,
+						"y": 966.138245
+					},
+					"parameters": {
+						"color": 1
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "invert",
+					"node_position": {
+						"x": -3368.914307,
+						"y": 738.082825
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "invert"
+				},
+				{
+					"name": "reroute_2",
+					"node_position": {
+						"x": -2082.386963,
+						"y": 1510.232422
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_3",
+					"node_position": {
+						"x": -737.839478,
+						"y": 1519.263062
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_4",
+					"node_position": {
+						"x": -1698.429932,
+						"y": 1470.798706
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_5",
+					"node_position": {
+						"x": -747.737793,
+						"y": 1485.450562
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_3",
+					"node_position": {
+						"x": -2772.446045,
+						"y": 1135.827637
+					},
+					"parameters": {
+						"amount1": 1,
+						"blend_type1": 9
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "invert_2",
+					"node_position": {
+						"x": -3364.754883,
+						"y": 818.005066
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "invert"
+				}
+			],
+			"parameters": {
+				"param0": 0,
+				"param1": 0.01,
+				"param2": 11,
+				"param3": 11,
+				"param4": -0.408147,
+				"param5": -0.495514,
+				"param6": 1,
+				"param7": 0
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"connections": [
+				{
+					"from": "bricks3_2",
+					"from_port": 1,
+					"to": "fill_to_position",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position",
+					"from_port": 0,
+					"to": "math_7",
+					"to_port": 0
+				},
+				{
+					"from": "fill_to_position_2",
+					"from_port": 0,
+					"to": "math_8",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 1,
+					"to": "fill_to_position_2",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "blend_16",
+					"to_port": 1
+				},
+				{
+					"from": "fill_to_position_3",
+					"from_port": 0,
+					"to": "math_9",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 1,
+					"to": "fill_to_position_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_2",
+					"from_port": 0,
+					"to": "reroute",
+					"to_port": 0
+				},
+				{
+					"from": "reroute",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_3",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 1
+				},
+				{
+					"from": "math_7",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 2
+				},
+				{
+					"from": "bricks3_4",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 3
+				},
+				{
+					"from": "math_8",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 4
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 5
+				},
+				{
+					"from": "math_9",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 6
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "tones_step",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step",
+					"from_port": 0,
+					"to": "fill",
+					"to_port": 0
+				},
+				{
+					"from": "fill",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 1
+				},
+				{
+					"from": "blend_16",
+					"from_port": 0,
+					"to": "normal_map2",
+					"to_port": 0
+				},
+				{
+					"from": "normal_map2",
+					"from_port": 0,
+					"to": "tones_step_4",
+					"to_port": 0
+				},
+				{
+					"from": "tones_step_4",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 2
+				},
+				{
+					"from": "fill_to_position_4",
+					"from_port": 0,
+					"to": "math_2",
+					"to_port": 0
+				},
+				{
+					"from": "bricks3_5",
+					"from_port": 1,
+					"to": "fill_to_position_4",
+					"to_port": 0
+				},
+				{
+					"from": "math_2",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 8
+				},
+				{
+					"from": "bricks3_6",
+					"from_port": 0,
+					"to": "blend2",
+					"to_port": 7
+				},
+				{
+					"from": "blend2",
+					"from_port": 0,
+					"to": "transform2_3",
+					"to_port": 0
+				},
+				{
+					"from": "transform2_3",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 1
+				},
+				{
+					"from": "blend2_2",
+					"from_port": 0,
+					"to": "reroute_6",
+					"to_port": 0
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 1,
+					"to": "invert",
+					"to_port": 0
+				},
+				{
+					"from": "invert",
+					"from_port": 0,
+					"to": "blend2_2",
+					"to_port": 2
+				},
+				{
+					"from": "reroute_6",
+					"from_port": 0,
+					"to": "reroute_2",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_2",
+					"from_port": 0,
+					"to": "reroute_3",
+					"to_port": 0
+				},
+				{
+					"from": "rotate",
+					"from_port": 0,
+					"to": "reroute_4",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_4",
+					"from_port": 0,
+					"to": "reroute_5",
+					"to_port": 0
+				},
+				{
+					"from": "reroute_5",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 3
+				},
+				{
+					"from": "reroute_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 4
+				},
+				{
+					"from": "transform2_3",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 0
+				},
+				{
+					"from": "blend2_3",
+					"from_port": 0,
+					"to": "rotate",
+					"to_port": 0
+				},
+				{
+					"from": "uniform_greyscale",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 1
+				},
+				{
+					"from": "gen_inputs",
+					"from_port": 0,
+					"to": "invert_2",
+					"to_port": 0
+				},
+				{
+					"from": "invert_2",
+					"from_port": 0,
+					"to": "blend2_3",
+					"to_port": 2
+				}
+			],
+			"label": "HotspotTiles (extended)",
+			"longdesc": "",
+			"name": "graph_2",
+			"node_position": {
+				"x": -777.033325,
+				"y": 117.690666
+			},
+			"nodes": [
+				{
+					"name": "bricks3_2",
+					"node_position": {
+						"x": -4240.375488,
+						"y": 935.796021
+					},
+					"parameters": {
+						"bevel": 0.025,
+						"columns": 2,
+						"corner": 0.3,
+						"mortar": 0.002,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "math_7",
+					"node_position": {
+						"x": -3773.352783,
+						"y": 1066.168945
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.49,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "bricks3_3",
+					"node_position": {
+						"x": -4242.430176,
+						"y": 1226.015503
+					},
+					"parameters": {
+						"bevel": 0.025,
+						"columns": 4,
+						"corner": 0.03,
+						"mortar": 0.002,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "reroute_6",
+					"node_position": {
+						"x": -2408.63623,
+						"y": 1100.834229
+					},
+					"parameters": {
+
+					},
+					"seed": -33144,
+					"type": "reroute"
+				},
+				{
+					"name": "math_8",
+					"node_position": {
+						"x": -3759.439941,
+						"y": 1267.680054
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.23,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position_2",
+					"node_position": {
+						"x": -4008.38501,
+						"y": 1297.168701
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_4",
+					"node_position": {
+						"x": -4249.243652,
+						"y": 1505.866821
+					},
+					"parameters": {
+						"bevel": 0.025,
+						"columns": 8,
+						"corner": 0.3,
+						"mortar": 0.002,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_3",
+					"node_position": {
+						"x": -3971.14502,
+						"y": 1575.601929
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "bricks3_5",
+					"node_position": {
+						"x": -4250.353516,
+						"y": 1787.315186
+					},
+					"parameters": {
+						"bevel": 0.025,
+						"columns": 16,
+						"corner": 0.3,
+						"mortar": 0.002,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"generic_size": 1,
+					"name": "rotate",
+					"node_position": {
+						"x": -2087.833496,
+						"y": 1309.67334
+					},
+					"parameters": {
+						"cx": 0,
+						"cy": 0,
+						"rotate": 90
+					},
+					"seed_int": 0,
+					"type": "rotate"
+				},
+				{
+					"name": "math_9",
+					"node_position": {
+						"x": -3721.776123,
+						"y": 1562.448853
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.15,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"name": "fill_to_position",
+					"node_position": {
+						"x": -4026.564697,
+						"y": 1049.115723
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "blend_16",
+					"node_position": {
+						"x": -1667.325562,
+						"y": 1110.162842
+					},
+					"parameters": {
+						"amount": 1,
+						"blend_type": 10
+					},
+					"seed_int": 0,
+					"type": "blend"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": -4141.906738,
+						"y": 696.451233
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "a slot for an additional horizontal mask to hide splits / merge segments",
+							"name": "horizontal mask",
+							"shortdesc": "horizontal mask",
+							"type": "f"
+						},
+						{
+							"longdesc": "a slot for an additional vertical mask to hide splits / merge segments",
+							"name": "vertical mask",
+							"shortdesc": "",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": -538.136841,
+						"y": 1185.8396
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"longdesc": "",
+							"name": "Tiles",
+							"shortdesc": "Tiles",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "Fill",
+							"shortdesc": "Fill",
+							"type": "fill"
+						},
+						{
+							"longdesc": "",
+							"name": "normal",
+							"shortdesc": "Normal",
+							"type": "rgb"
+						},
+						{
+							"longdesc": "",
+							"name": "horizontal",
+							"shortdesc": "Horizontal",
+							"type": "f"
+						},
+						{
+							"longdesc": "",
+							"name": "vertical",
+							"shortdesc": "Vertical",
+							"type": "f"
+						}
+					],
+					"seed_int": 0,
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": -3338.734863,
+						"y": 437.789276
+					},
+					"parameters": {
+						"param0": 0.002,
+						"param1": 0.025,
+						"param2": 11,
+						"param3": 11,
+						"param4": -0.408147,
+						"param5": -0.495514,
+						"param6": 1,
+						"param7": 1
+					},
+					"seed_int": 0,
+					"type": "remote",
+					"widgets": [
+						{
+							"label": "Mortar",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "mortar"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "mortar"
+								}
+							],
+							"name": "param0",
+							"shortdesc": "Mortal of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Bevel",
+							"linked_widgets": [
+								{
+									"node": "bricks3_2",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_3",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_4",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_5",
+									"widget": "bevel"
+								},
+								{
+									"node": "bricks3_6",
+									"widget": "bevel"
+								}
+							],
+							"name": "param1",
+							"shortdesc": "Bevel of the pattern",
+							"type": "linked_control"
+						},
+						{
+							"label": "Fill resolution",
+							"linked_widgets": [
+								{
+									"node": "fill",
+									"widget": "size"
+								}
+							],
+							"name": "param2",
+							"shortdesc": "Resolution of the fill output",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal map resolution",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "size"
+								}
+							],
+							"name": "param3",
+							"shortdesc": "Resolution of the normal map",
+							"type": "linked_control"
+						},
+						{
+							"label": "Normal buffer",
+							"linked_widgets": [
+								{
+									"node": "normal_map2",
+									"widget": "buffer"
+								}
+							],
+							"name": "param6",
+							"shortdesc": "Use buffer in the normal map node",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample X",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "px"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param4",
+							"shortdesc": "X position of the sample point",
+							"type": "linked_control"
+						},
+						{
+							"label": "Sample Y",
+							"linked_widgets": [
+								{
+									"node": "tones_step_4",
+									"widget": "py"
+								}
+							],
+							"longdesc": "The sample point is used to calibrate the normal map to a 45º angle used for the correct rendering of the hotspot texture.",
+							"name": "param5",
+							"shortdesc": "Y position of the sample point.",
+							"type": "linked_control"
+						},
+						{
+							"configurations": {
+								"0": [
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								],
+								"1": [
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								],
+								"2": [
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount4"
+									},
+									{
+										"node": "blend2",
+										"value": 0,
+										"widget": "amount3"
+									},
+									{
+										"node": "blend2",
+										"value": 1,
+										"widget": "amount2"
+									}
+								]
+							},
+							"label": "Min Hidden Splits",
+							"linked_widgets": [
+								{
+									"node": "blend2",
+									"widget": "amount4"
+								},
+								{
+									"node": "blend2",
+									"widget": "amount3"
+								},
+								{
+									"node": "blend2",
+									"widget": "amount2"
+								}
+							],
+							"longdesc": "hides smallest splits, can be used as an alternative to using the masks, to avoid having issues with large bevel values",
+							"name": "param7",
+							"shortdesc": "Min Hidden Splits",
+							"type": "config_control"
+						}
+					]
+				},
+				{
+					"name": "reroute",
+					"node_position": {
+						"x": -3616.76416,
+						"y": 973.213684
+					},
+					"parameters": {
+
+					},
+					"seed": -55989,
+					"type": "reroute"
+				},
+				{
+					"generic_size": 4,
+					"name": "blend2",
+					"node_position": {
+						"x": -3436.626221,
+						"y": 1066.663818
+					},
+					"parameters": {
+						"amount1": 1,
+						"amount2": 1,
+						"amount3": 1,
+						"amount4": 0,
+						"blend_type1": 0,
+						"blend_type2": 0,
+						"blend_type3": 0,
+						"blend_type4": 0
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "tones_step",
+					"node_position": {
+						"x": -1170.990234,
+						"y": 1222.654175
+					},
+					"parameters": {
+						"invert": true,
+						"value": 0.1,
+						"width": 0
+					},
+					"seed_int": 0,
+					"type": "tones_step"
+				},
+				{
+					"name": "fill",
+					"node_position": {
+						"x": -955.470764,
+						"y": 1221.213867
+					},
+					"parameters": {
+						"adjust": 0,
+						"remove_edges": 1,
+						"size": 11
+					},
+					"seed_int": 0,
+					"type": "fill2"
+				},
+				{
+					"name": "normal_map2",
+					"node_position": {
+						"x": -1181.070312,
+						"y": 1350.973999
+					},
+					"parameters": {
+						"buffer": 1,
+						"param2": 0,
+						"size": 11,
+						"strength": 1
+					},
+					"seed_int": 0,
+					"type": "normal_map2"
+				},
+				{
+					"name": "tones_step_4",
+					"node_position": {
+						"x": -962.190491,
+						"y": 1349.533936
+					},
+					"parameters": {
+						"angle": 45,
+						"px": -0.408147,
+						"py": -0.495514
+					},
+					"seed_int": 0,
+					"shader_model": {
+						"code": "",
+						"global": "vec3 calibrate_normal(vec3 n, vec3 r, float a) {\n\tn = normalize(n-vec3(0.5));\n\tr = normalize(r-vec3(0.5));\n\tvec2 r2 = vec2(length(r.xy), r.z);\n\t// update n\n\tn.z /= tan(a)*r2.y/r2.x;\n\treturn normalize(n)*0.5+vec3(0.5);\n}\n",
+						"inputs": [
+							{
+								"default": "vec4(0.5 ,0.5, 0.0)",
+								"label": "",
+								"longdesc": "The input normal map",
+								"name": "in",
+								"shortdesc": "Input",
+								"type": "rgb"
+							}
+						],
+						"instance": "",
+						"longdesc": "Tune a normal map to obtain a speciofic slope at a given location",
+						"name": "Normal calibration",
+						"outputs": [
+							{
+								"longdesc": "The calibrated normal map",
+								"rgb": "calibrate_normal($in($uv), $in(vec2($px+0.5, $py+0.5)), (180.0-$angle)*0.01745329251)",
+								"shortdesc": "Output",
+								"type": "rgb"
+							}
+						],
+						"parameters": [
+							{
+								"control": "P1.x",
+								"default": 0,
+								"label": "X",
+								"longdesc": "The X position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "px",
+								"shortdesc": "X",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "P1.y",
+								"default": 0,
+								"label": "Y",
+								"longdesc": "The Y position of the sample point",
+								"max": 0.5,
+								"min": -0.5,
+								"name": "py",
+								"shortdesc": "Y",
+								"step": 0.01,
+								"type": "float"
+							},
+							{
+								"control": "None",
+								"default": 45,
+								"label": "Slope",
+								"longdesc": "The target slope on the sample point",
+								"max": 90,
+								"min": 0,
+								"name": "angle",
+								"shortdesc": "Slope",
+								"step": 0.01,
+								"type": "float"
+							}
+						],
+						"shortdesc": "Normal calibration"
+					},
+					"type": "shader"
+				},
+				{
+					"color": {
+						"a": 1,
+						"b": 0,
+						"g": 0,
+						"r": 0,
+						"type": "Color"
+					},
+					"name": "comment",
+					"node_position": {
+						"x": -3930.652832,
+						"y": 908.059753
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"size": {
+						"x": 3979.902832,
+						"y": 1491.94397
+					},
+					"text": "",
+					"title": "A hotSpot Texture generator made by UNFA and updated by YoSoyFreeman using an experimental calibration node made by Rodzilla",
+					"type": "comment"
+				},
+				{
+					"name": "bricks3_6",
+					"node_position": {
+						"x": -4246.086426,
+						"y": 2078.662354
+					},
+					"parameters": {
+						"bevel": 0.025,
+						"columns": 32,
+						"corner": 0.3,
+						"mortar": 0,
+						"pattern": 0,
+						"repeat": 1,
+						"round": 0,
+						"row_offset": 0,
+						"rows": 1
+					},
+					"seed_int": 0,
+					"type": "bricks3"
+				},
+				{
+					"name": "fill_to_position_4",
+					"node_position": {
+						"x": -3952.960449,
+						"y": 1819.520142
+					},
+					"parameters": {
+						"axis": 0
+					},
+					"seed_int": 0,
+					"type": "fill_to_position2"
+				},
+				{
+					"name": "math_2",
+					"node_position": {
+						"x": -3729.240479,
+						"y": 1809.319946
+					},
+					"parameters": {
+						"clamp": false,
+						"default_in1": 0,
+						"default_in2": 0.09,
+						"op": 15
+					},
+					"seed_int": 0,
+					"type": "math"
+				},
+				{
+					"generic_size": 1,
+					"name": "transform2_3",
+					"node_position": {
+						"x": -3175.982178,
+						"y": 1068.592773
+					},
+					"parameters": {
+						"mode": 0,
+						"rotate": 0,
+						"scale_x": 1,
+						"scale_y": 8.83,
+						"translate_x": 0,
+						"translate_y": 0
+					},
+					"seed_int": 0,
+					"type": "transform2"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_2",
+					"node_position": {
+						"x": -2843.129395,
+						"y": 932.88208
+					},
+					"parameters": {
+						"amount1": 1,
+						"blend_type1": 9
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "uniform_greyscale",
+					"node_position": {
+						"x": -3187.679932,
+						"y": 966.138245
+					},
+					"parameters": {
+						"color": 1
+					},
+					"seed_int": 0,
+					"type": "uniform_greyscale"
+				},
+				{
+					"name": "invert",
+					"node_position": {
+						"x": -3368.914307,
+						"y": 738.082825
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "invert"
+				},
+				{
+					"name": "reroute_2",
+					"node_position": {
+						"x": -2082.386963,
+						"y": 1510.232422
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_3",
+					"node_position": {
+						"x": -737.839478,
+						"y": 1519.263062
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_4",
+					"node_position": {
+						"x": -1698.429932,
+						"y": 1470.798706
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"name": "reroute_5",
+					"node_position": {
+						"x": -747.737793,
+						"y": 1485.450562
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "reroute"
+				},
+				{
+					"generic_size": 1,
+					"name": "blend2_3",
+					"node_position": {
+						"x": -2772.446045,
+						"y": 1135.827637
+					},
+					"parameters": {
+						"amount1": 1,
+						"blend_type1": 9
+					},
+					"seed_int": 0,
+					"type": "blend2"
+				},
+				{
+					"name": "invert_2",
+					"node_position": {
+						"x": -3364.754883,
+						"y": 818.005066
+					},
+					"parameters": {
+
+					},
+					"seed_int": 0,
+					"type": "invert"
+				}
+			],
+			"parameters": {
+				"param0": 0.002,
+				"param1": 0.025,
+				"param2": 11,
+				"param3": 11,
+				"param4": -0.408147,
+				"param5": -0.495514,
+				"param6": 1,
+				"param7": 1
+			},
+			"seed_int": 0,
+			"shortdesc": "",
+			"type": "graph"
+		}
+	],
+	"parameters": {
+
+	},
+	"seed_int": 0,
+	"shortdesc": "",
+	"type": "graph"
+}

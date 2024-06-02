@@ -532,8 +532,8 @@
 			"longdesc": "Based on the original trim generator by YoSoyFreeman, remade by rubberduck with a more flexible design",
 			"name": "graph_2",
 			"node_position": {
-				"x": -2801.953125,
-				"y": 1260.187866
+				"x": -2796.953125,
+				"y": 1275.187866
 			},
 			"nodes": [
 				{
@@ -7919,8 +7919,8 @@
 			"longdesc": "",
 			"name": "graph_6",
 			"node_position": {
-				"x": -2600.254395,
-				"y": 264.570068
+				"x": -2627.254395,
+				"y": 257.570068
 			},
 			"nodes": [
 				{
