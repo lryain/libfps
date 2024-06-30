@@ -30,6 +30,7 @@ const ACTIONS : Array[StringName] = [
 	&"look_down",
 	&"look_left",
 	&"look_right",
+	#&"change_camera",
 ]
 
 #var movement_character_component : MovementCharacterComponent

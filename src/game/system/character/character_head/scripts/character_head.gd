@@ -53,6 +53,15 @@ func _process(_delta):
 	protect_position()
 	protect_rotation()
 
+	if Input.is_action_just_pressed(character.get_action_name(&"change_camera")):
+		match %Camera.get_meta("third_person"):
+			false:
+				%Camera.transform = %ThirdPerson.transform
+				%Camera.set_meta("third_person", true)
+			true:
+				%Camera.transform = %FirstPerson.transform
+				%Camera.set_meta("third_person", false)
+
 
 func protect_position():
 	if !character:

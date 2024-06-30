@@ -38,14 +38,18 @@ const ACTIONS : Array[StringName] = [
 	&"crouch",
 	&"hold_crouch",
 	&"run",
+	&"change_camera",
 ]
 
 ## Translates a local action name to a player-specific action name that is controlled through the multiplayer_character_component. -unfa
 func get_action_name(action_name : StringName) -> StringName:
 	if multiplayer_character_component: # is this character controller networked?
 		# if so - all actions will be parsed through it
-		return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
-	else: # if it's single-plkayer onlya
+		if multiplayer_character_component.ACTIONS.has(action_name):
+			return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
+		else: # if it's an action that only matters locally
+			return action_name
+	else: # if it's single-player only
 		return action_name # we use the default actions
 
 	# TODO This was very, very explicit. I shortened it to a single if above but just in case I'm leaving it here...
