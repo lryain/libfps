@@ -1,7 +1,7 @@
 [gd_resource type="ORMMaterial3D" load_steps=3 format=3 uid="uid://4gg420ccngph"]
 
-[ext_resource type="Texture2D" uid="uid://btvvwosnhqg4i" path="res://data/development/textures/environment/dev_textures_albedo.png" id="1_qiecg"]
-[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/development/textures/environment/dev_textures_orm.png" id="2_y3x4f"]
+[ext_resource type="Texture2D" uid="uid://btvvwosnhqg4i" path="res://data/game/textures/environment/dev_textures_albedo.png" id="1_qiecg"]
+[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/game/textures/environment/dev_textures_orm.png" id="2_y3x4f"]
 
 [resource]
 albedo_color = Color(0.788235, 0, 1, 1)

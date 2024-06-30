@@ -1,6 +1,6 @@
 [gd_resource type="ORMMaterial3D" load_steps=2 format=3 uid="uid://w2aaskxbtt4l"]
 
-[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/development/textures/environment/dev_textures_orm.png" id="2_i343a"]
+[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/game/textures/environment/dev_textures_orm.png" id="2_i343a"]
 
 [resource]
 transparency = 1
