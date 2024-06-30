@@ -1,0 +1,677 @@
+[gd_scene load_steps=9 format=3 uid="uid://32w5f4nk1a3o"]
+
+[ext_resource type="PackedScene" uid="uid://balchsbp88occ" path="res://system/map/map.tscn" id="1_jkea4"]
+[ext_resource type="LightmapGIData" uid="uid://bwi16wp62uav2" path="res://data/game/maps/city.lmbake" id="2_b0272"]
+[ext_resource type="ArrayOccluder3D" uid="uid://lw70dvseg2yu" path="res://data/game/maps/city.occ" id="2_vqnoe"]
+[ext_resource type="PackedScene" uid="uid://c3neqnlj6ig6y" path="res://data/game/maps/city.glb" id="3_wniyd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
+sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)
+sky_horizon_color = Color(0.207843, 0.258824, 0.368627, 1)
+ground_bottom_color = Color(0.207843, 0.258824, 0.368627, 1)
+ground_horizon_color = Color(0.207843, 0.258824, 0.368627, 1)
+
+[sub_resource type="Sky" id="Sky_aw38f"]
+sky_material = SubResource("ProceduralSkyMaterial_d8n8d")
+
+[sub_resource type="Environment" id="Environment_wop46"]
+background_mode = 2
+sky = SubResource("Sky_aw38f")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.75
+tonemap_white = 2.0
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.75
+sdfgi_y_scale = 2
+glow_enabled = true
+glow_levels/3 = 8.0
+glow_levels/4 = 4.0
+glow_levels/5 = 2.0
+glow_normalized = true
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0.681574, 0.690196, 0.620098, 1)
+fog_density = 0.003
+volumetric_fog_density = 0.015
+volumetric_fog_albedo = Color(0.694118, 0.694118, 0.694118, 1)
+volumetric_fog_emission = Color(0.333333, 0.333333, 0.333333, 1)
+volumetric_fog_anisotropy = 0.75
+volumetric_fog_length = 128.0
+volumetric_fog_ambient_inject = 1.0
+volumetric_fog_sky_affect = 0.025
+volumetric_fog_temporal_reprojection_enabled = false
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.15
+adjustment_saturation = 0.65
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cvlhh"]
+dof_blur_far_distance = 25.0
+dof_blur_far_transition = 75.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 1.5
+dof_blur_near_transition = 0.5
+dof_blur_amount = 0.05
+
+[node name="Map" instance=ExtResource("1_jkea4")]
+
+[node name="LightmapGI" type="LightmapGI" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
+layers = 3
+quality = 2
+generate_probes_subdiv = 3
+light_data = ExtResource("2_b0272")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
+occluder = ExtResource("2_vqnoe")
+bake_mask = 4293918721
+
+[node name="ReflectionProbes" type="Node3D" parent="." index="2"]
+metadata/_edit_lock_ = true
+
+[node name="Building1" type="Node3D" parent="ReflectionProbes" index="0"]
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="ReflectionProbes/Building1" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.04701, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.05322, 19.6777)
+origin_offset = Vector3(0, -1.26904, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes/Building1" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes/Building1" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="ReflectionProbes/Building1" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="ReflectionProbes/Building1" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145103, 41.9872, -0.568115)
+layers = 3
+max_distance = 64.0
+size = Vector3(27.9535, 9.80811, 28.8101)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="Building2" type="Node3D" parent="ReflectionProbes" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109711, -3.8147e-06, -30.012)
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="ReflectionProbes/Building2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.04701, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.05322, 19.6777)
+origin_offset = Vector3(0, -1.26904, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes/Building2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17157, 13.9872, -0.338928)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3473, 9.80811, 18.9999)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes/Building2" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.183533, 22.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3712, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="ReflectionProbes/Building2" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.170837, 31.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3458, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="ReflectionProbes/Building2" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145103, 41.9872, -0.568115)
+layers = 3
+max_distance = 64.0
+size = Vector3(27.9535, 9.80811, 28.8101)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="Building3" type="Node3D" parent="ReflectionProbes" index="2"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -33.8903, 0, -29.9081)
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="ReflectionProbes/Building3" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.04701, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.05322, 19.6777)
+origin_offset = Vector3(0, -1.26904, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes/Building3" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes/Building3" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="ReflectionProbes/Building3" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="ReflectionProbes/Building3" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145103, 41.9872, -0.568115)
+layers = 3
+max_distance = 64.0
+size = Vector3(27.9535, 9.80811, 28.8101)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="Building4" type="Node3D" parent="ReflectionProbes" index="3"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -34, -3.8147e-06, 2)
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="ReflectionProbes/Building4" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.04701, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.0042, 9.05322, 19.6777)
+origin_offset = Vector3(0, -1.26904, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes/Building4" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17157, 13.9872, -0.338928)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3473, 9.80811, 18.9999)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes/Building4" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.183533, 22.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3712, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="ReflectionProbes/Building4" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.170837, 31.9872, 0)
+layers = 3
+max_distance = 64.0
+size = Vector3(19.3458, 9.80811, 19.6777)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="ReflectionProbes/Building4" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.145103, 41.9872, -0.568115)
+layers = 3
+max_distance = 64.0
+size = Vector3(27.9535, 9.80811, 28.8101)
+origin_offset = Vector3(0, -0.772949, 0)
+box_projection = true
+interior = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="ReflectionProbes" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7225, 20.118, -35.1949)
+layers = 3
+size = Vector3(14.4835, 45.7418, 31)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="ReflectionProbes" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.0058, 20.118, 1.96097)
+layers = 3
+size = Vector3(14.8016, 45.7418, 22.1918)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="ReflectionProbes" index="6"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.377588, 20.118, -14.7606)
+layers = 3
+size = Vector3(10.8718, 45.7418, 25.4286)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe6" type="ReflectionProbe" parent="ReflectionProbes" index="7"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -36.2484, 20.118, -13.9105)
+layers = 3
+size = Vector3(13.1091, 45.7418, 28.9434)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="ReflectionProbes" index="8"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -16.3619, 20.118, -13.9105)
+layers = 3
+size = Vector3(13.1091, 45.7418, 16.4087)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+metadata/_edit_lock_ = true
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="ReflectionProbes" index="9"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.377588, 20.118, 19.7703)
+layers = 3
+size = Vector3(20.8237, 45.7418, 25.4286)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe8" type="ReflectionProbe" parent="ReflectionProbes" index="10"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -36.2484, 20.118, 21.1074)
+layers = 3
+size = Vector3(24.035, 45.7418, 28.9434)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe4" type="ReflectionProbe" parent="ReflectionProbes" index="11"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.377588, 20.118, -50.0423)
+layers = 3
+size = Vector3(20.8237, 45.7418, 25.4286)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe9" type="ReflectionProbe" parent="ReflectionProbes" index="12"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -36.2484, 20.118, -51.2703)
+layers = 3
+size = Vector3(24.035, 45.7418, 28.9434)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe10" type="ReflectionProbe" parent="ReflectionProbes" index="13"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 20.0123, 20.118, -33.4217)
+layers = 3
+size = Vector3(20.8237, 45.7418, 25.4286)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe11" type="ReflectionProbe" parent="ReflectionProbes" index="14"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 21.4988, 20.118, 3.20424)
+layers = 3
+size = Vector3(23.6004, 45.7418, 28.9434)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe12" type="ReflectionProbe" parent="ReflectionProbes" index="15"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -53.9099, 20.118, -32.8509)
+layers = 3
+size = Vector3(20.8237, 45.7418, 26.5702)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="ReflectionProbe13" type="ReflectionProbe" parent="ReflectionProbes" index="16"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -55.8367, 20.118, 3.20425)
+layers = 3
+size = Vector3(24.035, 45.7418, 28.9434)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="test_scene_3" type="Node3D" parent="." index="3"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="test_scene_3" index="0"]
+transform = Transform3D(-0.898528, -0.333042, -0.285885, -0.438387, 0.71293, 0.54731, 0.0215384, 0.617101, -0.786589, -16.3082, 6.86495, -14.7397)
+layers = 3
+light_energy = 2.0
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_bias = 0.05
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.9
+directional_shadow_max_distance = 75.0
+directional_shadow_pancake_size = 70.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="test_scene_3" index="1"]
+environment = SubResource("Environment_wop46")
+camera_attributes = SubResource("CameraAttributesPractical_cvlhh")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="test_scene_3" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="test_scene_3" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="test_scene_3" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 8.25, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="test_scene_3" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 17, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="test_scene_3" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 25.5, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="test_scene_3" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 34.5, 0)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="test_scene_3" index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 8.25, -30.25)
+layers = 3
+light_color = Color(0.996078, 0.923121, 0.853222, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 17, -30.25)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="test_scene_3" index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 25.5, -30.25)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 34.5, -30.25)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="test_scene_3" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.25, -29)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="test_scene_3" index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 17, -29)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="test_scene_3" index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 25.5, -29)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 34.5, -29)
+layers = 3
+light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_energy = 2.0
+light_size = 0.05
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 50.0
+omni_attenuation = 1.18921
+
+[node name="city_optimized" parent="test_scene_3" index="18" instance=ExtResource("3_wniyd")]
+
+[node name="Spawnpoints" type="Node" parent="." index="4"]
+
+[node name="Marker3D" type="Marker3D" parent="Spawnpoints" index="0" groups=["character_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27326, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="Spawnpoints" index="1" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 2.45753, -29.8821)
+
+[node name="Marker3D3" type="Marker3D" parent="Spawnpoints" index="2" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 2.45753, 0.818917)
+
+[node name="Marker3D4" type="Marker3D" parent="Spawnpoints" index="3" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 2.45753, 0.818917)
+
+[node name="Marker3D5" type="Marker3D" parent="Spawnpoints" index="4" groups=["character_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.7392, 0)
+
+[node name="Marker3D6" type="Marker3D" parent="Spawnpoints" index="5" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 14.9234, -29.8821)
+
+[node name="Marker3D7" type="Marker3D" parent="Spawnpoints" index="6" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 14.9234, 0.818917)
+
+[node name="Marker3D8" type="Marker3D" parent="Spawnpoints" index="7" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 14.9234, 0.818917)
+
+[node name="Marker3D9" type="Marker3D" parent="Spawnpoints" index="8" groups=["character_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.2195, 0)
+
+[node name="Marker3D10" type="Marker3D" parent="Spawnpoints" index="9" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 23.4037, -29.8821)
+
+[node name="Marker3D11" type="Marker3D" parent="Spawnpoints" index="10" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 23.4037, 0.818917)
+
+[node name="Marker3D12" type="Marker3D" parent="Spawnpoints" index="11" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 23.4037, 0.818917)
+
+[node name="Marker3D13" type="Marker3D" parent="Spawnpoints" index="12" groups=["character_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0837688, 29.9662, -0.0179558)
+
+[node name="Marker3D14" type="Marker3D" parent="Spawnpoints" index="13" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 30.1505, -29.8821)
+
+[node name="Marker3D15" type="Marker3D" parent="Spawnpoints" index="14" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 30.1505, 0.818917)
+
+[node name="Marker3D16" type="Marker3D" parent="Spawnpoints" index="15" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 30.1505, 0.818917)
+
+[node name="Marker3D17" type="Marker3D" parent="Spawnpoints" index="16" groups=["character_spawners"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.5383, 0)
+
+[node name="Marker3D18" type="Marker3D" parent="Spawnpoints" index="17" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 40.7226, -29.8821)
+
+[node name="Marker3D19" type="Marker3D" parent="Spawnpoints" index="18" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 40.7226, 0.818917)
+
+[node name="Marker3D20" type="Marker3D" parent="Spawnpoints" index="19" groups=["character_spawners"]]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 40.7226, 0.818917)
+
+[editable path="test_scene_3/city_optimized"]
