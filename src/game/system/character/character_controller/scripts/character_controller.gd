@@ -52,17 +52,8 @@ func get_action_name(action_name : StringName) -> StringName:
 	else: # if it's single-player only
 		return action_name # we use the default actions
 
-	# TODO This was very, very explicit. I shortened it to a single if above but just in case I'm leaving it here...
-		#match multiplayer_character_component.multiplayer_role:
-			#MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
-				#return action_name
-			#MultiplayerCharacterComponent.MultiplayerRole.REMOTE:
-				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
-			#MultiplayerCharacterComponent.MultiplayerRole.SERVER:
-				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
-			#_:
-				#return action_name
 
+# FIXME this
 func set_character_visible_color_and_name() -> void:
 	var material := StandardMaterial3D.new()
 	var character_color: Color

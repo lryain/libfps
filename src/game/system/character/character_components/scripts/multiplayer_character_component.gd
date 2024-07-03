@@ -16,6 +16,7 @@ var multiplayer_role : MultiplayerRole#:
 var player_id : int :
 	get: return int(str(character.name))
 
+
 ## Actions that are tracked and replicated by the multiplayer component
 const ACTIONS : Array[StringName] = [
 	&"jump",
@@ -32,33 +33,6 @@ const ACTIONS : Array[StringName] = [
 	&"look_right",
 	#&"change_camera",
 ]
-
-#var movement_character_component : MovementCharacterComponent
-#var aim_look_character_component : AimLookCharacterComponent
-
-#func _init():
-	#await ready
-	#var interface = Interface.get_interface(character) as Interface
-#
-	# find the movement component
-	#for implement in interface.implements:
-		#if implement is MovementCharacterComponent:
-			#movement_character_component = implement
-		#elif implement is AimLookCharacterComponent:
-			#aim_look_character_component = implement
-	#
-	#
-
-#func _enter_tree():
-	## determine our multiplayer role
-	#if multiplayer.is_server():
-		#multiplayer_role = MultiplayerRole.SERVER
-	#elif int(character.name) == multiplayer.get_unique_id():
-		#multiplayer_role = MultiplayerRole.LOCAL
-	#else:
-		#multiplayer_role = MultiplayerRole.REMOTE
-
-	#character.set_multiplayer_authority(player_id)
 
 
 func _ready():
