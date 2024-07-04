@@ -6,12 +6,15 @@
 [ext_resource type="Script" path="res://system/networking/client/client.gd" id="4_vktoc"]
 
 [sub_resource type="FontVariation" id="FontVariation_y108m"]
-variation_embolden = 1.36
-variation_transform = Transform2D(1, 0.23, 0, 1.275, 0, 0)
+variation_embolden = 0.55
+opentype_features = {
+2053468783: 1
+}
 spacing_glyph = 1
 
 [sub_resource type="LabelSettings" id="LabelSettings_8g3ah"]
 font = SubResource("FontVariation_y108m")
+font_size = 20
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
@@ -40,7 +43,7 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="Menu/ServerMenu"]
 layout_mode = 2
-text = "JOIN A REMOTE GAME"
+text = "JOIN"
 label_settings = SubResource("LabelSettings_8g3ah")
 
 [node name="ClientMenu" type="HBoxContainer" parent="Menu/ServerMenu"]
@@ -71,7 +74,7 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="Menu/ServerMenu"]
 layout_mode = 2
-text = "START A LOCAL GAME"
+text = "CREATE"
 label_settings = SubResource("LabelSettings_8g3ah")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu/ServerMenu"]

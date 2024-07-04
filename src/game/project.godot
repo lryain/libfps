@@ -24,6 +24,9 @@ Logger="*res://system/logger.gd"
 
 window/size/viewport_width=1366
 window/size/viewport_height=768
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_height"
+window/vsync/vsync_mode=2
 
 [editor_plugins]
 
@@ -140,6 +143,15 @@ change_camera={
 
 [rendering]
 
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=1
+2d/shadow_atlas/size=128
+camera/depth_of_field/depth_of_field_use_jitter=true
 anti_aliasing/screen_space_roughness_limiter/enabled=false
-anti_aliasing/quality/use_taa=true
-occlusion_culling/use_occlusion_culling=true
+scaling_3d/mode=2
+scaling_3d/scale=0.75
+anti_aliasing/quality/msaa_2d=1
+anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/screen_space_aa=1
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+lights_and_shadows/positional_shadow/atlas_16_bits=false
