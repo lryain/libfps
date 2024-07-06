@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dttvidvmna0js"]
+
+[ext_resource type="FontVariation" uid="uid://cbnkycqnkgn4x" path="res://data/system/ui/fonts/regular.tres" id="1_7rmd1"]
+
+[resource]
+font = ExtResource("1_7rmd1")
+font_size = 24
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=51 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dqt5gsqb2mko0" path="res://system/character/character_components/scenes/multiplayer_character_component.tscn" id="8_27gby"]
 [ext_resource type="PackedScene" uid="uid://baklnbjqav5fv" path="res://data/game/characters/bot01.gltf" id="9_q3dqg"]
 [ext_resource type="Script" path="res://data/game/characters/character_model.gd" id="10_g0gjr"]
+[ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/fonts/light_narrow.tres" id="11_6f5ns"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2uuju"]
 top_radius = 0.0
@@ -345,6 +346,7 @@ pixel_size = 0.0013
 billboard = 1
 no_depth_test = true
 text = "player name"
+font = ExtResource("11_6f5ns")
 font_size = 64
 
 [editable path="Bot01"]

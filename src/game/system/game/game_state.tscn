@@ -1,17 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bgki0yypq2iwo"]
+[gd_scene load_steps=4 format=3 uid="uid://bgki0yypq2iwo"]
 
 [ext_resource type="Script" path="res://system/game/game_state.gd" id="1_we18r"]
 [ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="2_4ycq6"]
-
-[sub_resource type="FontVariation" id="FontVariation_y108m"]
-variation_embolden = 1.36
-variation_transform = Transform2D(1, 0.23, 0, 1.275, 0, 0)
-spacing_glyph = 1
-
-[sub_resource type="LabelSettings" id="LabelSettings_dgyjb"]
-font = SubResource("FontVariation_y108m")
-outline_size = 7
-outline_color = Color(0, 0, 0, 1)
+[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/label_settings/header_outline_28p.tres" id="3_j6qcv"]
 
 [node name="GameState" type="Node"]
 script = ExtResource("1_we18r")
@@ -28,7 +19,6 @@ unique_name_in_owner = true
 [node name="LoadingScreen" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
 layer = 10
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="LoadingScreen"]
 anchors_preset = 15
@@ -45,6 +35,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "LOADING..."
-label_settings = SubResource("LabelSettings_dgyjb")
+label_settings = ExtResource("3_j6qcv")
 horizontal_alignment = 1
 vertical_alignment = 1

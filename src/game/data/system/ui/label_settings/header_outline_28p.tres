@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dv10l6jsbg8rm"]
+
+[ext_resource type="FontVariation" uid="uid://bxqsgwko6e6hi" path="res://data/system/ui/fonts/header.tres" id="1_c5x4d"]
+
+[resource]
+font = ExtResource("1_c5x4d")
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
