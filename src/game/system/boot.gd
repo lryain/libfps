@@ -9,6 +9,6 @@ func _ready() -> void:
 	print("Found commandline arguments: ",args)
 
 	if args.has("--dedicated"):
-		get_tree().change_scene_to_file("res://system/dedicated.tscn")
+		get_tree().call_deferred(&"change_scene_to_file", "res://system/dedicated.tscn")
 	else:
-		get_tree().change_scene_to_file("res://system/main.tscn")
+		get_tree().call_deferred(&"change_scene_to_file", "res://system/main.tscn")
