@@ -1,6 +1,6 @@
 [gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://di261n37swhjr"]
 
-[ext_resource type="FontVariation" uid="uid://cpwj4w34411e0" path="res://data/system/ui/fonts/bold.tres" id="1_oljqm"]
+[ext_resource type="FontVariation" uid="uid://cpwj4w34411e0" path="res://data/system/ui/resources/fonts/bold.tres" id="1_oljqm"]
 
 [resource]
 font = ExtResource("1_oljqm")

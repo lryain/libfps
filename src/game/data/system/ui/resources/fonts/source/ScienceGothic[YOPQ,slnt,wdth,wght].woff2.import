@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://salrfqh20bwn"
-path="res://.godot/imported/ScienceGothic[YOPQ,slnt,wdth,wght].woff2-88ae8033d7d1720087726d50874e6a90.fontdata"
+path="res://.godot/imported/ScienceGothic[YOPQ,slnt,wdth,wght].woff2-648a78b7ff7ad4e0156a7b98ac736339.fontdata"
 
 [deps]
 
-source_file="res://data/system/ui/fonts/source/ScienceGothic[YOPQ,slnt,wdth,wght].woff2"
-dest_files=["res://.godot/imported/ScienceGothic[YOPQ,slnt,wdth,wght].woff2-88ae8033d7d1720087726d50874e6a90.fontdata"]
+source_file="res://data/system/ui/resources/fonts/source/ScienceGothic[YOPQ,slnt,wdth,wght].woff2"
+dest_files=["res://.godot/imported/ScienceGothic[YOPQ,slnt,wdth,wght].woff2-648a78b7ff7ad4e0156a7b98ac736339.fontdata"]
 
 [params]
 

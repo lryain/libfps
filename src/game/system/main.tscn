@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://b3ag11u3w3m05"]
+[gd_scene load_steps=6 format=3 uid="uid://b3ag11u3w3m05"]
 
-[ext_resource type="Script" path="res://system/menu.gd" id="1_mfsq6"]
+[ext_resource type="PackedScene" uid="uid://c3rx2bql5d6rh" path="res://system/ui/ui_scenes/game_menu.tscn" id="1_nl5cs"]
 [ext_resource type="Script" path="res://system/networking/server/server.gd" id="2_e16pd"]
 [ext_resource type="Script" path="res://system/game/game_config.gd" id="3_1h27o"]
 [ext_resource type="Script" path="res://system/networking/client/client.gd" id="4_vktoc"]
-[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/label_settings/header_outline_28p.tres" id="8_0wj4f"]
 
 [sub_resource type="Resource" id="Resource_0lbuy"]
 script = ExtResource("3_1h27o")
@@ -12,97 +11,17 @@ map_scene_path = "res://data/game/maps/city.tscn"
 
 [node name="Main" type="Node"]
 
-[node name="Menu" type="CanvasLayer" parent="."]
+[node name="Menu" parent="." node_paths=PackedStringArray("client", "server") instance=ExtResource("1_nl5cs")]
 unique_name_in_owner = true
-script = ExtResource("1_mfsq6")
+client = NodePath("../Client")
+server = NodePath("../Server")
 
-[node name="ServerMenu" type="VBoxContainer" parent="Menu"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Menu/ServerMenu"]
-layout_mode = 2
-text = "Join
-"
-label_settings = ExtResource("8_0wj4f")
-uppercase = true
-
-[node name="ClientMenu" type="HBoxContainer" parent="Menu/ServerMenu"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ServerAddress" type="LineEdit" parent="Menu/ServerMenu/ClientMenu"]
+[node name="Client" type="Node" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "libla.st"
-placeholder_text = "server address"
-
-[node name="PlayerName" type="LineEdit" parent="Menu/ServerMenu/ClientMenu"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "player"
-placeholder_text = "player name"
-
-[node name="CreateClient" type="Button" parent="Menu/ServerMenu/ClientMenu"]
-layout_mode = 2
-text = "connect to server"
-
-[node name="Label2" type="Label" parent="Menu/ServerMenu"]
-layout_mode = 2
-text = "HOST"
-label_settings = ExtResource("8_0wj4f")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu/ServerMenu"]
-layout_mode = 2
-
-[node name="ServerMapPath" type="LineEdit" parent="Menu/ServerMenu/VBoxContainer"]
-layout_mode = 2
-text = "res://data/game/maps/city.tscn"
-expand_to_text_length = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Menu/ServerMenu"]
-layout_mode = 2
-
-[node name="ServerName" type="LineEdit" parent="Menu/ServerMenu/HBoxContainer"]
-unique_name_in_owner = true
-clip_contents = true
-custom_minimum_size = Vector2(168, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "my Liblast server"
-placeholder_text = "server name"
-expand_to_text_length = true
-
-[node name="DedicatedServer" type="CheckBox" parent="Menu/ServerMenu/HBoxContainer"]
-layout_mode = 2
-tooltip_text = "on = will create a game server without a local client
-off = will create a game server AND a local game client that automatically connects to it"
-text = "dedicated"
-
-[node name="CreateServer" type="Button" parent="Menu/ServerMenu/HBoxContainer"]
-layout_mode = 2
-text = "create server"
+script = ExtResource("4_vktoc")
 
 [node name="Server" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("2_e16pd")
 game_config = SubResource("Resource_0lbuy")
 spatial_origin_position = Vector3(2048, 0, 0)
-
-[node name="Client" type="Node" parent="."]
-unique_name_in_owner = true
-script = ExtResource("4_vktoc")
-
-[connection signal="pressed" from="Menu/ServerMenu/ClientMenu/CreateClient" to="Menu" method="_on_create_client_pressed"]
-[connection signal="pressed" from="Menu/ServerMenu/HBoxContainer/CreateServer" to="Menu" method="_on_create_server_pressed"]

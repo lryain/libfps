@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@export var client : Node
+@export var server : Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,23 +21,23 @@ func _process(_delta: float) -> void:
 
 
 func _on_create_server_pressed() -> void:
-	%Menu.hide()
-	%Server.server_name = %ServerName.text
+	hide()
+	server.server_name = %ServerName.text
 	var game_config = GameConfig.new()
 	game_config.map_scene_path = $ServerMenu/VBoxContainer/ServerMapPath.text
-	%Server.game_config = game_config
-	%Server.create_server()
+	server.game_config = game_config
+	server.create_server()
 
 	if not $ServerMenu/HBoxContainer/DedicatedServer.button_pressed:
-		%Client.address = "localhost"
-		%Client.connect_to_server()
+		client.address = "localhost"
+		client.connect_to_server()
 
 	DisplayServer.window_set_title("SERVER")
 
 
 func _on_create_client_pressed() -> void:
-	%Menu.hide()
-	%Client.address = %ServerAddress.text
-	%Client.client_name = %PlayerName.text
-	%Client.connect_to_server()
+	hide()
+	client.address = %ServerAddress.text
+	client.client_name = %PlayerName.text
+	client.connect_to_server()
 	DisplayServer.window_set_title("CLIENT")

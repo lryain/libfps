@@ -45,7 +45,7 @@ folder_colors={
 
 [gui]
 
-theme/custom="res://data/system/ui/ui_theme.tres"
+theme/custom="res://data/system/ui/resources/ui_theme.tres"
 theme/lcd_subpixel_layout=0
 
 [importer_defaults]

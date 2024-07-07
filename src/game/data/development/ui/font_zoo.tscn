@@ -1,12 +1,12 @@
 [gd_scene load_steps=8 format=3 uid="uid://cv4fubnbt88bk"]
 
-[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/label_settings/header_outline_28p.tres" id="1_y5sjm"]
-[ext_resource type="LabelSettings" uid="uid://dkglp3i4cq3vk" path="res://data/system/ui/label_settings/regular_narrow_outline_24p.tres" id="2_8du67"]
-[ext_resource type="LabelSettings" uid="uid://bvm2jee6aqrtd" path="res://data/system/ui/label_settings/bold_narrow_outline_24p.tres" id="3_1hk7x"]
-[ext_resource type="LabelSettings" uid="uid://bu38tso2xlxec" path="res://data/system/ui/label_settings/light_narrow_outline_24p.tres" id="4_w3igq"]
-[ext_resource type="LabelSettings" uid="uid://dttvidvmna0js" path="res://data/system/ui/label_settings/regular_outline_24p.tres" id="5_rhhft"]
-[ext_resource type="LabelSettings" uid="uid://di261n37swhjr" path="res://data/system/ui/label_settings/bold_outline_24p.tres" id="6_rb6mf"]
-[ext_resource type="LabelSettings" uid="uid://cicthhnqcu7a6" path="res://data/system/ui/label_settings/light_outline_24p.tres" id="7_j746x"]
+[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/resources/label_settings/header_outline_28p.tres" id="1_y5sjm"]
+[ext_resource type="LabelSettings" uid="uid://dkglp3i4cq3vk" path="res://data/system/ui/resources/label_settings/regular_narrow_outline_24p.tres" id="2_8du67"]
+[ext_resource type="LabelSettings" uid="uid://bvm2jee6aqrtd" path="res://data/system/ui/resources/label_settings/bold_narrow_outline_24p.tres" id="3_1hk7x"]
+[ext_resource type="LabelSettings" uid="uid://bu38tso2xlxec" path="res://data/system/ui/resources/label_settings/light_narrow_outline_24p.tres" id="4_w3igq"]
+[ext_resource type="LabelSettings" uid="uid://dttvidvmna0js" path="res://data/system/ui/resources/label_settings/regular_outline_24p.tres" id="5_rhhft"]
+[ext_resource type="LabelSettings" uid="uid://di261n37swhjr" path="res://data/system/ui/resources/label_settings/bold_outline_24p.tres" id="6_rb6mf"]
+[ext_resource type="LabelSettings" uid="uid://cicthhnqcu7a6" path="res://data/system/ui/resources/label_settings/light_outline_24p.tres" id="7_j746x"]
 
 [node name="FontZoo" type="VBoxContainer"]
 anchors_preset = 8

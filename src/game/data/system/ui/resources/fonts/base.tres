@@ -1,6 +1,6 @@
 [gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://ctro6ju6n3rb"]
 
-[ext_resource type="FontFile" uid="uid://salrfqh20bwn" path="res://data/system/ui/fonts/source/ScienceGothic[YOPQ,slnt,wdth,wght].woff2" id="1_cv4h4"]
+[ext_resource type="FontFile" uid="uid://salrfqh20bwn" path="res://data/system/ui/resources/fonts/source/ScienceGothic[YOPQ,slnt,wdth,wght].woff2" id="1_cv4h4"]
 
 [resource]
 base_font = ExtResource("1_cv4h4")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://system/game/game_state.gd" id="1_we18r"]
 [ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="2_4ycq6"]
-[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/label_settings/header_outline_28p.tres" id="3_j6qcv"]
+[ext_resource type="PackedScene" uid="uid://bi78o2x7h1k4y" path="res://system/ui/ui_scenes/loading_screen.tscn" id="3_8r3k4"]
 
 [node name="GameState" type="Node"]
 script = ExtResource("1_we18r")
@@ -16,25 +16,5 @@ unique_name_in_owner = true
 
 [node name="HUD" parent="." instance=ExtResource("2_4ycq6")]
 
-[node name="LoadingScreen" type="CanvasLayer" parent="."]
+[node name="LoadingScreen" parent="." instance=ExtResource("3_8r3k4")]
 unique_name_in_owner = true
-layer = 10
-
-[node name="ColorRect" type="ColorRect" parent="LoadingScreen"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="LoadingScreen"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "LOADING..."
-label_settings = ExtResource("3_j6qcv")
-horizontal_alignment = 1
-vertical_alignment = 1
