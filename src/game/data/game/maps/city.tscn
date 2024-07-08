@@ -22,6 +22,7 @@ reflected_light_source = 2
 tonemap_mode = 3
 tonemap_exposure = 0.75
 tonemap_white = 2.0
+ssr_max_steps = 512
 sdfgi_use_occlusion = true
 sdfgi_bounce_feedback = 0.75
 sdfgi_y_scale = 2
@@ -30,32 +31,28 @@ glow_levels/3 = 8.0
 glow_levels/4 = 4.0
 glow_levels/5 = 2.0
 glow_normalized = true
-glow_blend_mode = 1
-fog_enabled = true
+glow_hdr_scale = 1.0
 fog_light_color = Color(0.681574, 0.690196, 0.620098, 1)
 fog_density = 0.003
-volumetric_fog_density = 0.015
-volumetric_fog_albedo = Color(0.694118, 0.694118, 0.694118, 1)
-volumetric_fog_emission = Color(0.333333, 0.333333, 0.333333, 1)
-volumetric_fog_anisotropy = 0.75
-volumetric_fog_length = 128.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(1, 0.962928, 0.872822, 1)
+volumetric_fog_emission_energy = 0.0
 volumetric_fog_ambient_inject = 1.0
-volumetric_fog_sky_affect = 0.025
-volumetric_fog_temporal_reprojection_enabled = false
+volumetric_fog_sky_affect = 0.927
+volumetric_fog_temporal_reprojection_amount = 0.85
 adjustment_enabled = true
-adjustment_brightness = 0.9
-adjustment_contrast = 1.15
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cvlhh"]
 auto_exposure_enabled = true
-auto_exposure_scale = 0.6
-auto_exposure_speed = 1.0
+auto_exposure_speed = 0.25
 dof_blur_far_distance = 25.0
 dof_blur_far_transition = 75.0
 dof_blur_near_distance = 1.5
 dof_blur_near_transition = 0.5
 dof_blur_amount = 0.05
-auto_exposure_min_sensitivity = 300.0
+auto_exposure_min_sensitivity = 100.0
+auto_exposure_max_sensitivity = 3000.0
 
 [node name="Map" instance=ExtResource("1_jkea4")]
 
@@ -74,19 +71,21 @@ directional_shadow_blend_splits = true
 directional_shadow_fade_start = 0.9
 directional_shadow_max_distance = 75.0
 directional_shadow_pancake_size = 70.0
+metadata/_edit_lock_ = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
 layers = 3
 quality = 2
+bounce_indirect_energy = 1.5
 generate_probes_subdiv = 3
 light_data = ExtResource("2_b0272")
+metadata/_edit_lock_ = true
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495476, -0.859707, -16.2685)
 occluder = ExtResource("2_vqnoe")
 bake_mask = 4293918721
-bake_simplification_distance = 0.01
 
 [node name="ReflectionProbes" type="Node3D" parent="." index="4"]
 metadata/_edit_lock_ = true
@@ -436,26 +435,32 @@ enable_shadows = true
 cull_mask = 3
 
 [node name="test_scene_3" type="Node3D" parent="." index="5"]
+metadata/_edit_lock_ = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
 layers = 3
-light_color = Color(0.996078, 0.923121, 0.853222, 1)
-light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_color = Color(0.996078, 0.531509, 0.311894, 1)
+light_energy = 8.0
+light_volumetric_fog_energy = 32.0
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -464,9 +469,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -475,9 +482,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -486,9 +495,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -497,9 +508,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 17, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -508,9 +521,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -519,9 +534,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -530,20 +547,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 8.25, -30.25)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
 [node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 17, -30.25)
 layers = 3
-light_color = Color(0.794199, 0.996078, 0.903373, 1)
-light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_color = Color(0.996078, 0.131453, 0.11659, 1)
+light_energy = 0.0
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -552,20 +573,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 25.5, -30.25)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
 [node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="11"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 34.5, -30.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.2062, 29.52, -37.274)
 layers = 3
-light_color = Color(0.794199, 0.996078, 0.903373, 1)
+light_color = Color(0.0428399, 0.328462, 0.996078, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -574,9 +599,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.25, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -585,9 +612,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 17, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
@@ -595,25 +624,30 @@ omni_attenuation = 1.18921
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 25.5, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
-light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_energy = 0.0
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
 [node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="15"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 34.5, -29)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 35.0687, -29.9378)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
 light_energy = 2.0
-light_size = 0.05
-light_bake_mode = 1
+light_size = 0.2
 shadow_enabled = true
+shadow_bias = 0.15
+shadow_blur = 2.0
+distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
 [node name="city_optimized" parent="test_scene_3" index="16" instance=ExtResource("3_wniyd")]
+metadata/_edit_lock_ = true
 
 [node name="Spawnpoints" type="Node" parent="." index="6"]
 

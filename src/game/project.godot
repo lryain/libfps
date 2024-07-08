@@ -149,6 +149,7 @@ change_camera={
 
 [rendering]
 
+lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=1
 2d/shadow_atlas/size=128
 camera/depth_of_field/depth_of_field_use_jitter=true
@@ -158,7 +159,9 @@ scaling_3d/scale=0.75
 anti_aliasing/quality/msaa_2d=1
 anti_aliasing/quality/msaa_3d=1
 anti_aliasing/quality/screen_space_aa=1
+occlusion_culling/use_occlusion_culling=true
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
 vrs/texture="res://data/game/textures/variable_rate_shading_texture_example.webp"
+lights_and_shadows/positional_shadow/atlas_size=8192
 lights_and_shadows/positional_shadow/atlas_16_bits=false
