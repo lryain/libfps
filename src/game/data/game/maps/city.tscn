@@ -45,31 +45,50 @@ volumetric_fog_temporal_reprojection_enabled = false
 adjustment_enabled = true
 adjustment_brightness = 0.9
 adjustment_contrast = 1.15
-adjustment_saturation = 0.65
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cvlhh"]
+auto_exposure_enabled = true
+auto_exposure_scale = 0.6
+auto_exposure_speed = 1.0
 dof_blur_far_distance = 25.0
 dof_blur_far_transition = 75.0
-dof_blur_near_enabled = true
 dof_blur_near_distance = 1.5
 dof_blur_near_transition = 0.5
 dof_blur_amount = 0.05
+auto_exposure_min_sensitivity = 300.0
 
 [node name="Map" instance=ExtResource("1_jkea4")]
 
-[node name="LightmapGI" type="LightmapGI" parent="." index="0"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0"]
+environment = SubResource("Environment_wop46")
+camera_attributes = SubResource("CameraAttributesPractical_cvlhh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="1"]
+transform = Transform3D(-0.898528, -0.333042, -0.285885, -0.438387, 0.71293, 0.54731, 0.0215384, 0.617101, -0.786589, -16.3082, 6.86495, -14.7397)
+layers = 3
+light_energy = 2.0
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_bias = 0.05
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.9
+directional_shadow_max_distance = 75.0
+directional_shadow_pancake_size = 70.0
+
+[node name="LightmapGI" type="LightmapGI" parent="." index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
 layers = 3
 quality = 2
 generate_probes_subdiv = 3
 light_data = ExtResource("2_b0272")
 
-[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495476, -0.859707, -16.2685)
 occluder = ExtResource("2_vqnoe")
 bake_mask = 4293918721
+bake_simplification_distance = 0.01
 
-[node name="ReflectionProbes" type="Node3D" parent="." index="2"]
+[node name="ReflectionProbes" type="Node3D" parent="." index="4"]
 metadata/_edit_lock_ = true
 
 [node name="Building1" type="Node3D" parent="ReflectionProbes" index="0"]
@@ -416,25 +435,9 @@ box_projection = true
 enable_shadows = true
 cull_mask = 3
 
-[node name="test_scene_3" type="Node3D" parent="." index="3"]
+[node name="test_scene_3" type="Node3D" parent="." index="5"]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="test_scene_3" index="0"]
-transform = Transform3D(-0.898528, -0.333042, -0.285885, -0.438387, 0.71293, 0.54731, 0.0215384, 0.617101, -0.786589, -16.3082, 6.86495, -14.7397)
-layers = 3
-light_energy = 2.0
-light_angular_distance = 0.4
-shadow_enabled = true
-shadow_bias = 0.05
-directional_shadow_blend_splits = true
-directional_shadow_fade_start = 0.9
-directional_shadow_max_distance = 75.0
-directional_shadow_pancake_size = 70.0
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="test_scene_3" index="1"]
-environment = SubResource("Environment_wop46")
-camera_attributes = SubResource("CameraAttributesPractical_cvlhh")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="2"]
+[node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -445,7 +448,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="3"]
+[node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -456,7 +459,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="test_scene_3" index="4"]
+[node name="OmniLight3D3" type="OmniLight3D" parent="test_scene_3" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -467,7 +470,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="test_scene_3" index="5"]
+[node name="OmniLight3D4" type="OmniLight3D" parent="test_scene_3" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -478,7 +481,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D5" type="OmniLight3D" parent="test_scene_3" index="6"]
+[node name="OmniLight3D5" type="OmniLight3D" parent="test_scene_3" index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -489,7 +492,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D6" type="OmniLight3D" parent="test_scene_3" index="7"]
+[node name="OmniLight3D6" type="OmniLight3D" parent="test_scene_3" index="5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 17, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -500,7 +503,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D7" type="OmniLight3D" parent="test_scene_3" index="8"]
+[node name="OmniLight3D7" type="OmniLight3D" parent="test_scene_3" index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -511,7 +514,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="test_scene_3" index="9"]
+[node name="OmniLight3D8" type="OmniLight3D" parent="test_scene_3" index="7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -522,7 +525,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D9" type="OmniLight3D" parent="test_scene_3" index="10"]
+[node name="OmniLight3D9" type="OmniLight3D" parent="test_scene_3" index="8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 8.25, -30.25)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -533,7 +536,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="11"]
+[node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 17, -30.25)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -544,7 +547,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D11" type="OmniLight3D" parent="test_scene_3" index="12"]
+[node name="OmniLight3D11" type="OmniLight3D" parent="test_scene_3" index="10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 25.5, -30.25)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -555,7 +558,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="13"]
+[node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="11"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 34.5, -30.25)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -566,7 +569,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D13" type="OmniLight3D" parent="test_scene_3" index="14"]
+[node name="OmniLight3D13" type="OmniLight3D" parent="test_scene_3" index="12"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.25, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -577,7 +580,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D14" type="OmniLight3D" parent="test_scene_3" index="15"]
+[node name="OmniLight3D14" type="OmniLight3D" parent="test_scene_3" index="13"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 17, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -588,7 +591,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D15" type="OmniLight3D" parent="test_scene_3" index="16"]
+[node name="OmniLight3D15" type="OmniLight3D" parent="test_scene_3" index="14"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 25.5, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -599,7 +602,7 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="17"]
+[node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="15"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 34.5, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -610,9 +613,9 @@ shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="city_optimized" parent="test_scene_3" index="18" instance=ExtResource("3_wniyd")]
+[node name="city_optimized" parent="test_scene_3" index="16" instance=ExtResource("3_wniyd")]
 
-[node name="Spawnpoints" type="Node" parent="." index="4"]
+[node name="Spawnpoints" type="Node" parent="." index="6"]
 
 [node name="Marker3D" type="Marker3D" parent="Spawnpoints" index="0" groups=["character_spawners"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27326, 0)

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/game/textures/environment/dev_textures_orm.png" id="2"]
 
 [resource]
-albedo_color = Color(0.793218, 1, 0.676276, 1)
+albedo_color = Color(0.746667, 1, 0.6, 1)
 albedo_texture = ExtResource("1_3og4q")
 orm_texture = ExtResource("2")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
