@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://32w5f4nk1a3o"]
+[gd_scene load_steps=19 format=3 uid="uid://32w5f4nk1a3o"]
 
 [ext_resource type="PackedScene" uid="uid://balchsbp88occ" path="res://system/map/map.tscn" id="1_jkea4"]
 [ext_resource type="LightmapGIData" uid="uid://bwi16wp62uav2" path="res://data/game/maps/city.lmbake" id="2_b0272"]
 [ext_resource type="ArrayOccluder3D" uid="uid://lw70dvseg2yu" path="res://data/game/maps/city.occ" id="2_vqnoe"]
 [ext_resource type="PackedScene" uid="uid://c3neqnlj6ig6y" path="res://data/game/maps/city.glb" id="3_wniyd"]
+[ext_resource type="Script" path="res://data/game/maps/rotator.gd" id="4_64f1b"]
+[ext_resource type="Material" uid="uid://n3x055x24qll" path="res://data/game/materials/prototyping/material_dev_dark.tres" id="5_4m6gn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
 sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)
@@ -44,7 +46,7 @@ volumetric_fog_temporal_reprojection_amount = 0.85
 adjustment_enabled = true
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cvlhh"]
-auto_exposure_enabled = true
+exposure_multiplier = 1.5
 auto_exposure_speed = 0.25
 dof_blur_far_distance = 25.0
 dof_blur_far_transition = 75.0
@@ -53,6 +55,74 @@ dof_blur_near_transition = 0.5
 dof_blur_amount = 0.05
 auto_exposure_min_sensitivity = 100.0
 auto_exposure_max_sensitivity = 3000.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qthpw"]
+frequency = 0.6166
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ebagi"]
+height = 256
+in_3d_space = true
+seamless = true
+noise = SubResource("FastNoiseLite_qthpw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cb3s"]
+albedo_color = Color(0.589844, 0.330968, 0.264455, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.57
+roughness_texture = SubResource("NoiseTexture2D_ebagi")
+clearcoat_roughness = 1.0
+anisotropy_enabled = true
+uv1_scale = Vector3(24, 24, 24)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_el5g7"]
+material = SubResource("StandardMaterial3D_8cb3s")
+radius = 64.0
+height = 128.0
+radial_segments = 128
+rings = 64
+
+[sub_resource type="FogMaterial" id="FogMaterial_bi7o3"]
+density = -2.7317
+albedo = Color(0, 0, 0, 1)
+edge_fade = 0.08192
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8186c"]
+_surfaces = [{
+"aabb": AABB(-8, 0, -8, 16, 1e-05, 16),
+"format": 34359742465,
+"index_count": 24,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 4, 0, 3, 0, 0, 0, 4, 0, 5, 0, 3, 0, 6, 0, 5, 0, 4, 0, 6, 0, 7, 0, 5, 0, 2, 0, 7, 0, 6, 0, 2, 0, 1, 0, 7, 0),
+"name": "material_dev_dark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray(106, 22, 147, 191, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 193, 106, 22, 147, 191, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 193)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_o8ucm"]
+resource_name = "city_Plane"
+lightmap_size_hint = Vector2i(3278, 3278)
+_surfaces = [{
+"aabb": AABB(-8, 0, -8, 16, 1e-05, 16),
+"attribute_data": PackedByteArray(12, 25, 89, 62, 104, 69, 73, 63, 68, 61, 219, 62, 56, 39, 18, 63, 68, 23, 192, 191, 146, 174, 191, 191, 1, 241, 31, 57, 1, 241, 31, 57, 12, 25, 89, 62, 128, 211, 85, 62, 68, 61, 219, 62, 243, 107, 218, 62, 68, 23, 192, 191, 183, 40, 32, 64, 1, 241, 31, 57, 1, 246, 127, 63, 204, 22, 74, 63, 104, 69, 73, 63, 227, 143, 18, 63, 56, 39, 18, 63, 94, 244, 31, 64, 183, 40, 32, 64, 1, 246, 127, 63, 1, 246, 127, 63, 204, 22, 74, 63, 128, 211, 85, 62, 227, 143, 18, 63, 243, 107, 218, 62, 94, 244, 31, 64, 146, 174, 191, 191, 1, 246, 127, 63, 1, 241, 31, 57),
+"format": 34359742519,
+"index_count": 24,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 4, 0, 3, 0, 0, 0, 4, 0, 5, 0, 3, 0, 6, 0, 5, 0, 4, 0, 6, 0, 7, 0, 5, 0, 2, 0, 7, 0, 6, 0, 2, 0, 1, 0, 7, 0),
+"material": ExtResource("5_4m6gn"),
+"name": "material_dev_dark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray(106, 22, 147, 191, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 193, 106, 22, 147, 191, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 193, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_8186c")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kisft"]
+data = PackedVector3Array(-1.14912, 0, 1.13492, -8, 0, -8, -1.14912, 0, -1.17468, -1.14912, 0, 1.13492, -8, 0, 8, -8, 0, -8, 1.16048, 0, 1.13492, -8, 0, 8, -1.14912, 0, 1.13492, 1.16048, 0, 1.13492, 8, 0, 8, -8, 0, 8, 1.16048, 0, -1.17468, 8, 0, 8, 1.16048, 0, 1.13492, 1.16048, 0, -1.17468, 8, 0, -8, 8, 0, 8, -1.14912, 0, -1.17468, 8, 0, -8, 1.16048, 0, -1.17468, -1.14912, 0, -1.17468, -8, 0, -8, 8, 0, -8)
 
 [node name="Map" instance=ExtResource("1_jkea4")]
 
@@ -74,7 +144,6 @@ directional_shadow_pancake_size = 70.0
 metadata/_edit_lock_ = true
 
 [node name="LightmapGI" type="LightmapGI" parent="." index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -16.355)
 layers = 3
 quality = 2
 bounce_indirect_energy = 1.5
@@ -437,7 +506,29 @@ cull_mask = 3
 [node name="test_scene_3" type="Node3D" parent="." index="5"]
 metadata/_edit_lock_ = true
 
-[node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="0"]
+[node name="ReflectionProbe" type="ReflectionProbe" parent="test_scene_3" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.4719, 354.673, 205.395)
+layers = 4
+max_distance = 1499.5
+size = Vector3(3520.8, 706.479, 2545.47)
+box_projection = true
+enable_shadows = true
+cull_mask = 3
+
+[node name="Sphere" type="MeshInstance3D" parent="test_scene_3" index="1"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 70.4719, 354.673, 205.395)
+layers = 7
+mesh = SubResource("SphereMesh_el5g7")
+skeleton = NodePath("../OmniLight3D")
+script = ExtResource("4_64f1b")
+
+[node name="FogVolume" type="FogVolume" parent="test_scene_3/Sphere" index="0"]
+layers = 4
+size = Vector3(180, 180, 180)
+shape = 0
+material = SubResource("FogMaterial_bi7o3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="test_scene_3" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -450,7 +541,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="1"]
+[node name="OmniLight3D2" type="OmniLight3D" parent="test_scene_3" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
 layers = 3
 light_color = Color(0.996078, 0.531509, 0.311894, 1)
@@ -464,7 +555,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="test_scene_3" index="2"]
+[node name="OmniLight3D3" type="OmniLight3D" parent="test_scene_3" index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -477,7 +568,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="test_scene_3" index="3"]
+[node name="OmniLight3D4" type="OmniLight3D" parent="test_scene_3" index="5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -490,7 +581,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D5" type="OmniLight3D" parent="test_scene_3" index="4"]
+[node name="OmniLight3D5" type="OmniLight3D" parent="test_scene_3" index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 8.25, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -503,7 +594,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D6" type="OmniLight3D" parent="test_scene_3" index="5"]
+[node name="OmniLight3D6" type="OmniLight3D" parent="test_scene_3" index="7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 17, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -516,7 +607,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D7" type="OmniLight3D" parent="test_scene_3" index="6"]
+[node name="OmniLight3D7" type="OmniLight3D" parent="test_scene_3" index="8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 25.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -529,7 +620,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="test_scene_3" index="7"]
+[node name="OmniLight3D8" type="OmniLight3D" parent="test_scene_3" index="9"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25, 34.5, 0)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -542,7 +633,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D9" type="OmniLight3D" parent="test_scene_3" index="8"]
+[node name="OmniLight3D9" type="OmniLight3D" parent="test_scene_3" index="10"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 8.25, -30.25)
 layers = 3
 light_color = Color(0.996078, 0.923121, 0.853222, 1)
@@ -555,7 +646,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="9"]
+[node name="OmniLight3D10" type="OmniLight3D" parent="test_scene_3" index="11"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 17, -30.25)
 layers = 3
 light_color = Color(0.996078, 0.131453, 0.11659, 1)
@@ -568,7 +659,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D11" type="OmniLight3D" parent="test_scene_3" index="10"]
+[node name="OmniLight3D11" type="OmniLight3D" parent="test_scene_3" index="12"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.25, 25.5, -30.25)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -581,7 +672,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="11"]
+[node name="OmniLight3D12" type="OmniLight3D" parent="test_scene_3" index="13"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.2062, 29.52, -37.274)
 layers = 3
 light_color = Color(0.0428399, 0.328462, 0.996078, 1)
@@ -594,7 +685,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D13" type="OmniLight3D" parent="test_scene_3" index="12"]
+[node name="OmniLight3D13" type="OmniLight3D" parent="test_scene_3" index="14"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.25, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -607,7 +698,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D14" type="OmniLight3D" parent="test_scene_3" index="13"]
+[node name="OmniLight3D14" type="OmniLight3D" parent="test_scene_3" index="15"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 17, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -620,7 +711,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D15" type="OmniLight3D" parent="test_scene_3" index="14"]
+[node name="OmniLight3D15" type="OmniLight3D" parent="test_scene_3" index="16"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 25.5, -29)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -633,7 +724,7 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="15"]
+[node name="OmniLight3D16" type="OmniLight3D" parent="test_scene_3" index="17"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 35.0687, -29.9378)
 layers = 3
 light_color = Color(0.794199, 0.996078, 0.903373, 1)
@@ -646,8 +737,22 @@ distance_fade_enabled = true
 omni_range = 50.0
 omni_attenuation = 1.18921
 
-[node name="city_optimized" parent="test_scene_3" index="16" instance=ExtResource("3_wniyd")]
+[node name="Floor_big 2" type="MeshInstance3D" parent="test_scene_3" index="18"]
+transform = Transform3D(285.04, 0, 0, 0, 285.04, 0, 0, 0, 285.04, -16, 0, -13)
+gi_mode = 0
+mesh = SubResource("ArrayMesh_o8ucm")
+skeleton = NodePath("")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="test_scene_3/Floor_big 2" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="test_scene_3/Floor_big 2/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_kisft")
+
+[node name="city_optimized" parent="test_scene_3" index="19" instance=ExtResource("3_wniyd")]
 metadata/_edit_lock_ = true
+
+[node name="Floor_big " parent="test_scene_3/city_optimized" index="0"]
+gi_mode = 0
 
 [node name="Spawnpoints" type="Node" parent="." index="6"]
 

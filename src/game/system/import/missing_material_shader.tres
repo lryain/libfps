@@ -125,7 +125,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(502.124, 226.033)
 modes/blend = 1
 modes/depth_draw = 2
 modes/cull = 2
