@@ -21,10 +21,10 @@ jobs:
       - name: Preparing Godot
         working-directory: ./src/game/
         run: |
-          wget -v "https://github.com/godotengine/godot-builds/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip"
-          unzip "Godot_v4.2.1-stable_linux.x86_64.zip"
-          rm "Godot_v4.2.1-stable_linux.x86_64.zip"
-          mv "Godot_v4.2.1-stable_linux.x86_64" "./godot"
+          wget -v "https://github.com/godotengine/godot-builds/releases/download/4.2.2-stable/Godot_v4.2.2-stable_linux.x86_64.zip"
+          unzip "Godot_v4.2.2-stable_linux.x86_64.zip"
+          rm "Godot_v4.2.2-stable_linux.x86_64.zip"
+          mv "Godot_v4.2.2-stable_linux.x86_64" "./godot"
       - name: List files in the repository
         working-directory: ./src/game
         run: |
