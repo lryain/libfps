@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://wjxraxjgcoja" path="res://data/game/textures/environment/wall_steel_panels_01/wall_steel_panels_01_heightmap.png" id="4"]
 
 [resource]
+albedo_color = Color(0.617188, 0.617188, 0.617188, 1)
 albedo_texture = ExtResource("1")
 metallic = 1.0
 metallic_texture = ExtResource("2")
@@ -15,14 +16,12 @@ roughness_texture = ExtResource("2")
 roughness_texture_channel = 1
 normal_enabled = true
 normal_texture = ExtResource("3")
-anisotropy_enabled = true
-anisotropy = 1.0
+anisotropy = -1.0
 anisotropy_flowmap = ExtResource("2_qjt3q")
 ao_enabled = true
 ao_light_affect = 1.0
 ao_texture = ExtResource("2")
-heightmap_enabled = true
-heightmap_scale = 15.0
+heightmap_scale = 16.0
 heightmap_texture = ExtResource("4")
 detail_blend_mode = 1
 uv1_scale = Vector3(0.25, 0.25, 0.25)
