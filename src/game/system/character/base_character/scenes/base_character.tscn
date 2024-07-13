@@ -8,9 +8,9 @@
 [ext_resource type="Script" path="res://system/character/interface/scripts/interface.gd" id="6_kesv3"]
 [ext_resource type="PackedScene" uid="uid://b10fudv2fkjol" path="res://system/character/character_components/scenes/crouch_character_component.tscn" id="7_045xv"]
 [ext_resource type="PackedScene" uid="uid://dqt5gsqb2mko0" path="res://system/character/character_components/scenes/multiplayer_character_component.tscn" id="8_27gby"]
-[ext_resource type="PackedScene" uid="uid://baklnbjqav5fv" path="res://data/game/characters/bot01.gltf" id="9_q3dqg"]
+[ext_resource type="PackedScene" path="res://data/game/characters/bot01.gltf" id="9_q3dqg"]
 [ext_resource type="Script" path="res://data/game/characters/character_model.gd" id="10_g0gjr"]
-[ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/fonts/light_narrow.tres" id="11_6f5ns"]
+[ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/resources/fonts/light_narrow.tres" id="11_6f5ns"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2uuju"]
 top_radius = 0.0
@@ -180,12 +180,12 @@ collision_layer = 3
 collision_mask = 3
 wall_min_slide_angle = 0.0872665
 floor_max_angle = 0.802851
+floor_snap_length = 1.0
 script = ExtResource("1_oxk08")
 camera = NodePath("CharacterHead/CameraContainer/Camera")
 snap_distance = 0.1
 release_speed = 5.0
 step_distance = 0.25
-shape = "CylinderShape3D"
 
 [node name="CharacterHead" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -223,8 +223,8 @@ layers = 3
 mesh = SubResource("SphereMesh_1nrd0")
 skeleton = NodePath("../ReflectionProbes/ReflectionProbe")
 
-[node name="CharacterDebugCharacterComponent" parent="." instance=ExtResource("2_hhdja")]
-visible = false
+[node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
+character_movement_component = NodePath("../MovementCharacterComponent")
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
@@ -233,6 +233,16 @@ implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCha
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
 [node name="MovementCharacterComponent" parent="." instance=ExtResource("4_82axv")]
+walking_acceleration = 150.0
+walking_crouch_acceleration = 90.0
+running_acceleration = 205.0
+sliding_acceleration = 0.75
+sliding_floor_friction = 10.0
+sliding_floor_friction_exp = 0.25
+sliding_floor_min_friction = 5.0
+falling_acceleration = 10.0
+falling_friction = 1.0
+falling_friction_exp = 0.75
 
 [node name="CrouchCharacterComponent" parent="." instance=ExtResource("7_045xv")]
 
