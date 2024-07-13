@@ -41,7 +41,9 @@ func _ready():
 
 	# Add actions for this player.
 	for action in ACTIONS:
-		InputMap.add_action(action + "_PID_%d" % player_id)
+		var action_name = action + "_PID_%d" % player_id
+		if not InputMap.has_action(action_name):
+			InputMap.add_action(action_name)
 	if player_id == multiplayer.get_unique_id():
 		# Activate the camera for the local player
 		character.camera.make_current()
@@ -53,7 +55,9 @@ func _ready():
 func _exit_tree():
 	# Remove actions for this player
 	for action in ACTIONS:
-		InputMap.erase_action(StringName(action + "_PID_%d" % player_id))
+		var action_name = action + "_PID_%d" % player_id
+		if InputMap.has_action(action_name):
+			InputMap.erase_action(StringName(action + "_PID_%d" % player_id))
 
 
 ## Poll and trigger inputs for multiplayer character
