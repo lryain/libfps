@@ -1,0 +1,57 @@
+name: Liblast Test Suite
+run-name: ${{ forgejo.actor }} is running the Liblast Test Suite 🚀
+on: [push]
+
+
+jobs:
+  Explore-Gitea-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🎉 The job was automatically triggered by a ${{ forgejo.event_name }} event."
+      - run: echo "🐧 This job is now running on a ${{ runner.os }} server!"
+      - run: echo "🔎 The name of your branch is ${{ forgejo.ref }} and your repository is ${{ forgejo.repository }}."
+      - name: Check out repository code
+        uses: actions/checkout@v3
+      - run: echo "💡 The ${{ forgejo.repository }} repository has been cloned to the runner."
+      - run: echo "🖥️ The workflow is now ready to test your code on the runner."
+      - name: Preparing Godot
+        working-directory: ./src/game/
+        run: |
+          GODOT_VER="4.2.2-stable"
+          wget "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VER/Godot_v""$GODOT_VER""_linux.x86_64.zip"
+          unzip "Godot_v""$GODOT_VER""_linux.x86_64.zip"
+          rm "Godot_v""$GODOT_VER""_linux.x86_64.zip"
+          mv "Godot_v""$GODOT_VER""_linux.x86_64" "./godot"
+      - name: Preparing Godot Jolt
+        working-directory: ./src/game/
+        run: |
+          wget -v "https://github.com/godot-jolt/godot-jolt/releases/download/v0.12.0-stable/godot-jolt_v0.12.0-stable.zip"
+          unzip "godot-jolt_v0.12.0-stable.zip"
+          rm "godot-jolt_v0.12.0-stable.zip"    
+      - name: Preparing Panku Console
+        working-directory: ./src/game/addons/
+        run: |
+          git clone "https://github.com/Ark2000/PankuConsole.git"
+          mv -v PankuConsole/addons/panku_console/ .
+          rm -rvf PankuConsole/
+      - name: List files in the repository
+        working-directory: ./src/game
+        run: |
+          ls
+      - name: Run Godot editor to import the project
+        working-directory: ./src/game/
+        run: |
+          echo -n "Running Godot to import the project..."
+          timeout 4m ./godot --headless --editor --quit-after 2
+          timeout 2m ./godot --headless --editor --quit-after 2
+      - name: Run a dedicated server
+        working-directory: ./src/game
+        run: |
+          echo -n "Running Godot to deploy a dedicated server"
+          ./godot --headless --quit-after 480 --dedicated --name "Liblast automated test server. Do not join!"
+      - name: Run test scene
+        working-directory: ./src/game
+        run: |
+          echo -n "Running Godot to evaluate test scenes. Times out after 5 minutes"
+          timeout 5m ./godot --headless tests/run_all_tests.tscn
+      - run: echo "🍏 This job's status is ${{ job.status }}."
