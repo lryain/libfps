@@ -1,5 +1,5 @@
-name: Gitea Actions Demo
-run-name: ${{ gitea.actor }} is testing out Gitea Actions 🚀
+name: Liblast Test Suite
+run-name: ${{ gitea.actor }} is running the Liblast Test Suite 🚀
 on: [push]
 
 
@@ -17,7 +17,7 @@ jobs:
       - name: Preparing Godot
         working-directory: ./src/game/
         run: |
-          GODOT_VER="4.3-beta3"
+          GODOT_VER="4.2.2-stable"
           wget "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VER/Godot_v""$GODOT_VER""_linux.x86_64.zip"
           unzip "Godot_v""$GODOT_VER""_linux.x86_64.zip"
           rm "Godot_v""$GODOT_VER""_linux.x86_64.zip"
