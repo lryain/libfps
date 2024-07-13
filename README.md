@@ -40,7 +40,7 @@ The following add-ons aren't necessary, but might make your life easier:
 #### 6. Reload the project
 Godot will ask you to restart the editor after you install each add-on, but you can safely do that once after all add-ons are set up.
 
-### 7. Run the game
+#### 7. Run the game
 After you reload the project, make sure everything works by hitting `F5` to start the game.
 If the game starts and you can join the public server or start a local one - you're all set!
 
