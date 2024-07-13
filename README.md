@@ -44,7 +44,7 @@ Godot will ask you to restart the editor after you install each add-on, but you 
 After you reload the project, make sure everything works by hitting `F5` to start the game.
 If the game starts and you can join the public server or start a local one - you're all set!
 
-### The automated way (Linux / Git-Bash)
+### The automated way (Linux)
 You can use a Bash script listed below, that'll do everything listed above for you with no effort. Great for testing stuff.
 
 ```bash
