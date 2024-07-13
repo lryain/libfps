@@ -42,7 +42,7 @@ jobs:
         run: |
           echo -n "Running Godot to import the project..."
           ./godot --headless --editor --quit-after 2
-       - name: Run a dedicated server
+      - name: Run a dedicated server
         working-directory: ./src/game
         run: |
           echo -n "Running Godot to deploy a dedicated server"
