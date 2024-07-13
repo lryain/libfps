@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c3neqnlj6ig6y" path="res://data/game/maps/city.glb" id="3_wniyd"]
 [ext_resource type="Script" path="res://data/game/maps/rotator.gd" id="4_64f1b"]
 [ext_resource type="Material" uid="uid://n3x055x24qll" path="res://data/game/materials/prototyping/material_dev_dark.tres" id="5_4m6gn"]
-[ext_resource type="Material" uid="uid://n2ywaw34vl3s" path="res://data/game/materials/wall_steel_panels_01.tres" id="7_wrr8h"]
+[ext_resource type="Material" path="res://data/game/materials/wall_steel_panels_01.tres" id="7_wrr8h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
 sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)
@@ -1363,15 +1363,15 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.06
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 30.1505, 0.818917)
 
 [node name="Marker3D17" type="Marker3D" parent="Spawnpoints" index="16" groups=["character_spawners"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40.5383, 0)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 40.5383, 0)
 
 [node name="Marker3D18" type="Marker3D" parent="Spawnpoints" index="17" groups=["character_spawners"]]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 40.7226, -29.8821)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 40.7226, -29.8821)
 
 [node name="Marker3D19" type="Marker3D" parent="Spawnpoints" index="18" groups=["character_spawners"]]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -33.0656, 40.7226, 0.818917)
 
 [node name="Marker3D20" type="Marker3D" parent="Spawnpoints" index="19" groups=["character_spawners"]]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.321636, 40.7226, 0.818917)
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -33.0656, 40.7226, -27.1811)
 
 [editable path="test_scene_3/city_optimized"]
