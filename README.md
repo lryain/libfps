@@ -73,7 +73,7 @@ mv -v PankuConsole/addons/panku_console/ .
 rm -rf PankuConsole/
 cd ..
 # import assets
-./godot --headless --editor --quit-after 2
+./godot --headless --import
 # run game
 ./godot
 ```
