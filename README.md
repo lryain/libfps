@@ -47,7 +47,7 @@ If the game starts and you can join the public server or start a local one - you
 ### The automated way (Linux)
 You can use a Bash script listed below, that'll do everything listed above for you with no effort. Great for testing stuff.
 
-You do need to have `git`, `git-lfs` and `wget` available on your system.
+You do need to have `git`, `git-lfs`, `unzip` and `wget` available on your system.
 
 ```bash
 #!/bin/bash
