@@ -1,0 +1,18 @@
+= Liblast Documentation
+Everything you might need to know if you're involved with the project | by unfa
+
+The documentation is divided into multiple groups:
+
+Project goals::
+What, why and how
+
+Game design documentation:: From an elevator pitch to gameplay overview to detailed game design to game story and lore
+
+Artistic documentation::
+- Art Direction.
+- Technical Art - how the artistic vision is implemented in the engine
+- Tooling - what software tools are used to produce the artistic content
+- Workflows - what processes are used to create assets for the game
+
+Architecture documentation::
+The Liblast framework, design of it's systems, networking, character controller, modularity, content delivery, analytics etc...
