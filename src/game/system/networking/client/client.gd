@@ -1,5 +1,7 @@
 class_name Client extends Node
 
+const SUPPORTED_PROTOCOL_VERSION : int = 1
+
 @export var address : String = "localhost"
 @export var port : int = 28927 # unfa's YT subscribers at the time of writing this code
 @export var client_name : String = "default"
@@ -91,8 +93,12 @@ func _auth_callback(client_id: int, buf : PackedByteArray):
 		Logger.log(["Server protocol mismatch"], Logger.MessageType.ERROR)
 		peer.disconnect_peer(1)
 
-	if dict.protocol_version > 1:
+	if dict.protocol_version > SUPPORTED_PROTOCOL_VERSION:
 		Logger.log(["Server protocol version too new"], Logger.MessageType.ERROR)
+		peer.disconnect_peer(1)
+
+	if dict.protocol_version < SUPPORTED_PROTOCOL_VERSION:
+		Logger.log(["Server protocol version too old"], Logger.MessageType.ERROR)
 		peer.disconnect_peer(1)
 
 	if dict.host_token != 'bruh im legit':

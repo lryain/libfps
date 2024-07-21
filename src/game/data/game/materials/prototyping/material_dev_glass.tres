@@ -1,0 +1,13 @@
+[gd_resource type="ORMMaterial3D" load_steps=2 format=3 uid="uid://w2aaskxbtt4l"]
+
+[ext_resource type="Texture2D" uid="uid://ccua4kydfsibf" path="res://data/game/textures/environment/dev_textures_orm.png" id="2_i343a"]
+
+[resource]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.0196078)
+orm_texture = ExtResource("2_i343a")
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 150.0

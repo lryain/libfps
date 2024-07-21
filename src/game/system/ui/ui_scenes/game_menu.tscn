@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3rx2bql5d6rh"]
+
+[ext_resource type="Script" path="res://system/ui/ui_scripts/game_menu.gd" id="1_evqwu"]
+[ext_resource type="LabelSettings" uid="uid://dv10l6jsbg8rm" path="res://data/system/ui/resources/label_settings/header_outline_28p.tres" id="2_qasat"]
+
+[node name="GameMenu" type="CanvasLayer"]
+script = ExtResource("1_evqwu")
+
+[node name="ServerMenu" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ServerMenu"]
+layout_mode = 2
+text = "Join
+"
+label_settings = ExtResource("2_qasat")
+uppercase = true
+
+[node name="ClientMenu" type="HBoxContainer" parent="ServerMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ServerAddress" type="LineEdit" parent="ServerMenu/ClientMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "libla.st"
+placeholder_text = "server address"
+
+[node name="PlayerName" type="LineEdit" parent="ServerMenu/ClientMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "player"
+placeholder_text = "player name"
+
+[node name="CreateClient" type="Button" parent="ServerMenu/ClientMenu"]
+layout_mode = 2
+text = "connect to server"
+
+[node name="Label2" type="Label" parent="ServerMenu"]
+layout_mode = 2
+text = "HOST"
+label_settings = ExtResource("2_qasat")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ServerMenu"]
+layout_mode = 2
+
+[node name="ServerMapPath" type="LineEdit" parent="ServerMenu/VBoxContainer"]
+layout_mode = 2
+text = "res://data/game/maps/city.tscn"
+expand_to_text_length = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ServerMenu"]
+layout_mode = 2
+
+[node name="ServerName" type="LineEdit" parent="ServerMenu/HBoxContainer"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(168, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "my Liblast server"
+placeholder_text = "server name"
+expand_to_text_length = true
+
+[node name="DedicatedServer" type="CheckBox" parent="ServerMenu/HBoxContainer"]
+layout_mode = 2
+tooltip_text = "on = will create a game server without a local client
+off = will create a game server AND a local game client that automatically connects to it"
+text = "dedicated"
+
+[node name="CreateServer" type="Button" parent="ServerMenu/HBoxContainer"]
+layout_mode = 2
+text = "create server"
+
+[connection signal="pressed" from="ServerMenu/ClientMenu/CreateClient" to="." method="_on_create_client_pressed"]
+[connection signal="pressed" from="ServerMenu/HBoxContainer/CreateServer" to="." method="_on_create_server_pressed"]

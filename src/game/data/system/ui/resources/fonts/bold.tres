@@ -1,0 +1,11 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://cpwj4w34411e0"]
+
+[ext_resource type="FontVariation" uid="uid://ctro6ju6n3rb" path="res://data/system/ui/resources/fonts/base.tres" id="1_kvf2a"]
+
+[resource]
+base_font = ExtResource("1_kvf2a")
+variation_opentype = {
+1936486004: null,
+2003072104: 115,
+2003265652: 610
+}

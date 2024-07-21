@@ -3,6 +3,8 @@ class_name GameState extends Node
 
 signal map_ready
 
+const REFLECTION_PROBE_RENDERING_TIMEOUT = 3
+
 @export var is_server : bool = false
 @export var game_config : GameConfig
 
@@ -13,6 +15,7 @@ var map : Node3D
 
 func _ready() -> void:
 	Logger.set_multiplayer(multiplayer)
+	%LoadingScreen.show()
 
 	# only the server is allowed so spawn or despawn characters
 	%CharacterSpawner.set_multiplayer_authority(1)
@@ -43,7 +46,9 @@ func load_map():
 	map = map_instance
 	time_msec = Time.get_ticks_msec() - time_msec
 	Logger.log(["Map loaded and spawned in", time_msec, "msec"], Logger.MessageType.SUCCESS)
+	await get_tree().create_timer(REFLECTION_PROBE_RENDERING_TIMEOUT).timeout
 	map_ready.emit()
+	%LoadingScreen.hide()
 
 
 @rpc("authority", "reliable", "call_local")

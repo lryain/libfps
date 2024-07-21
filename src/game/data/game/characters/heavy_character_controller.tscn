@@ -1,14 +1,7 @@
 [gd_scene load_steps=2 format=3 uid="uid://cisyjf3xmg7bm"]
 
-[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://system/character/character_controller/scenes/character_controller.tscn" id="1_32d7w"]
+[ext_resource type="PackedScene" uid="uid://lra00ytjib80" path="res://system/character/base_character/scenes/base_character.tscn" id="1_32d7w"]
 
 [node name="HeavyCharacterController" instance=ExtResource("1_32d7w")]
 
-[node name="Movement" parent="." index="2"]
-walking_acceleration = 120.0
-running_acceleration = 180.0
-falling_acceleration = 6.0
-jump_impulse = 10.0
-
-[node name="Camera3D" parent="Head/CameraContainer" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.194397)
+[editable path="Bot01"]
