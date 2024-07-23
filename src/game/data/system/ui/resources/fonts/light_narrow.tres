@@ -1,0 +1,15 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://vu13274jw8ji"]
+
+[ext_resource type="FontVariation" uid="uid://ctro6ju6n3rb" path="res://data/system/ui/resources/fonts/base.tres" id="1_d0xqw"]
+
+[resource]
+base_font = ExtResource("1_d0xqw")
+variation_opentype = {
+1936486004: null,
+2003072104: 80,
+2003265652: 358
+}
+opentype_features = {
+1801810542: 1,
+2053468783: 1
+}

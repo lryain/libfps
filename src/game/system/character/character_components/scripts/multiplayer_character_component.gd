@@ -16,6 +16,7 @@ var multiplayer_role : MultiplayerRole#:
 var player_id : int :
 	get: return int(str(character.name))
 
+
 ## Actions that are tracked and replicated by the multiplayer component
 const ACTIONS : Array[StringName] = [
 	&"jump",
@@ -30,34 +31,8 @@ const ACTIONS : Array[StringName] = [
 	&"look_down",
 	&"look_left",
 	&"look_right",
+	#&"change_camera",
 ]
-
-#var movement_character_component : MovementCharacterComponent
-#var aim_look_character_component : AimLookCharacterComponent
-
-#func _init():
-	#await ready
-	#var interface = Interface.get_interface(character) as Interface
-#
-	# find the movement component
-	#for implement in interface.implements:
-		#if implement is MovementCharacterComponent:
-			#movement_character_component = implement
-		#elif implement is AimLookCharacterComponent:
-			#aim_look_character_component = implement
-	#
-	#
-
-#func _enter_tree():
-	## determine our multiplayer role
-	#if multiplayer.is_server():
-		#multiplayer_role = MultiplayerRole.SERVER
-	#elif int(character.name) == multiplayer.get_unique_id():
-		#multiplayer_role = MultiplayerRole.LOCAL
-	#else:
-		#multiplayer_role = MultiplayerRole.REMOTE
-
-	#character.set_multiplayer_authority(player_id)
 
 
 func _ready():
@@ -66,7 +41,9 @@ func _ready():
 
 	# Add actions for this player.
 	for action in ACTIONS:
-		InputMap.add_action(action + "_PID_%d" % player_id)
+		var action_name = action + "_PID_%d" % player_id
+		if not InputMap.has_action(action_name):
+			InputMap.add_action(action_name)
 	if player_id == multiplayer.get_unique_id():
 		# Activate the camera for the local player
 		character.camera.make_current()
@@ -78,11 +55,13 @@ func _ready():
 func _exit_tree():
 	# Remove actions for this player
 	for action in ACTIONS:
-		InputMap.erase_action(StringName(action + "_PID_%d" % player_id))
+		var action_name = action + "_PID_%d" % player_id
+		if InputMap.has_action(action_name):
+			InputMap.erase_action(StringName(action + "_PID_%d" % player_id))
 
 
 ## Poll and trigger inputs for multiplayer character
-func _process(delta):
+func _process(_delta):
 
 	# decide who gets the rpc call
 	var rpc_target_id : int

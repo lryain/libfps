@@ -38,27 +38,22 @@ const ACTIONS : Array[StringName] = [
 	&"crouch",
 	&"hold_crouch",
 	&"run",
+	&"change_camera",
 ]
 
 ## Translates a local action name to a player-specific action name that is controlled through the multiplayer_character_component. -unfa
 func get_action_name(action_name : StringName) -> StringName:
 	if multiplayer_character_component: # is this character controller networked?
 		# if so - all actions will be parsed through it
-		return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
-	else: # if it's single-plkayer onlya
+		if multiplayer_character_component.ACTIONS.has(action_name):
+			return StringName(action_name + "_PID_%d" % [multiplayer_character_component.player_id])
+		else: # if it's an action that only matters locally
+			return action_name
+	else: # if it's single-player only
 		return action_name # we use the default actions
 
-	# TODO This was very, very explicit. I shortened it to a single if above but just in case I'm leaving it here...
-		#match multiplayer_character_component.multiplayer_role:
-			#MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
-				#return action_name
-			#MultiplayerCharacterComponent.MultiplayerRole.REMOTE:
-				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
-			#MultiplayerCharacterComponent.MultiplayerRole.SERVER:
-				#return StringName(action_name + "_net%d" % [multiplayer_character_component.player_id])
-			#_:
-				#return action_name
 
+# FIXME this
 func set_character_visible_color_and_name() -> void:
 	var material := StandardMaterial3D.new()
 	var character_color: Color
@@ -138,7 +133,8 @@ func move()-> void:
 	if !is_on_floor() and was_on_floor:
 		apply_floor_snap()
 
-	var travel: Vector3 = (global_position - start_position)
+	#FIXME This variable is never used
+	var _travel: Vector3 = (global_position - start_position)
 
 	var new_velocity: Vector3 = get_real_velocity()
 
@@ -209,6 +205,7 @@ func apply_friction(friction: float, min_friction: float = 0, exponent: float = 
 	velocity += up_velocity if ignore_up_velocity else Vector3.ZERO
 
 
+## Verifies if we're the server and the RPC being processed came from the character's owner (player)
 func check_server_passthrough(remote_sender_id: int) -> bool:
 	if multiplayer.is_server() and\
 			remote_sender_id == multiplayer_character_component.player_id:
@@ -217,8 +214,8 @@ func check_server_passthrough(remote_sender_id: int) -> bool:
 		return false
 
 
-# ensure only local and server can influence a character
-func check_rpc_privilage(remote_sender_id: int, method: Callable) -> bool:
+## Ensure only local and server can influence a character
+func check_rpc_privilage(remote_sender_id: int) -> bool: #method: Callable) -> bool:
 	if multiplayer_character_component: # do we have network at all?
 		match remote_sender_id:
 			0: # is local call
@@ -242,13 +239,13 @@ func check_rpc_privilage(remote_sender_id: int, method: Callable) -> bool:
 		return true
 
 
-#Rotates the character around the local Y axis by a given amount (In degrees) to achieve yaw.
+## Rotates the character around the local Y axis by a given amount (In degrees) to achieve yaw.
 @rpc("any_peer", "call_remote", "reliable")
 func add_yaw(amount)-> void:
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_yaw) # this will deny any illegitimate calls to this method
+	check_rpc_privilage(multiplayer.get_remote_sender_id()) # this will deny any illegitimate calls to this method
 
 	rotate_object_local(Vector3.DOWN, deg_to_rad(amount))
 	orthonormalize()
@@ -258,8 +255,7 @@ func add_yaw(amount)-> void:
 		add_yaw.rpc_id(-multiplayer.get_remote_sender_id(), amount)
 
 
-#TODO what if no head
-#Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
+## Rotates the head around the local x axis by a given amount (In degrees) to achieve pitch.
 @rpc("any_peer", "call_remote", "reliable")
 func add_pitch(amount)-> void:
 	if not head:
@@ -270,7 +266,7 @@ func add_pitch(amount)-> void:
 	if is_zero_approx(amount):
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), add_pitch)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 
 	head.rotate_object_local(Vector3.RIGHT, deg_to_rad(amount))
 	head.orthonormalize()
@@ -278,6 +274,7 @@ func add_pitch(amount)-> void:
 	clamp_pitch()
 
 
+## Sets absolute aim angles (in radians)
 @rpc("any_peer", "call_remote", "reliable")
 func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 	if not head:
@@ -285,7 +282,7 @@ func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 		push_error("Can't set_aim_absolute with no head!")
 		return
 
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_aim_absolute)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 
 	rotation.y = body_yaw
 	head.rotation.x = head_pitch
@@ -299,16 +296,18 @@ func set_aim_absolute(body_yaw: float, head_pitch : float) -> void:
 		set_aim_absolute.rpc_id(-multiplayer.get_remote_sender_id(), body_yaw, head_pitch)
 
 
+## Sets absolute (global) position of the character
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func set_position_absolute(pos : Vector3) -> void:
-	check_rpc_privilage(multiplayer.get_remote_sender_id(), set_position_absolute)
+	check_rpc_privilage(multiplayer.get_remote_sender_id())
 	self.position = pos
 	#Logger.log(["Set pos absolute", pos], Logger.MessageType.INFO)
 
 	if check_server_passthrough(multiplayer.get_remote_sender_id()):
 		set_position_absolute.rpc_id(-multiplayer.get_remote_sender_id(), pos)
 
-#Clamps the pitch between min_pitch and max_pitch.
+
+## Clamps the pitch between min_pitch and max_pitch.
 func clamp_pitch()-> void:
 	if head.rotation.x > deg_to_rad(min_pitch) and head.rotation.x < deg_to_rad(max_pitch):
 		return

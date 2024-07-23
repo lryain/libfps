@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgki0yypq2iwo"]
+[gd_scene load_steps=4 format=3 uid="uid://bgki0yypq2iwo"]
 
 [ext_resource type="Script" path="res://system/game/game_state.gd" id="1_we18r"]
+[ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="2_4ycq6"]
+[ext_resource type="PackedScene" uid="uid://bi78o2x7h1k4y" path="res://system/ui/ui_scenes/loading_screen.tscn" id="3_8r3k4"]
 
 [node name="GameState" type="Node"]
 script = ExtResource("1_we18r")
@@ -10,4 +12,9 @@ unique_name_in_owner = true
 spawn_path = NodePath("../Characters")
 
 [node name="Characters" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="HUD" parent="." instance=ExtResource("2_4ycq6")]
+
+[node name="LoadingScreen" parent="." instance=ExtResource("3_8r3k4")]
 unique_name_in_owner = true
