@@ -68,7 +68,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-635.241, 24.3115)
 nodes/fragment/0/position = Vector2(1020, -120)
 nodes/fragment/2/node = SubResource("VisualShaderNodeGlobalExpression_680p5")
 nodes/fragment/2/position = Vector2(-400, -200)

@@ -1,4 +1,4 @@
-[gd_resource type="ORMMaterial3D" load_steps=5 format=3 uid="uid://cqeo525ll7b4n"]
+[gd_resource type="ORMMaterial3D" load_steps=5 format=3 uid="uid://s783vf33ug4k"]
 
 [ext_resource type="Texture2D" uid="uid://b8qo4ml612vx1" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_albedo.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://bscpkbum1eqei" path="res://data/development/prototypes/enviro_ubershader/textures/bricks_red_01_orm.png" id="2"]

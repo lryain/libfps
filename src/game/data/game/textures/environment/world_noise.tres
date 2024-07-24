@@ -1,0 +1,9 @@
+[gd_resource type="NoiseTexture3D" load_steps=2 format=3 uid="uid://d0y6um8ck2u2l"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gl8jl"]
+frequency = 0.1457
+
+[resource]
+seamless = true
+seamless_blend_skirt = 0.17
+noise = SubResource("FastNoiseLite_gl8jl")

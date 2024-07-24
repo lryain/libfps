@@ -218,6 +218,10 @@ float remap(float x, float min_, float max_) {
 
 
 void fragment() {
+	bool do_preview = true;
+	do_preview = false;
+	float preview_gamma = 2.4;
+	vec3 preview = vec3(1,0,1);
 
 	vec2 uvs[4];
 
@@ -309,7 +313,7 @@ void fragment() {
 	vec4 sample_world_noise_5 = texture(world_noise, (uvw * texture_world_noise_uvw_scale * 0.111).xzy);
 	vec4 sample_world_noise = sample_world_noise_1 + sample_world_noise_2 + sample_world_noise_3 + sample_world_noise_4 + sample_world_noise_5;
 	sample_world_noise *= 1.0 / 5.0;
-
+	preview = vec3(COLOR.b);
 
 	// FINAL OUTPUTS
 
@@ -434,18 +438,22 @@ void fragment() {
 	}
 
 	// NORMAL MAP OVERLAY
-
 	vec3 nor_overlay;
 
-	if (shape_decals) {
+	if (shape_decals && false) {
 		nor_overlay = vec3(1.0 - sample_shape_decals_cxhy[1], sample_shape_decals_cxhy[3], 1.0);
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
-
+	float ANGLE = remap(COLOR.b, -1.75, 1.75); //pow(COLOR.b, 2.4);
 	if (edge_effects) {
-		nor_overlay = vec3(1.0 - sample_edge_effects_cxhy[1], sample_edge_effects_cxhy[3], 1.0);
+		nor_overlay = vec3(1.0 - sample_edge_effects_cxhy[1], sample_edge_effects_cxhy[3], 0.0);
+		nor_overlay = mix(normal_map, nor_overlay, ANGLE);
 		normal_map = normal_map_blend(nor_overlay, normal_map, 1.0);
 	}
+
+	preview_gamma = 2.4;
+	preview = vec3(COLOR.b);
+	//do_preview = false;
 
 	NORMAL_MAP = normal_map;
 
@@ -457,8 +465,6 @@ void fragment() {
 	float MASK_RUST = 0.0;
 	float MASK_WEAR = 0.0;
 
-	vec3 preview = vec3(0);
-	bool do_preview = false;
 
 	// EDGE MASK
 	// base_material curvature
@@ -486,10 +492,19 @@ void fragment() {
 	MASK_EDGE = smoothstep(-0.05, 1.0, MASK_EDGE);
 
 	//preview = vec3(MASK_EDGE);
-	preview = sample_world_noise.rgb;
-	preview = ALBEDO;
+	//preview = sample_world_noise.rgb;
+	//preview = ALBEDO;
 	//do_preview = true;
 
+
+	// APPLYING MASK-BASED EFFECTS
+
+	// EDGE WEAR
+	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + MASK_EDGE * edge_wear_roughness_amount);
+	METALLIC = clamp(0.0, 1.0, METALLIC + MASK_EDGE * edge_wear_metallic_amount);
+
+	// DIRT
+	//DIRT_MASK
 	if (do_preview) {
 		ALBEDO = vec3(0);
 		SPECULAR = 0.0;
@@ -497,21 +512,12 @@ void fragment() {
 		IRRADIANCE = vec4(0.0);
 		RADIANCE = vec4(0.0);
 		NORMAL_MAP_DEPTH = 0.0;
+		NORMAL_MAP = vec3(0.5,0.5,1.0);
 		ROUGHNESS = 1.0;
-		METALLIC = 1.0;
+		METALLIC = 0.0;
 		ALPHA = 1.0;
-		EMISSION = preview;
+		EMISSION = pow(preview, vec3(preview_gamma));
 	}
-
-	// APPLYING MASK-BASED EFFECTS
-
-	// EDGE WEAR
-
-	ROUGHNESS = clamp(0.0, 1.0, ROUGHNESS + MASK_EDGE * edge_wear_roughness_amount);
-	METALLIC = clamp(0.0, 1.0, METALLIC + MASK_EDGE * edge_wear_metallic_amount);
-
-	// DIRT
-	//DIRT_MASK
 }
 
 //void light() {
