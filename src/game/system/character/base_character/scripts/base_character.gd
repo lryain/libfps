@@ -14,8 +14,8 @@ func _ready() -> void:
 
 @rpc("any_peer", "reliable", "call_local")
 func set_accent_color(color: Color) -> void:
-	await $Bot01.ready
-	$Bot01.set_accent_color(color)
+	# FIXME This is bad but temporary. I hope.
+	$ModelCharacterComponent.set_accent_color(color)
 
 
 func _physics_process(_delta: float) -> void:

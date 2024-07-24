@@ -1,17 +1,16 @@
-extends Node3D
+@tool
+extends CharacterComponent
+class_name ModelCharacterComponent
 
-# HACK This is very quick and dirty, redo this as aproper character component -unfa
+# HACK This is very quick and dirty, redo this as a proper character component -unfa
 
-#var material: StandardMaterial3D
-@export var head: Node3D
-@export var character: Node3D
-@onready var movement: MovementCharacterComponent = $"../MovementCharacterComponent"
-@onready var body_mesh: MeshInstance3D = $Bot01/Skeleton3D/Body
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var animation_tree: AnimationTree = $AnimationTree
-var locomotion: AnimationNodeStateMachinePlayback
+var movement_character_component: MovementCharacterComponent# = $"../MovementCharacterComponent"
+@export var body_mesh: MeshInstance3D
+@export var animation_player: AnimationPlayer
+@export var animation_tree: AnimationTree
+@export var locomotion: AnimationNodeStateMachinePlayback
 
-@onready var multiplayer_component : MultiplayerCharacterComponent = $"../MultiplayerCharacterComponent"
+var multiplayer_character_component : MultiplayerCharacterComponent
 
 @export var accent_color: Color:
 	set(value):
@@ -47,36 +46,49 @@ func locomotion_travel_to(state:StringName) -> void:
 		#locomotion_travel_to.rpc_id(- int(str(character.name)), state)
 
 
+
+func _init() -> void:
+	await ready
+
+	var interface = Interface.get_interface(character) as Interface
+
+	for implement in interface.implements:
+		if implement is MovementCharacterComponent:
+			movement_character_component = implement
+		elif implement is MultiplayerCharacterComponent:
+			multiplayer_character_component = implement
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
+	super()
 
 	#await get_tree().create_timer(1).timeout
 	animation_player.current_animation = &"Stand"
+	animation_tree.set(&"parameters/AimSeek/seek_request", 1) # reset aim pitch
+
 
 	if character.camera.current:
-		animation_tree.set(&"parameters/NoHead/add_amount", 1.0)
+		animation_tree.set(&"parameters/NoHeadBlend/blend_amount", 1.0)
 		Logger.log("No HEAD")
 	else:
-		animation_tree.set(&"parameters/NoHead/add_amount", 0.0)
+		animation_tree.set(&"parameters/NoHeadBlend/blend_amount", 0.0)
 		Logger.log("HEAD")
 
 	locomotion = animation_tree.get("parameters/Locomotion/playback")
 
-	locomotion.travel(&"Stand")
+	animation_tree.set(&"parameters/LocomotionBlendSpace/blend_position", Vector2.ZERO)
 
-	animation_tree.set(&"parameters/TimeScale/scale", 0)
-	animation_tree.set(&"parameters/AddAim/add_amount", 1)
+	#animation_tree.set(&"parameters/TimeScale/scale", 0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	#animation_tree.set(&"parameters/AimAngle/seek_request", 1)
-	aim_seek_request(abs((- head.rotation_degrees.x /90.0) + 1))
+	aim_seek_request(abs((- character.head.rotation_degrees.x /90.0) + 1))
 
 	if not locomotion:
 		return
-	match movement.state:
+	match movement_character_component.state:
 		"standing":
 			locomotion_travel_to(&"Stand")
 
