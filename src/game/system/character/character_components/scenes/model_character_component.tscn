@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://d1b2fjotboxcw"]
+[gd_scene load_steps=27 format=3 uid="uid://d1b2fjotboxcw"]
 
 [ext_resource type="PackedScene" uid="uid://baklnbjqav5fv" path="res://data/game/characters/bot01.gltf" id="1_d2ihf"]
 [ext_resource type="Script" path="res://system/character/character_components/scripts/model_character_component.gd" id="1_xd36u"]
@@ -6,7 +6,7 @@
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://dfstlytgdqb4i" path="res://data/game/characters/animation/locomotion_blendspace2d.tres" id="3_2gawq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kcqe5"]
-albedo_color = Color(1, 0.187162, 0.209546, 1)
+albedo_color = Color(0.956969, 0.140089, 0.715181, 1)
 roughness = 0.4
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_r8mk2"]
@@ -72,6 +72,8 @@ graph_offset = Vector2(-5, -111)
 filter_enabled = true
 filters = ["Bot01/Skeleton3D:foot.L", "Bot01/Skeleton3D:foot.R", "Bot01/Skeleton3D:shin.L", "Bot01/Skeleton3D:shin.R", "Bot01/Skeleton3D:spine", "Bot01/Skeleton3D:thigh.L", "Bot01/Skeleton3D:thigh.R", "Bot01/Skeleton3D:toe.L", "Bot01/Skeleton3D:toe.R"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_xaowg"]
+
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_m64hv"]
 filter_enabled = true
 filters = ["Bot01/Skeleton3D:spine.004", "Bot01/Skeleton3D:spine.005", "Bot01/Skeleton3D:spine.006"]
@@ -86,12 +88,13 @@ autorestart_delay = 0.0
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_2d5b1"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vt2n"]
+graph_offset = Vector2(1201.05, -265.327)
 nodes/AimSeek/node = SubResource("AnimationNodeTimeSeek_r8mk2")
-nodes/AimSeek/position = Vector2(851.951, -37.8595)
+nodes/AimSeek/position = Vector2(860, -60)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_qdlgw")
 nodes/Animation/position = Vector2(760, -220)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_wsi1j")
-"nodes/Animation 2/position" = Vector2(440, -40)
+"nodes/Animation 2/position" = Vector2(380, -40)
 "nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_t65we")
 "nodes/Animation 3/position" = Vector2(1820, 120)
 "nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_pxjns")
@@ -99,21 +102,23 @@ nodes/Animation/position = Vector2(760, -220)
 nodes/DeathTransition/node = SubResource("AnimationNodeTransition_lg75g")
 nodes/DeathTransition/position = Vector2(2080, -180)
 nodes/JumpOneShot/node = SubResource("AnimationNodeOneShot_a3pdf")
-nodes/JumpOneShot/position = Vector2(1400, 140)
+nodes/JumpOneShot/position = Vector2(1220, 120)
 nodes/JumpStateMachine/node = SubResource("AnimationNodeStateMachine_3te55")
 nodes/JumpStateMachine/position = Vector2(1040, 280)
 nodes/LocomotionBlend/node = SubResource("AnimationNodeBlend2_yhgxe")
-nodes/LocomotionBlend/position = Vector2(1680, -160)
+nodes/LocomotionBlend/position = Vector2(1400, -220)
 nodes/LocomotionBlendSpace/node = ExtResource("3_2gawq")
 nodes/LocomotionBlendSpace/position = Vector2(660, 200)
+nodes/LocomotionTimeScale/node = SubResource("AnimationNodeTimeScale_xaowg")
+nodes/LocomotionTimeScale/position = Vector2(900, 160)
 nodes/NoHeadBlend/node = SubResource("AnimationNodeBlend2_m64hv")
 nodes/NoHeadBlend/position = Vector2(2380, -200)
 nodes/Shoot/node = SubResource("AnimationNodeOneShot_mpj1p")
-nodes/Shoot/position = Vector2(1080, -240)
+nodes/Shoot/position = Vector2(1100, -240)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_2d5b1")
-nodes/TimeScale/position = Vector2(640, -60)
+nodes/TimeScale/position = Vector2(600, -60)
 nodes/output/position = Vector2(2660, -180)
-node_connections = [&"AimSeek", 0, &"TimeScale", &"DeathTransition", 0, &"LocomotionBlend", &"DeathTransition", 1, &"Animation 3", &"JumpOneShot", 0, &"LocomotionBlendSpace", &"JumpOneShot", 1, &"JumpStateMachine", &"LocomotionBlend", 0, &"Shoot", &"LocomotionBlend", 1, &"JumpOneShot", &"NoHeadBlend", 0, &"DeathTransition", &"NoHeadBlend", 1, &"Animation 4", &"Shoot", 0, &"AimSeek", &"Shoot", 1, &"Animation", &"TimeScale", 0, &"Animation 2", &"output", 0, &"NoHeadBlend"]
+node_connections = [&"AimSeek", 0, &"TimeScale", &"DeathTransition", 0, &"LocomotionBlend", &"DeathTransition", 1, &"Animation 3", &"JumpOneShot", 0, &"LocomotionTimeScale", &"JumpOneShot", 1, &"JumpStateMachine", &"LocomotionBlend", 0, &"Shoot", &"LocomotionBlend", 1, &"JumpOneShot", &"LocomotionTimeScale", 0, &"LocomotionBlendSpace", &"NoHeadBlend", 0, &"DeathTransition", &"NoHeadBlend", 1, &"Animation 4", &"Shoot", 0, &"AimSeek", &"Shoot", 1, &"Animation", &"TimeScale", 0, &"Animation 2", &"output", 0, &"NoHeadBlend"]
 
 [node name="ModelCharacterComponent" type="Node3D" node_paths=PackedStringArray("body_mesh", "animation_player", "animation_tree")]
 transform = Transform3D(-0.912616, 0, -7.97834e-08, 0, 0.912616, 0, 7.97834e-08, 0, -0.912616, 0, 0.055464, 0)
@@ -130,25 +135,27 @@ script = ExtResource("2_h8o7h")
 transform = Transform3D(1.09575, 0, 5.68434e-14, 0, 1.09575, 0, -5.68434e-14, 0, 1.09575, 0, -0.0607747, 0)
 
 [node name="Skeleton3D" parent="Bot01/Bot01" index="0"]
-bones/0/position = Vector3(-9.89737e-10, 0.928537, -0.0552)
+bones/0/position = Vector3(-9.89737e-10, 0.951208, -0.0552)
 bones/0/rotation = Quaternion(0.124684, -0.132985, 0.0168662, 0.983099)
+bones/1/rotation = Quaternion(0.295248, 0.00494936, -0.0932733, 0.950844)
+bones/2/rotation = Quaternion(-0.122473, -0.00982768, 0.0126115, 0.992343)
 bones/2/scale = Vector3(1, 1, 1)
-bones/3/rotation = Quaternion(-0.0126376, 1.192e-07, -1.50652e-09, 0.99992)
-bones/4/rotation = Quaternion(-0.0212594, 0.140634, 0.00999346, 0.989783)
-bones/5/rotation = Quaternion(-0.00960915, 1.2804e-07, 2.22479e-09, 0.999954)
+bones/3/rotation = Quaternion(0.0807972, -0.0284839, -0.0205381, 0.996112)
+bones/4/rotation = Quaternion(0.125613, 0.140716, -0.00884206, 0.982009)
+bones/5/rotation = Quaternion(0.211556, 0.022399, -0.00105233, 0.977109)
 bones/6/rotation = Quaternion(-0.0103561, 4.28619e-17, -4.07007e-16, 0.999946)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/rotation = Quaternion(-0.274025, 0.520488, -0.580124, 0.563434)
-bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
+bones/8/rotation = Quaternion(-0.368519, 0.573067, -0.555834, 0.476273)
+bones/9/rotation = Quaternion(0.205536, -0.647678, -0.51535, 0.52219)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127268, 0.999239)
 bones/11/rotation = Quaternion(-0.0429756, -0.00389134, -0.114312, 0.992507)
 bones/12/scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
 bones/14/scale = Vector3(1, 1, 1)
-bones/15/rotation = Quaternion(-0.184319, -0.778966, 0.420444, 0.427159)
-bones/16/rotation = Quaternion(0.813451, 0.101352, 0.303746, 0.485554)
+bones/15/rotation = Quaternion(-0.20653, -0.898636, 0.260532, 0.286221)
+bones/16/rotation = Quaternion(0.798413, 0.100897, 0.311318, 0.505408)
 bones/16/scale = Vector3(1, 1, 1)
 bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
 bones/18/rotation = Quaternion(-0.0429756, 0.00389132, 0.114312, 0.992507)
@@ -160,18 +167,18 @@ bones/21/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
 bones/22/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
 bones/23/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
 bones/24/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
-bones/25/rotation = Quaternion(0.914559, 0.0340651, -0.222078, 0.336308)
+bones/25/rotation = Quaternion(0.970871, 0.0229557, -0.215036, 0.103159)
 bones/25/scale = Vector3(1, 1, 1)
-bones/26/rotation = Quaternion(0.583198, 0.0258549, -0.0561966, 0.809971)
-bones/27/rotation = Quaternion(-0.299561, 0.0127637, -0.023962, 0.953691)
-bones/28/rotation = Quaternion(0.000268521, 0.942813, -0.333321, -0.00100887)
+bones/26/rotation = Quaternion(0.526875, 0.0225632, -0.0450009, 0.848451)
+bones/27/rotation = Quaternion(-0.24122, 0.0175458, -0.0329566, 0.969752)
+bones/28/rotation = Quaternion(0.000659204, 0.945761, -0.324853, -0.00247749)
 bones/28/scale = Vector3(1, 1, 1)
 bones/29/scale = Vector3(1, 1, 1)
-bones/30/rotation = Quaternion(0.929943, 0.100817, 0.0540096, 0.349464)
+bones/30/rotation = Quaternion(0.909968, 0.119323, 0.0549006, 0.393328)
 bones/30/scale = Vector3(1, 1, 1)
-bones/31/rotation = Quaternion(0.477105, 0.0413393, 0.140212, 0.866604)
-bones/32/rotation = Quaternion(-0.347549, -0.0262376, 0.0981223, 0.932145)
-bones/33/rotation = Quaternion(0.0718735, 0.715188, -0.680744, -0.141166)
+bones/31/rotation = Quaternion(0.37268, 0.030263, 0.0909442, 0.922997)
+bones/32/rotation = Quaternion(-0.246108, -0.0334441, 0.144768, 0.957786)
+bones/33/rotation = Quaternion(0.0368838, 0.857813, -0.5094, -0.0575097)
 bones/33/scale = Vector3(1, 1, 1)
 bones/34/scale = Vector3(1, 1, 1)
 
@@ -197,6 +204,7 @@ parameters/JumpOneShot/request = 0
 parameters/JumpStateMachine/conditions/land = false
 parameters/LocomotionBlend/blend_amount = 1.0
 parameters/LocomotionBlendSpace/blend_position = Vector2(0, 1)
+parameters/LocomotionTimeScale/scale = 1.0
 parameters/NoHeadBlend/blend_amount = 0.0
 parameters/Shoot/active = false
 parameters/Shoot/internal_active = false
