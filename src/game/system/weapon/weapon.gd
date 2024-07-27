@@ -1,13 +1,13 @@
 extends Node3D
 class_name Weapon
 
-@export_category("Base stats")
+#@export_category("Base stats")
 @export var base_damage: int = 15
 @export var rounds_per_minute: int = 500
 @export var magazine_size: int = 30
 @export var reload_time_seconds: int = 3
 @export var bullet_random_spread_degrees: float = 0.1
-@export_category("Recoil")
+#@export_category("Recoil")
 @export var recoil_amount: float = 1
 @export var recoil_pattern = Polygon2D
 
@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 
 
 func shoot():
-	pass
+	$Muzzle/MuzzleFlash.flash()
 
 
 func reload():
@@ -34,5 +34,6 @@ func deal_damage():
 	pass
 
 
-func recoil() -> Vector2:
+func recoil():
 	pass
+

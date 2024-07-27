@@ -1,13 +1,12 @@
-[gd_scene load_steps=28 format=3 uid="uid://d1b2fjotboxcw"]
+[gd_scene load_steps=27 format=3 uid="uid://d1b2fjotboxcw"]
 
 [ext_resource type="PackedScene" uid="uid://baklnbjqav5fv" path="res://data/game/characters/bot01.gltf" id="1_d2ihf"]
 [ext_resource type="Script" path="res://system/character/character_components/scripts/model_character_component.gd" id="1_xd36u"]
 [ext_resource type="Script" path="res://system/character/character_component/scripts/character_component_connector.gd" id="2_h8o7h"]
 [ext_resource type="AnimationNodeBlendSpace2D" uid="uid://dfstlytgdqb4i" path="res://data/game/characters/animation/locomotion_blendspace2d.tres" id="3_2gawq"]
-[ext_resource type="PackedScene" uid="uid://c5jjcfilgm853" path="res://data/game/weapons/assault_rifle/assault_rifle.glb" id="4_w11d3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kcqe5"]
-albedo_color = Color(0.276688, 0.557821, 0.98275, 1)
+albedo_color = Color(0.875264, 0.419098, 0.0644892, 1)
 roughness = 0.4
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_r8mk2"]
@@ -132,7 +131,6 @@ script = ExtResource("1_xd36u")
 body_mesh = NodePath("Bot01/Bot01/Skeleton3D/Body")
 animation_player = NodePath("Bot01/AnimationPlayer")
 animation_tree = NodePath("Bot01/AnimationTree")
-locomotion = null
 bone_attachements = [NodePath("Bot01/Bot01/RightHand"), NodePath("Bot01/Bot01/LeftHand"), NodePath("Bot01/Bot01/Head")]
 accent_color = Color(1, 0, 1, 1)
 
@@ -142,31 +140,28 @@ script = ExtResource("2_h8o7h")
 [node name="Bot01" parent="." instance=ExtResource("1_d2ihf")]
 transform = Transform3D(1.09575, 0, 5.68434e-14, 0, 1.09575, 0, -5.68434e-14, 0, 1.09575, 0, -0.0607747, 0)
 
-[node name="assault_rifle" parent="Bot01/Bot01" index="0" instance=ExtResource("4_w11d3")]
-transform = Transform3D(1.83665, -0.0259423, 0.107986, 0.0259194, 1.83982, 0.00115824, -0.107992, 0.000364569, 1.83683, -0.178531, 1.52137, 0.297366)
-
-[node name="Head" type="BoneAttachment3D" parent="Bot01/Bot01" index="1"]
+[node name="Head" type="BoneAttachment3D" parent="Bot01/Bot01" index="0"]
 transform = Transform3D(0.9999, 0.000159236, 0.0141629, -0.00212966, 0.990259, 0.139219, -0.0140027, -0.139235, 0.99016, -0.0100119, 1.75285, -0.0332971)
 bone_name = "spine.006"
 bone_idx = 6
 use_external_skeleton = true
 external_skeleton = NodePath("../Skeleton3D")
 
-[node name="RightHand" type="BoneAttachment3D" parent="Bot01/Bot01" index="2"]
+[node name="RightHand" type="BoneAttachment3D" parent="Bot01/Bot01" index="1"]
 transform = Transform3D(-0.831617, 0.475709, -0.286556, -0.0687281, 0.423867, 0.903113, 0.551081, 0.770738, -0.3198, -0.239115, 1.43457, 0.248679)
 bone_name = "hand.R.001"
 bone_idx = 18
 use_external_skeleton = true
 external_skeleton = NodePath("../Skeleton3D")
 
-[node name="LeftHand" type="BoneAttachment3D" parent="Bot01/Bot01" index="3"]
+[node name="LeftHand" type="BoneAttachment3D" parent="Bot01/Bot01" index="2"]
 transform = Transform3D(0.176377, -0.693414, 0.698619, 0.938276, 0.332979, 0.0936153, -0.297539, 0.638986, 0.709343, -0.00800085, 1.40312, 0.519488)
 bone_name = "hand.L.001"
 bone_idx = 11
 use_external_skeleton = true
 external_skeleton = NodePath("../Skeleton3D")
 
-[node name="Skeleton3D" parent="Bot01/Bot01" index="4"]
+[node name="Skeleton3D" parent="Bot01/Bot01" index="3"]
 bones/0/position = Vector3(-9.89737e-10, 0.967152, -0.0552)
 bones/0/rotation = Quaternion(0.124684, -0.132985, 0.0168662, 0.983099)
 bones/2/scale = Vector3(1, 1, 1)
