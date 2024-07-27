@@ -293,6 +293,16 @@ func get_wish_direction()-> Vector3:
 	return wish_direction
 
 
+# used for driving character animation
+func get_local_wish_direction()-> Vector2:
+	return Input.get_vector(
+		character.get_action_name(&"move_left"),
+		character.get_action_name(&"move_right"),
+		character.get_action_name(&"move_backward"),
+		character.get_action_name(&"move_forward")
+		)
+
+
 func is_crouched() -> bool:
 	if crouch_character_component:
 		match crouch_character_component.state:

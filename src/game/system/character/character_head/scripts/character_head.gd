@@ -57,6 +57,12 @@ func _process(_delta):
 	if Engine.is_editor_hint():
 		return
 
+
+	# 3rd person camera is ONLY for development purposes
+
+	if not OS.has_feature(&"debug"):
+		return
+
 	if Input.is_action_just_pressed(character.get_action_name(&"change_camera")):
 		match %Camera.get_meta("third_person"):
 			false:

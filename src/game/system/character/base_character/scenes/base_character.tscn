@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=17 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -8,8 +8,7 @@
 [ext_resource type="Script" path="res://system/character/interface/scripts/interface.gd" id="6_kesv3"]
 [ext_resource type="PackedScene" uid="uid://b10fudv2fkjol" path="res://system/character/character_components/scenes/crouch_character_component.tscn" id="7_045xv"]
 [ext_resource type="PackedScene" uid="uid://dqt5gsqb2mko0" path="res://system/character/character_components/scenes/multiplayer_character_component.tscn" id="8_27gby"]
-[ext_resource type="PackedScene" path="res://data/game/characters/bot01.gltf" id="9_q3dqg"]
-[ext_resource type="Script" path="res://data/game/characters/character_model.gd" id="10_g0gjr"]
+[ext_resource type="PackedScene" uid="uid://d1b2fjotboxcw" path="res://system/character/character_components/scenes/model_character_component.tscn" id="9_40cnx"]
 [ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/resources/fonts/light_narrow.tres" id="11_6f5ns"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2uuju"]
@@ -26,11 +25,6 @@ material = SubResource("StandardMaterial3D_8vujk")
 
 [sub_resource type="SphereMesh" id="SphereMesh_ovss0"]
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2l66f"]
-properties/0/path = NodePath("Bot01:accent_color")
-properties/0/spawn = true
-properties/0/replication_mode = 2
-
 [sub_resource type="Gradient" id="Gradient_jy2a8"]
 offsets = PackedFloat32Array(0, 0.270661, 0.414256, 0.559917, 0.719008, 0.878099, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.885725, 0, 0, 0, 0.713726, 0, 0, 0, 0.498432, 0, 0, 0, 0.299059, 0, 0, 0, 0.120588, 0, 0, 0, 0)
@@ -43,138 +37,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kcqe5"]
-albedo_color = Color(1, 0.187162, 0.209546, 1)
-roughness = 0.4
-
-[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_fumju"]
-
-[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_xawq3"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gow5u"]
-animation = &"AimVertically"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sty3d"]
-animation = &"NoHead"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a735i"]
-animation = &"Death"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8ca3p"]
-animation = &"Jump"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_680hl"]
-animation = &"Land"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tkkob"]
-animation = &"MidAir"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujt7x"]
-animation = &"Stand"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a1cmf"]
-animation = &"Walk"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dbl13"]
-animation = &"Strafe"
-
-[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_31c25"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_a1cmf")
-blend_point_0/pos = -0.9
-blend_point_1/node = SubResource("AnimationNodeAnimation_dbl13")
-blend_point_1/pos = 1.0
-sync = true
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yjrp0"]
-xfade_time = 0.1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w8ccb"]
-xfade_time = 0.05
-reset = false
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fgfxo"]
-xfade_time = 0.05
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6ppq4"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_878hl"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nuj7e"]
-xfade_time = 0.3
-advance_mode = 2
-advance_condition = &"jump"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x6rif"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m713m"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hej7u"]
-xfade_time = 0.3
-advance_condition = &"land"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_657op"]
-xfade_time = 0.1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pln7w"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_komcf"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_527gn"]
-advance_expression = "respawn"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0r3ro"]
-states/Death/node = SubResource("AnimationNodeAnimation_a735i")
-states/Death/position = Vector2(851, 70)
-states/End/position = Vector2(973, 65)
-states/Jump/node = SubResource("AnimationNodeAnimation_8ca3p")
-states/Jump/position = Vector2(245, -56)
-states/Land/node = SubResource("AnimationNodeAnimation_680hl")
-states/Land/position = Vector2(657, -50)
-states/MidAir/node = SubResource("AnimationNodeAnimation_tkkob")
-states/MidAir/position = Vector2(449, -81)
-states/Stand/node = SubResource("AnimationNodeAnimation_ujt7x")
-states/Stand/position = Vector2(303, 247)
-states/Start/position = Vector2(11, 70)
-states/Walk/node = SubResource("AnimationNodeBlendSpace1D_31c25")
-states/Walk/position = Vector2(636, 247)
-transitions = ["Stand", "Walk", SubResource("AnimationNodeStateMachineTransition_yjrp0"), "Stand", "Death", SubResource("AnimationNodeStateMachineTransition_w8ccb"), "Walk", "Stand", SubResource("AnimationNodeStateMachineTransition_fgfxo"), "Walk", "Death", SubResource("AnimationNodeStateMachineTransition_6ppq4"), "Start", "Stand", SubResource("AnimationNodeStateMachineTransition_878hl"), "Stand", "Jump", SubResource("AnimationNodeStateMachineTransition_nuj7e"), "Walk", "Jump", SubResource("AnimationNodeStateMachineTransition_x6rif"), "Jump", "MidAir", SubResource("AnimationNodeStateMachineTransition_m713m"), "MidAir", "Land", SubResource("AnimationNodeStateMachineTransition_hej7u"), "Land", "Death", SubResource("AnimationNodeStateMachineTransition_657op"), "Land", "Walk", SubResource("AnimationNodeStateMachineTransition_pln7w"), "Land", "Stand", SubResource("AnimationNodeStateMachineTransition_komcf"), "Death", "Stand", SubResource("AnimationNodeStateMachineTransition_527gn")]
-graph_offset = Vector2(-267, -131)
-
-[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_p07f7"]
-
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_y55sn"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i1i57"]
-animation = &"Shoot"
-
-[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_dgs4l"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_8vt2n"]
-graph_offset = Vector2(-320, -97)
-nodes/AddAim/node = SubResource("AnimationNodeAdd2_fumju")
-nodes/AddAim/position = Vector2(860, 100)
-nodes/AimAngle/node = SubResource("AnimationNodeTimeSeek_xawq3")
-nodes/AimAngle/position = Vector2(660, 380)
-nodes/AimVertically/node = SubResource("AnimationNodeAnimation_gow5u")
-nodes/AimVertically/position = Vector2(200, 400)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_sty3d")
-nodes/Animation/position = Vector2(880, 380)
-nodes/Locomotion/node = SubResource("AnimationNodeStateMachine_0r3ro")
-nodes/Locomotion/position = Vector2(-100, 120)
-nodes/NoHead/node = SubResource("AnimationNodeAdd2_p07f7")
-nodes/NoHead/position = Vector2(1160, 40)
-nodes/Shoot/node = SubResource("AnimationNodeAnimation_i1i57")
-nodes/Shoot/position = Vector2(120, -100)
-"nodes/Shoot 2/node" = SubResource("AnimationNodeOneShot_y55sn")
-"nodes/Shoot 2/position" = Vector2(420, 80)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_dgs4l")
-nodes/TimeScale/position = Vector2(460, 400)
-nodes/output/position = Vector2(1380, 100)
-node_connections = [&"AddAim", 0, &"Shoot 2", &"AddAim", 1, &"AimAngle", &"AimAngle", 0, &"TimeScale", &"NoHead", 0, &"AddAim", &"NoHead", 1, &"Animation", &"Shoot 2", 0, &"Locomotion", &"Shoot 2", 1, &"Shoot", &"TimeScale", 0, &"AimVertically", &"output", 0, &"NoHead"]
-
 [node name="BaseCharacter" type="CharacterBody3D" node_paths=PackedStringArray("camera")]
 collision_layer = 3
 collision_mask = 3
@@ -186,13 +48,15 @@ camera = NodePath("CharacterHead/CameraContainer/Camera")
 snap_distance = 0.1
 release_speed = 5.0
 step_distance = 0.25
+height = 1.8
+radius = 0.3
 
 [node name="CharacterHead" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
 script = ExtResource("5_jve6r")
 
 [node name="CameraContainer" type="Node3D" parent="CharacterHead"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.434636, 0)
 
 [node name="ThirdPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
@@ -228,7 +92,7 @@ character_movement_component = NodePath("../MovementCharacterComponent")
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent")]
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent")]
 
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
@@ -255,9 +119,6 @@ layers = 2
 gi_mode = 0
 mesh = SubResource("SphereMesh_ovss0")
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
-replication_config = SubResource("SceneReplicationConfig_2l66f")
-
 [node name="BlobShadow" type="Decal" parent="."]
 transform = Transform3D(-0.912616, 0, -7.97834e-08, 0, 0.912616, 0, 7.97834e-08, 0, -0.912616, 0, 0.055464, 0)
 layers = 3
@@ -270,86 +131,7 @@ lower_fade = 0.454715
 distance_fade_enabled = true
 cull_mask = 1
 
-[node name="Bot01" parent="." node_paths=PackedStringArray("head", "character") instance=ExtResource("9_q3dqg")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-script = ExtResource("10_g0gjr")
-head = NodePath("../CharacterHead")
-character = NodePath("..")
-
-[node name="Skeleton3D" parent="Bot01/Bot01" index="0"]
-bones/0/position = Vector3(-9.89737e-10, 0.967152, -0.0552)
-bones/0/rotation = Quaternion(0.124684, -0.132985, 0.0168662, 0.983099)
-bones/1/rotation = Quaternion(-0.0644764, 8.57323e-09, -6.24735e-10, 0.997919)
-bones/2/rotation = Quaternion(-0.0774642, 7.16851e-09, -9.46386e-11, 0.996995)
-bones/2/scale = Vector3(1, 1, 1)
-bones/3/rotation = Quaternion(-0.0126376, 1.11198e-07, -9.55629e-10, 0.99992)
-bones/4/rotation = Quaternion(0.0535676, 0.141064, 0.000417395, 0.98855)
-bones/5/rotation = Quaternion(-0.00960915, 1.18955e-07, 1.17724e-09, 0.999954)
-bones/6/rotation = Quaternion(-0.0103561, 4.59919e-10, -4.3517e-12, 0.999946)
-bones/7/rotation = Quaternion(-0.48179, -0.487673, -0.51822, 0.511372)
-bones/7/scale = Vector3(1, 1, 1)
-bones/8/rotation = Quaternion(-0.274025, 0.520488, -0.580124, 0.563434)
-bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490662)
-bones/9/scale = Vector3(1, 1, 1)
-bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127268, 0.999239)
-bones/11/rotation = Quaternion(-0.0429756, -0.00389134, -0.114312, 0.992507)
-bones/12/rotation = Quaternion(0.28209, 0.00380143, -0.0861259, 0.955507)
-bones/12/scale = Vector3(1, 1, 1)
-bones/13/rotation = Quaternion(-0.0753675, 3.00097e-09, -0.0158437, 0.99703)
-bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
-bones/14/scale = Vector3(1, 1, 1)
-bones/15/rotation = Quaternion(-0.184319, -0.778966, 0.420444, 0.427159)
-bones/16/rotation = Quaternion(0.81447, 0.101381, 0.303215, 0.48417)
-bones/16/scale = Vector3(1, 1, 1)
-bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
-bones/18/rotation = Quaternion(-0.0429756, 0.00389132, 0.114312, 0.992507)
-bones/19/rotation = Quaternion(0.28209, -0.00380144, 0.0861259, 0.955507)
-bones/19/scale = Vector3(1, 1, 1)
-bones/20/rotation = Quaternion(-0.0753675, -7.82306e-09, 0.0158437, 0.99703)
-bones/20/scale = Vector3(1, 1, 1)
-bones/21/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
-bones/22/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
-bones/23/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
-bones/24/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
-bones/25/rotation = Quaternion(0.924573, 0.0327867, -0.222651, 0.307436)
-bones/25/scale = Vector3(1, 1, 1)
-bones/26/rotation = Quaternion(0.24466, 0.00655832, 0.00755252, 0.969557)
-bones/27/rotation = Quaternion(-0.469276, -0.00200937, 0.00382337, 0.883041)
-bones/28/rotation = Quaternion(5.56251e-08, 0.940742, -0.339123, 2.95395e-07)
-bones/28/scale = Vector3(1, 1, 1)
-bones/29/scale = Vector3(1, 1, 1)
-bones/30/rotation = Quaternion(0.996026, -0.00552532, 0.0739583, 0.0493116)
-bones/30/scale = Vector3(1, 1, 1)
-bones/31/rotation = Quaternion(0.156029, 0.00776314, -0.00757009, 0.987693)
-bones/32/rotation = Quaternion(-0.571999, -0.00503182, -0.0118647, 0.820153)
-bones/33/rotation = Quaternion(0.0107451, 0.923955, -0.382351, -0.000484449)
-bones/33/scale = Vector3(1, 1, 1)
-bones/34/scale = Vector3(1, 1, 1)
-
-[node name="Body" parent="Bot01/Bot01/Skeleton3D" index="0"]
-layers = 2
-gi_mode = 2
-surface_material_override/3 = SubResource("StandardMaterial3D_kcqe5")
-
-[node name="AnimationPlayer" parent="Bot01" index="1"]
-deterministic = true
-autoplay = "Stand"
-
-[node name="AnimationTree" type="AnimationTree" parent="Bot01"]
-active = false
-tree_root = SubResource("AnimationNodeBlendTree_8vt2n")
-advance_expression_base_node = NodePath("")
-anim_player = NodePath("../AnimationPlayer")
-parameters/AddAim/add_amount = 1.0
-parameters/AimAngle/seek_request = -1.0
-parameters/Locomotion/conditions/jump = false
-parameters/Locomotion/conditions/land = false
-parameters/Locomotion/Walk/blend_position = 1.0
-parameters/NoHead/add_amount = 0.0
-"parameters/Shoot 2/active" = false
-"parameters/Shoot 2/internal_active" = false
-"parameters/Shoot 2/request" = 0
-parameters/TimeScale/scale = 0.0
+[node name="ModelCharacterComponent" parent="." instance=ExtResource("9_40cnx")]
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10486, 0)
@@ -359,5 +141,3 @@ no_depth_test = true
 text = "player name"
 font = ExtResource("11_6f5ns")
 font_size = 64
-
-[editable path="Bot01"]
