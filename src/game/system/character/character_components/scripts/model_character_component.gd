@@ -2,18 +2,22 @@
 extends CharacterComponent
 class_name ModelCharacterComponent
 
-# HACK This is very quick and dirty, redo this as a proper character component -unfa
+## This CharacterComponent manages the character's 3D model nad things related to it like skeletal animation
+## It exposes bone attachemenets that other CharacterComponents cana use to for example position weapon models, cameras etc.
 
 var movement_character_component: MovementCharacterComponent# = $"../MovementCharacterComponent"
 @export var body_mesh: MeshInstance3D
 @export var animation_player: AnimationPlayer
 @export var animation_tree: AnimationTree
-@export var locomotion: AnimationNodeStateMachinePlayback
+
+@export var bone_attachements : Array[BoneAttachment3D]
 
 var multiplayer_character_component : MultiplayerCharacterComponent
 
 
 var locomotion_wish_direction : Vector2
+@onready var jump_playback : AnimationNodeStateMachinePlayback = animation_tree.get("parameters/JumpStateMachine/playback")
+
 
 @export var accent_color: Color:
 	set(value):
@@ -62,16 +66,10 @@ func _init() -> void:
 func _ready() -> void:
 	super()
 
-	#await get_tree().create_timer(1).timeout
 	animation_player.current_animation = &"Stand"
-	animation_tree.set(&"parameters/AimSeek/seek_request", 1) # reset aim pitch
+	aim_seek_request(1) # reset aim
+	animation_tree.set(&"parameters/LocomotionBlendSpace/blend_position", Vector2.ZERO) # set character standing still
 
-
-	#locomotion = animation_tree.get("parameters/Locomotion/playback")
-
-	animation_tree.set(&"parameters/LocomotionBlendSpace/blend_position", Vector2.ZERO)
-
-	#animation_tree.set(&"parameters/TimeScale/scale", 0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -87,7 +85,7 @@ func _process(delta: float) -> void:
 		#Logger.log("HEAD")
 
 	#animation_tree.set(&"parameters/AimAngle/seek_request", 1)5
-	aim_seek_request(abs((- character.head.rotation_degrees.x /90.0) + 1))
+	aim_seek_request(abs((- character.head.rotation_degrees.x / 90.0) + 1))
 
 	locomotion_wish_direction = locomotion_wish_direction.slerp(movement_character_component.get_local_wish_direction(), delta * 10)
 
@@ -99,24 +97,17 @@ func _process(delta: float) -> void:
 		"running":
 			animation_tree.set(&"parameters/LocomotionTimeScale/scale", 1.5)
 
-	#if not locomotion:
-		#return
-	#match movement_character_component.state:
-		#"standing":
-			#locomotion_travel_to(&"Stand")
-#
-		#"walking":
-			#locomotion_travel_to(&"Walk")
-#
-		#"running":
-			#locomotion_travel_to(&"Walk")
-#
-		#"sliding":
-			#locomotion_travel_to(&"Stand")
-#
-		#"falling":
-			#locomotion_travel_to(&"MidAir")
 
+
+	if movement_character_component.state == "falling":
+		animation_tree.set("parameters/JumpStateMachine/conditions/land", false)
+		animation_tree.set("parameters/JumpOneShot/request", 1) # start
+		jump_playback.travel(&"Jump")
+		#jump_playback.travel_to(&"MidAir")
+	else:
+		animation_tree.set("parameters/JumpStateMachine/conditions/land", true)
+		animation_tree.set("parameters/JumpOneShot/request", 3) # fade-out
+		#jump_playback.stop()
 	#if Input.is_action_just_pressed(character.get_action_name(&"jump")):
 		#locomotion_travel_to(&"Jump")
 #

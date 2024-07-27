@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dqfqq5w2dqlmw"]
+
+[resource]
+resource_name = "gun_steel"
+cull_mode = 2
+albedo_color = Color(0.682651, 0.687748, 0.696673, 1)
+metallic = 1.0
+roughness = 0.247253

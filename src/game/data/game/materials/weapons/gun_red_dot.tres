@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c67vudtmxphrh"]
+
+[resource]
+resource_name = "gun_red_dot"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.40625, 0.40625, 0.40625, 0.0431373)
+metallic = 0.93
+roughness = 0.0
+emission_enabled = true

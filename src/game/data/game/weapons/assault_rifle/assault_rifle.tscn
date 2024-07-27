@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnksyws8ad5hn"]
+
+[ext_resource type="PackedScene" uid="uid://dc687hkqd3kcn" path="res://system/weapon/weapon.tscn" id="1_i6dis"]
+[ext_resource type="PackedScene" uid="uid://c5jjcfilgm853" path="res://data/game/weapons/assault_rifle/assault_rifle.glb" id="2_wpfej"]
+
+[node name="Weapon" instance=ExtResource("1_i6dis")]
+
+[node name="RecoilPattern" parent="." index="0"]
+polygon = PackedVector2Array(0, -177, 17, -207, -10, -215, -27, -296, -24, -398, 10, -482, 61, -522, 131, -555, 150, -587, 123, -601, -3, -601, -135, -585, -165, -566, -79, -565, 44, -579, 68, -606, 26, -629, 0, -583)
+metadata/_edit_lock_ = true
+
+[node name="Muzzle" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.313)
+metadata/_edit_lock_ = true
+
+[node name="RightHandGrip" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.924246, 0.381796, 0, -0.381796, 0.924246, 0, -0.061016, -0.00946)
+metadata/_edit_lock_ = true
+
+[node name="LeftHandGrip" parent="." index="3"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.00166745, -0.0169727, -0.165063)
+metadata/_edit_lock_ = true
+
+[node name="assault_rifle" parent="." index="4" instance=ExtResource("2_wpfej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00122073, 0)
+metadata/_edit_lock_ = true
+
+[node name="RedDot" parent="assault_rifle/AssaultRifle/Chassis/Rail" index="0"]
+transform = Transform3D(32.2553, 0, 3.63798e-12, -9.09495e-13, 32.2553, 2.67438e-14, 0, 2.59047e-13, 52.6058, 2.05137, 1.5828, 2.14038e-06)
+
+[editable path="assault_rifle"]

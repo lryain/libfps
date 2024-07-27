@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://dc687hkqd3kcn"]
+
+[ext_resource type="Script" path="res://system/weapon/weapon.gd" id="1_k4whv"]
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("1_k4whv")
+
+[node name="RecoilPattern" type="Polygon2D" parent="."]
+
+[node name="Muzzle" type="Marker3D" parent="."]
+
+[node name="RightHandGrip" type="Marker3D" parent="."]
+
+[node name="LeftHandGrip" type="Marker3D" parent="."]
+
+[node name="AdsCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052, 0.14559)
+fov = 8.0
