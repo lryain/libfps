@@ -12,7 +12,6 @@ var animation_progress: float = 0:
 		for i in instances:
 			i.set_instance_shader_parameter(&"animation_progress", value)
 
-# Called when the node enters the scene tree for the first time.
 
 ## Scan the tree under this node to find all mesh instances and add them to the list
 func find_meshes(parent: Node):
@@ -40,7 +39,3 @@ func flash():
 	tween.chain()
 	tween.tween_property(self, "visible", false, 0) # hide the muzzle flash as soo nas the animation is over
 	tween.play()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

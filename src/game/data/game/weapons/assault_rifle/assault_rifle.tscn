@@ -24,12 +24,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.313)
 metadata/_edit_lock_ = true
 
 [node name="MuzzleFlash" type="Node3D" parent="Muzzle" index="0"]
+visible = false
 script = ExtResource("2_4o4gi")
 duration = 0.05
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Muzzle/MuzzleFlash" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.103518)
-visible = false
+light_color = Color(1, 0.8138, 0.276299, 1)
 
 [node name="MainFlame" type="MeshInstance3D" parent="Muzzle/MuzzleFlash" index="1"]
 transform = Transform3D(-1.84866, 0.022606, 0.000741497, 0.00105995, 0.0260356, 1.84861, 0.0225933, 1.84848, -0.0260466, -0.000534196, 0.000864657, -0.209031)
