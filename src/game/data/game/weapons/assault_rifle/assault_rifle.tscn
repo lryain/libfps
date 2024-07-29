@@ -24,6 +24,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.313)
 metadata/_edit_lock_ = true
 
 [node name="MuzzleFlash" type="Node3D" parent="Muzzle" index="0"]
+visible = false
 script = ExtResource("2_4o4gi")
 duration = 0.055
 

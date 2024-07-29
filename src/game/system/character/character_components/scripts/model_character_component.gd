@@ -62,6 +62,15 @@ func _init() -> void:
 		elif implement is MultiplayerCharacterComponent:
 			multiplayer_character_component = implement
 
+
+func setup_camera_bone_atachement():
+	if bone_attachements.is_empty(): return
+	for i in bone_attachements:
+		if i.name == "Head":
+			character.head.model_head_bone_attachement = i
+			return
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
@@ -69,6 +78,8 @@ func _ready() -> void:
 	animation_player.current_animation = &"Stand"
 	aim_seek_request(1) # reset aim
 	animation_tree.set(&"parameters/LocomotionBlendSpace/blend_position", Vector2.ZERO) # set character standing still
+
+	setup_camera_bone_atachement()
 
 
 
@@ -96,7 +107,6 @@ func _process(delta: float) -> void:
 			animation_tree.set(&"parameters/LocomotionTimeScale/scale", 1)
 		"running":
 			animation_tree.set(&"parameters/LocomotionTimeScale/scale", 1.5)
-
 
 
 	if movement_character_component.state == "falling":

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
 [ext_resource type="PackedScene" uid="uid://b77jedwrj1ivk" path="res://system/character/character_components/scenes/movement_character_component.tscn" id="4_82axv"]
-[ext_resource type="PackedScene" uid="uid://dnksyws8ad5hn" path="res://data/game/weapons/assault_rifle/assault_rifle.tscn" id="4_vgofx"]
+[ext_resource type="PackedScene" uid="uid://fqgl5ifq4wpx" path="res://data/game/weapons/assault_rifle/assault_rifle.tscn" id="4_vgofx"]
 [ext_resource type="PackedScene" uid="uid://cuqb74qx3uace" path="res://system/character/character_components/scenes/aim_look_character_component.tscn" id="5_j250e"]
 [ext_resource type="Script" path="res://system/character/character_head/scripts/character_head.gd" id="5_jve6r"]
 [ext_resource type="Script" path="res://system/character/interface/scripts/interface.gd" id="6_kesv3"]
@@ -54,16 +54,20 @@ step_distance = 0.25
 height = 1.8
 radius = 0.3
 
+[node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
+script = ExtResource("6_kesv3")
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent")]
+
 [node name="CharacterHead" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 script = ExtResource("5_jve6r")
-offset = 0.15
+offset = 0.0
 
 [node name="CameraContainer" type="Node3D" parent="CharacterHead"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.169)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.296469, 0.0168309)
 
 [node name="AssaultRifle" parent="CharacterHead/CameraContainer" instance=ExtResource("4_vgofx")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.183004, -0.399528, -0.0897636)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.191822, -0.0325507, -0.300613)
 
 [node name="ThirdPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
@@ -74,8 +78,8 @@ unique_name_in_owner = true
 
 [node name="Camera" type="Camera3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.143609, 0.00789914)
 fov = 95.0
-near = 0.025
 metadata/third_person = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterHead/CameraContainer/Camera"]
@@ -102,11 +106,8 @@ weapons = [NodePath("../CharacterHead/CameraContainer/AssaultRifle")]
 script = ExtResource("9_fwi4e")
 
 [node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
+visible = false
 character_movement_component = NodePath("../MovementCharacterComponent")
-
-[node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
-script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent")]
 
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
@@ -146,6 +147,39 @@ distance_fade_enabled = true
 cull_mask = 1
 
 [node name="ModelCharacterComponent" parent="." instance=ExtResource("9_40cnx")]
+
+[node name="Head" parent="ModelCharacterComponent/Bot01/Bot01" index="0"]
+transform = Transform3D(0.9999, 0.000159236, 0.0141629, -0.00212966, 0.990259, 0.139219, -0.0140028, -0.139235, 0.99016, -0.0100119, 1.75285, -0.0332971)
+
+[node name="RightHand" parent="ModelCharacterComponent/Bot01/Bot01" index="1"]
+transform = Transform3D(-0.831617, 0.475709, -0.286556, -0.0687284, 0.423867, 0.903113, 0.55108, 0.770739, -0.3198, -0.239115, 1.43457, 0.248679)
+
+[node name="LeftHand" parent="ModelCharacterComponent/Bot01/Bot01" index="2"]
+transform = Transform3D(0.176377, -0.693414, 0.698619, 0.938276, 0.332979, 0.0936153, -0.297539, 0.638986, 0.709343, -0.0080009, 1.40312, 0.519488)
+
+[node name="Skeleton3D" parent="ModelCharacterComponent/Bot01/Bot01" index="3"]
+bones/0/position = Vector3(-9.89737e-10, 0.967152, -0.0552)
+bones/0/rotation = Quaternion(0.124684, -0.132985, 0.0168662, 0.983099)
+bones/3/rotation = Quaternion(-0.0126376, 1.192e-07, -1.50652e-09, 0.99992)
+bones/4/rotation = Quaternion(-0.0212594, 0.140634, 0.00999346, 0.989783)
+bones/5/rotation = Quaternion(-0.00960915, 1.2804e-07, 2.22479e-09, 0.999954)
+bones/6/rotation = Quaternion(-0.0103561, 4.28619e-17, -4.07007e-16, 0.999946)
+bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
+bones/8/rotation = Quaternion(-0.274025, 0.520488, -0.580124, 0.563434)
+bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
+bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127268, 0.999239)
+bones/11/rotation = Quaternion(-0.0429756, -0.00389134, -0.114312, 0.992507)
+bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
+bones/15/rotation = Quaternion(-0.184319, -0.778966, 0.420444, 0.427159)
+bones/16/rotation = Quaternion(0.813451, 0.101352, 0.303746, 0.485554)
+bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
+bones/19/rotation = Quaternion(0.28209, -0.00380144, 0.0861259, 0.955507)
+bones/25/rotation = Quaternion(0.924573, 0.0327867, -0.222651, 0.307436)
+bones/26/rotation = Quaternion(0.24466, 0.00655832, 0.00755252, 0.969557)
+bones/30/rotation = Quaternion(0.996026, -0.00552532, 0.0739583, 0.0493116)
+bones/31/rotation = Quaternion(0.156029, 0.00776314, -0.00757009, 0.987693)
+bones/32/rotation = Quaternion(-0.571999, -0.00503182, -0.0118647, 0.820153)
+bones/33/rotation = Quaternion(0.0107451, 0.923955, -0.382351, -0.000484449)
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10486, 0)

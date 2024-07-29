@@ -1,7 +1,10 @@
 extends Node3D
 class_name Weapon
 
+var character : Character
+
 #@export_category("Base stats")
+@export var full_auto: bool = true
 @export var base_damage: int = 15
 @export var rounds_per_minute: int = 500
 @export var magazine_size: int = 30
@@ -12,9 +15,14 @@ class_name Weapon
 @export var recoil_pattern = Polygon2D
 
 
+var trigger: bool = false
+
+var shooting_tween: Tween
+var remaining_shots: int
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	remaining_shots = magazine_size
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,13 +30,82 @@ func _process(delta: float) -> void:
 	pass
 
 
-func shoot():
-	$Muzzle/MuzzleFlash.flash()
+func set_trigger(pressed:bool):
+	if pressed:
+		$Muzzle/MuzzleFlash.flash()
+		if can_shoot():
+			trigger = true
+			if full_auto:
+				if is_instance_valid(shooting_tween):
+					if shooting_tween.is_running():
+						return
+				else:
+					pass
+			print("Shooting: ", shoot())
+		else:
+			reload()
+		var camera = character.camera
+	else:
+		trigger = false
+
+
+
+
+var collision_mask : int = 0xFFFFFFFF
+
+# Returns list of players shot
+func cast_ray(from : Vector3, to : Vector3):
+	var hits = []
+	var ray_targets = []
+	var exclude = [character]
+
+	while true:
+		var space_state = get_world_3d().direct_space_state
+
+		#var random_spread = Vector3.FORWARD\
+		#.rotated(Vector3.UP, randf_range(-PI, PI))\
+		#.rotated(Vector3.FORWARD, randf_range(-PI, PI))\
+		#.rotated(Vector3.LEFT, randf_range(-PI, PI))\
+		#* randf_range(0,1)\
+		#* 100 * inaccuracy
+
+		var ray_params = PhysicsRayQueryParameters3D.\
+		create(from, to, collision_mask, exclude)
+
+		var ray = space_state.intersect_ray(ray_params)
+		ray_targets.append(ray_params.to)
+
+		if ray == {}:
+			return  { "hits" : hits, "targets": ray_targets }
+		if ray.collider is Character:
+			hits.append(ray)
+			ray_params.from = ray.position
+			exclude.append(ray.collider)
+			ray_params.exclude = exclude
+		else:
+			return  { "hits" : hits, "targets": ray_targets }
+
+
+func can_shoot() -> bool:
+	return remaining_shots > 0
+
+
+func shoot() -> Dictionary:
+	remaining_shots -= 1
+
+	var spawner = $Muzzle
+	var from = spawner.to_global(Vector3(0.0, 0.0, 0.0))
+	var to = spawner.to_global(Vector3(-1000.0, 0.0, 0.0))
+
+	var raycast_result = cast_ray(from, to)
+	return raycast_result
 
 
 func reload():
-	pass
-
+	hide()
+	await create_tween().tween_interval(reload_time_seconds).finished
+	show()
+	remaining_shots = magazine_size
 
 func deal_damage():
 	pass
