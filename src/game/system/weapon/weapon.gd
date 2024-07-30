@@ -14,6 +14,7 @@ var character : Character
 @export var recoil_amount: float = 1
 @export var recoil_pattern = Polygon2D
 
+
 var trigger: bool = false
 
 var shooting_tween: Tween
@@ -47,8 +48,6 @@ func set_trigger(pressed:bool):
 		var camera = character.camera
 	else:
 		trigger = false
-
-
 
 
 var collision_mask : int = 0xFFFFFFFF
@@ -100,7 +99,7 @@ func shoot() -> Dictionary:
 
 	var ray_spawner = character.camera # $Muzzle
 	var from = ray_spawner.to_global(Vector3(0.0, 0.0, 0.0))
-	var to = ray_spawner.to_global(Vector3(0.0, 0.0, -10.0))
+	var to = ray_spawner.to_global(Vector3(0.0, 0.0, -1000.0))
 
 	var raycast_result = cast_ray(from, to)
 	return raycast_result
