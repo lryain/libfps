@@ -14,7 +14,6 @@ var character : Character
 @export var recoil_amount: float = 1
 @export var recoil_pattern = Polygon2D
 
-
 var trigger: bool = false
 
 var shooting_tween: Tween
@@ -41,7 +40,8 @@ func set_trigger(pressed:bool):
 						return
 				else:
 					pass
-			print("Shooting: ", shoot())
+			var hit = shoot()
+			print("Shooting: ", hit)
 		else:
 			reload()
 		var camera = character.camera
@@ -62,21 +62,26 @@ func cast_ray(from : Vector3, to : Vector3):
 	while true:
 		var space_state = get_world_3d().direct_space_state
 
-		#var random_spread = Vector3.FORWARD\
-		#.rotated(Vector3.UP, randf_range(-PI, PI))\
-		#.rotated(Vector3.FORWARD, randf_range(-PI, PI))\
-		#.rotated(Vector3.LEFT, randf_range(-PI, PI))\
-		#* randf_range(0,1)\
-		#* 100 * inaccuracy
-
 		var ray_params = PhysicsRayQueryParameters3D.\
 		create(from, to, collision_mask, exclude)
 
 		var ray = space_state.intersect_ray(ray_params)
 		ray_targets.append(ray_params.to)
-
+		
 		if ray == {}:
 			return  { "hits" : hits, "targets": ray_targets }
+		
+		print(ray)
+		
+		# Add cube
+		var cube_obj = MeshInstance3D.new()
+		
+		var mesh = BoxMesh.new()
+		cube_obj.mesh = mesh
+		
+		get_parent().get_parent().get_parent().get_parent().add_child(cube_obj)
+		cube_obj.global_position = ray.position
+		
 		if ray.collider is Character:
 			hits.append(ray)
 			ray_params.from = ray.position
@@ -93,9 +98,9 @@ func can_shoot() -> bool:
 func shoot() -> Dictionary:
 	remaining_shots -= 1
 
-	var spawner = $Muzzle
-	var from = spawner.to_global(Vector3(0.0, 0.0, 0.0))
-	var to = spawner.to_global(Vector3(-1000.0, 0.0, 0.0))
+	var ray_spawner = character.camera # $Muzzle
+	var from = ray_spawner.to_global(Vector3(0.0, 0.0, 0.0))
+	var to = ray_spawner.to_global(Vector3(0.0, 0.0, -10.0))
 
 	var raycast_result = cast_ray(from, to)
 	return raycast_result
