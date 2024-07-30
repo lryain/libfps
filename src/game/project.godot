@@ -30,7 +30,7 @@ window/vsync/vsync_mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/liblast_tools/plugin.cfg", "res://addons/panku_console/plugin.cfg", "res://addons/project_time_tracker/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast_tools/plugin.cfg", "res://addons/panku_console/plugin.cfg")
 
 [file_customization]
 
