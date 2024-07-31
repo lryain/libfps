@@ -13,12 +13,14 @@ var first_tick_msec: int
 @export_range(0,1000) var manual_speed : int = 15
 @export_category("Progress")
 
-@export var camera_path_progress: float:
+@export var camera_path_progress: float = 0.0:
 	set(value):
 		camera_path_progress = value
 		var corrected_value = camera_speed_curve.sample_baked(value)
-		$CameraPath3D/PathFollow3D.progress_ratio = corrected_value
-		%PathFollow3D.progress_ratio = corrected_value
+		if get_node_or_null("%CameraPathFollow3D"):
+			%CameraPathFollow3D.progress_ratio = corrected_value
+		if get_node_or_null("%TargetPathFollow3D"):
+			%TargetPathFollow3D.progress_ratio = corrected_value
 
 
 
@@ -104,7 +106,6 @@ func on_benchmark_finished():
 		#frame_time_factor_distribution[]
 
 func start_benchmark():
-	set_process(false)
 	camera_speed_curve.bake()
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -123,9 +124,11 @@ func start_benchmark():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	set_process(false)
 	if not manual_control:
 		start_benchmark()
-
+	else:
+		set_process(true)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
