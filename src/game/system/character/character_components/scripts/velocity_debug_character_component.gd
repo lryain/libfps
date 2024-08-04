@@ -14,10 +14,13 @@ class_name CharacterDebugCharacterComponent
 
 #TODO Re implement this inheriting the CharacterComponent Scene.
 func _ready():
+	if not OS.has_feature(&"debug"):
+		queue_free()
+		return
+
 	if !character_movement_component:
 		state_label.queue_free()
 		state_label = null
-
 
 
 func _process(_delta):

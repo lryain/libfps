@@ -1,0 +1,105 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://c5jjcfilgm853"
+path="res://.godot/imported/assault_rifle.glb-6158979191192ea5ab9b1d3fbbda4556.scn"
+
+[deps]
+
+source_file="res://data/game/weapons/assault_rifle/assault_rifle.glb"
+dest_files=["res://.godot/imported/assault_rifle.glb-6158979191192ea5ab9b1d3fbbda4556.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=2
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+import_script/path=""
+_subresources={
+"materials": {
+"gun_black": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_black.tres"
+},
+"gun_grey": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_grey.tres"
+},
+"gun_metal_2": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_metal_2.tres"
+},
+"gun_red_dot": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_red_dot.tres"
+},
+"gun_steel": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_steel.tres"
+},
+"gun_steel_dark": {
+"use_external/enabled": true,
+"use_external/path": "res://data/game/materials/weapons/gun_steel_dark.tres"
+}
+},
+"nodes": {
+"PATH:AssaultRifle/Chassis": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/AmmoDisplay": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Barrel": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/ChargingHandle": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/ChargingHandle/Cube_005": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/GasTube": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Handle": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Rail": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Rail/RedDot": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Rail/RedDot/RedDotScreen": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Stock": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/Trigger": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/Chassis/TriggerGuard": {
+"mesh_instance/layers": 2
+},
+"PATH:AssaultRifle/assault_rifle_magazine/Magazine": {
+"mesh_instance/layers": 2
+}
+}
+}
+gltf/naming_version=1
+gltf/embedded_image_handling=1

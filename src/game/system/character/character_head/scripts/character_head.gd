@@ -7,6 +7,7 @@ var character: Character
 @export var offset: float = 0.5:
 	set = set_offset
 
+var model_head_bone_attachement : BoneAttachment3D
 
 func set_offset(value):
 	if !character:
@@ -29,7 +30,7 @@ func _init():
 func check_parent():
 	var parent: Node = get_parent()
 
-	if !parent is Character:
+	if not parent is Character:
 		if character:
 			character.head = null
 			character = null
@@ -48,8 +49,15 @@ func _get_configuration_warnings()-> PackedStringArray:
 
 	return []
 
+func use_model_head_bone_attachement():
+	if not is_instance_valid(model_head_bone_attachement): return
+	get_node("CameraContainer").global_position = model_head_bone_attachement.global_position
+
+
 ## TODO This might have some overhead, room for optimization
 func _process(_delta):
+	use_model_head_bone_attachement()
+
 	protect_position()
 	protect_rotation()
 
@@ -74,8 +82,7 @@ func _process(_delta):
 
 
 func protect_position():
-	if !character:
-		return
+	if !character: return
 
 	var from: String = " from the editor." if Engine.is_editor_hint() else " at runtime."
 	var path: String = get_tree().edited_scene_root.scene_file_path if Engine.is_editor_hint() else str(get_tree().current_scene.get_path())
