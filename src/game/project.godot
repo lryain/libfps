@@ -40,6 +40,7 @@ folder_colors={
 "res://data/development/": "gray",
 "res://data/system/": "orange",
 "res://system/": "red",
+"res://system/benchmarks/": "orange",
 "res://tests/": "purple"
 }
 
@@ -146,6 +147,7 @@ weapon_shoot={
 
 3d_render/layer_1="Static"
 3d_render/layer_2="Dynamic"
+3d_render/layer_3="StaticProps"
 3d_physics/layer_1="Static"
 3d_physics/layer_2="Dynamic"
 

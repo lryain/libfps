@@ -24,12 +24,53 @@ _data = {
 }
 point_count = 24
 
-[node name="Benchmark" instance=ExtResource("1_u2r8x")]
+[node name="CityBenchmark" instance=ExtResource("1_u2r8x")]
+duration_seconds = 10
 camera_speed_curve = SubResource("Curve_ooh5p")
 manual_stop = false
 camera_path_progress = 0.1
 
-[node name="FPS graph" type="Panel" parent="." index="0"]
+[node name="Map" parent="." index="0" instance=ExtResource("3_oaa6s")]
+unique_name_in_owner = true
+
+[node name="CameraPath3D" type="Path3D" parent="Map" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0541, 1.34131, -15.0892)
+curve = SubResource("Curve3D_rdr08")
+metadata/_edit_lock_ = true
+
+[node name="CameraPathFollow3D" type="PathFollow3D" parent="Map/CameraPath3D" index="0"]
+unique_name_in_owner = true
+transform = Transform3D(0.9994, 0, -0.0343246, 0, 0.999986, 0, 0.034325, 0, 0.999389, -4.93884, 4.41235, 206.773)
+progress = 10.0
+rotation_mode = 1
+cubic_interp = false
+loop = false
+tilt_enabled = false
+
+[node name="Camera3D" type="Camera3D" parent="Map/CameraPath3D/CameraPathFollow3D" index="0" node_paths=PackedStringArray("camera_target")]
+transform = Transform3D(-0.281874, -0.0237972, 0.959156, 0, 0.999692, 0.0248029, -0.959451, 0.00699129, -0.281787, 0, 0, 0)
+script = ExtResource("3_kaonq")
+camera_target = NodePath("../../../TargetPath3D/TargetPathFollow3D/CameraTarget")
+
+[node name="TargetPath3D" type="Path3D" parent="Map" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0541, 1.34131, -15.0892)
+curve = SubResource("Curve3D_8v1i4")
+metadata/_edit_lock_ = true
+
+[node name="TargetPathFollow3D" type="PathFollow3D" parent="Map/TargetPath3D" index="0"]
+unique_name_in_owner = true
+transform = Transform3D(0.99999, 0, 0, 0, 0.999986, 0, 0, 0, 0.999978, -5.86609, 4.3716, 208.256)
+rotation_mode = 0
+cubic_interp = false
+loop = false
+tilt_enabled = false
+
+[node name="CameraTarget" type="Marker3D" parent="Map/TargetPath3D/TargetPathFollow3D" index="0"]
+transform = Transform3D(1, 1.45519e-10, 1.86265e-09, 5.82077e-11, 1, -1.86265e-09, 1.30385e-08, -1.30385e-08, 1, -0.035141, 0.0160959, -1.23557)
+gizmo_extents = 3.0
+
+[node name="FPS graph" type="Panel" parent="." index="1"]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.5
@@ -41,8 +82,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Line2D" type="Line2D" parent="FPS graph" index="0"]
+points = PackedVector2Array(691, 57)
+width = 3.0
 
-[node name="Label" type="Label" parent="." index="1"]
+[node name="Label" type="Label" parent="." index="2"]
+visible = false
 layout_mode = 0
 offset_left = 24.0
 offset_top = 18.0
@@ -51,7 +95,8 @@ offset_bottom = 64.5
 text = "Liblast Benchmark"
 label_settings = ExtResource("2_vvir2")
 
-[node name="Label3" type="Label" parent="." index="2"]
+[node name="Label3" type="Label" parent="." index="3"]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -64,7 +109,8 @@ grow_horizontal = 0
 text = "Score Total:"
 label_settings = ExtResource("2_vvir2")
 
-[node name="Label2" type="Label" parent="." index="3"]
+[node name="Label2" type="Label" parent="." index="4"]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -77,41 +123,3 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Time: mm:ss.sss"
 label_settings = ExtResource("2_vvir2")
-
-[node name="CameraPath3D" type="Path3D" parent="." index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0541, 1.34131, -15.0892)
-curve = SubResource("Curve3D_rdr08")
-metadata/_edit_lock_ = true
-
-[node name="CameraPathFollow3D" type="PathFollow3D" parent="CameraPath3D" index="0"]
-unique_name_in_owner = true
-transform = Transform3D(0.9994, 0, -0.0343246, 0, 0.999986, 0, 0.034325, 0, 0.999389, -4.93884, 4.41235, 206.773)
-progress = 10.0
-rotation_mode = 1
-cubic_interp = false
-loop = false
-tilt_enabled = false
-
-[node name="Camera3D" type="Camera3D" parent="CameraPath3D/CameraPathFollow3D" index="0" node_paths=PackedStringArray("camera_target")]
-transform = Transform3D(-0.282272, -0.023798, 0.959039, 0, 0.999692, 0.0248068, -0.959334, 0.00700227, -0.282185, 0, 0, 0)
-script = ExtResource("3_kaonq")
-camera_target = NodePath("../../../TargetPath3D/TargetPathFollow3D/CameraTarget")
-
-[node name="TargetPath3D" type="Path3D" parent="." index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0541, 1.34131, -15.0892)
-curve = SubResource("Curve3D_8v1i4")
-metadata/_edit_lock_ = true
-
-[node name="TargetPathFollow3D" type="PathFollow3D" parent="TargetPath3D" index="0"]
-unique_name_in_owner = true
-transform = Transform3D(0.99999, 0, 0, 0, 0.999986, 0, 0, 0, 0.999978, -5.86609, 4.3716, 208.256)
-rotation_mode = 0
-cubic_interp = false
-loop = false
-tilt_enabled = false
-
-[node name="CameraTarget" type="Marker3D" parent="TargetPath3D/TargetPathFollow3D" index="0"]
-transform = Transform3D(1, 1.45519e-10, 1.86265e-09, 5.82077e-11, 1, -1.86265e-09, 1.30385e-08, -1.30385e-08, 1, -0.035141, 0.0160959, -1.23557)
-gizmo_extents = 3.0
-
-[node name="Map" parent="." index="6" instance=ExtResource("3_oaa6s")]

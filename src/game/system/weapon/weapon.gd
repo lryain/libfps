@@ -66,21 +66,21 @@ func cast_ray(from : Vector3, to : Vector3):
 
 		var ray = space_state.intersect_ray(ray_params)
 		ray_targets.append(ray_params.to)
-		
+
 		if ray == {}:
 			return  { "hits" : hits, "targets": ray_targets }
-		
+
 		print(ray)
-		
+
 		# Add cube
 		var cube_obj = MeshInstance3D.new()
-		
+
 		var mesh = BoxMesh.new()
 		cube_obj.mesh = mesh
-		
+
 		get_parent().get_parent().get_parent().get_parent().add_child(cube_obj)
 		cube_obj.global_position = ray.position
-		
+
 		if ray.collider is Character:
 			hits.append(ray)
 			ray_params.from = ray.position

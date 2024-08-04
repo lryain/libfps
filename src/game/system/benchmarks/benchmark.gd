@@ -22,8 +22,6 @@ var first_tick_msec: int
 		if get_node_or_null("%TargetPathFollow3D"):
 			%TargetPathFollow3D.progress_ratio = corrected_value
 
-
-
 var perf: Array[datapoint] # performance history
 
 class datapoint:
@@ -50,7 +48,7 @@ class datapoint:
 func on_benchmark_finished():
 	set_process(false)
 	DirAccess.make_dir_recursive_absolute("user://benchmarks")
-	var file_name = "user://benchmarks/".path_join(str(name) + "_" + Time.get_time_string_from_system() + ".log")
+	var file_name = "user://benchmarks/".path_join(str(name) + "_" + Time.get_datetime_string_from_system() + ".log")
 	var file = FileAccess.open(file_name, FileAccess.WRITE)
 
 	for dp in perf:
@@ -98,12 +96,18 @@ func on_benchmark_finished():
 
 	print(var_to_str(frame_time_distribution))
 
+	print("benchmark finished. Captured data was saved in ", file_name)
+
 	get_tree().quit()
-	#var frame_time_factor_distribution: Dictionary = {}
+
+	#var line:Line2D = $"FPS graph/Line2D"
+	#line.clear_points()
 #
-	#var factor
 	#for i in frame_time_array:
-		#frame_time_factor_distribution[]
+		#line.add_point(Vector2(
+			#-(i.x / frame_time_array.size()) * 400.0,
+			#i.ms * 25 + 200,
+		#))
 
 func start_benchmark():
 	camera_speed_curve.bake()
