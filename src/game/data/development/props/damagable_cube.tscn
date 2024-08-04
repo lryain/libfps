@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://16untlcgak5j"]
+
+[ext_resource type="Script" path="res://data/development/maps/test/damagable_crate.gd" id="1_kyxjt"]
+[ext_resource type="Script" path="res://system/components/damagable/damagable.gd" id="2_1aqjt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31eye"]
+albedo_color = Color(0.933426, 0.317826, 0.590235, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w8x7b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lc0u5"]
+
+[node name="MeshInstance3D2" type="MeshInstance3D"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2.2755, 3.28677)
+material_override = SubResource("StandardMaterial3D_31eye")
+mesh = SubResource("BoxMesh_w8x7b")
+skeleton = NodePath("")
+script = ExtResource("1_kyxjt")
+
+[node name="DamagableCube" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_1aqjt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagableCube"]
+shape = SubResource("BoxShape3D_lc0u5")
+
+[connection signal="damaged" from="DamagableCube" to="." method="_on_damagable_cube_damaged"]

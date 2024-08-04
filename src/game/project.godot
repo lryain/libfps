@@ -148,6 +148,7 @@ weapon_shoot={
 3d_render/layer_2="Dynamic"
 3d_physics/layer_1="Static"
 3d_physics/layer_2="Dynamic"
+3d_physics/layer_3="Damagable"
 
 [physics]
 

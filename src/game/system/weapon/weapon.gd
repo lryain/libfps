@@ -43,14 +43,18 @@ func set_trigger(pressed:bool):
 					pass
 			var hit = shoot()
 			print("Shooting: ", hit)
+			for i in hit.hits:
+				if i is Damagable:
+					i.damage(base_damage)
 		else:
 			reload()
-		var camera = character.camera
+		#if character:
+			#var camera = character.camera
 	else:
 		trigger = false
 
 
-var collision_mask : int = 0xFFFFFFFF
+@export_flags_3d_physics var collision_mask : int = 0xFFFFFFFF
 
 # Returns list of players shot
 func cast_ray(from : Vector3, to : Vector3):
@@ -58,8 +62,8 @@ func cast_ray(from : Vector3, to : Vector3):
 	var ray_targets = []
 	var exclude = [character]
 
+	var space_state = get_world_3d().direct_space_state
 	while true:
-		var space_state = get_world_3d().direct_space_state
 
 		var ray_params = PhysicsRayQueryParameters3D.\
 		create(from, to, collision_mask, exclude)
@@ -77,17 +81,19 @@ func cast_ray(from : Vector3, to : Vector3):
 		
 		var mesh = BoxMesh.new()
 		cube_obj.mesh = mesh
-		
-		get_parent().get_parent().get_parent().get_parent().add_child(cube_obj)
+		mesh.size = Vector3.ONE * 0.1
+		get_tree().root.add_child(cube_obj)
 		cube_obj.global_position = ray.position
 		
-		if ray.collider is Character:
+		if ray.collider is Node3D:
 			hits.append(ray)
 			ray_params.from = ray.position
 			exclude.append(ray.collider)
 			ray_params.exclude = exclude
 		else:
 			return  { "hits" : hits, "targets": ray_targets }
+			
+		#break
 
 
 func can_shoot() -> bool:
@@ -97,7 +103,7 @@ func can_shoot() -> bool:
 func shoot() -> Dictionary:
 	remaining_shots -= 1
 
-	var ray_spawner = character.camera # $Muzzle
+	var ray_spawner = character.camera if character else $Muzzle
 	var from = ray_spawner.to_global(Vector3(0.0, 0.0, 0.0))
 	var to = ray_spawner.to_global(Vector3(0.0, 0.0, -1000.0))
 
@@ -110,9 +116,9 @@ func reload():
 	await create_tween().tween_interval(reload_time_seconds).finished
 	show()
 	remaining_shots = magazine_size
-
-func deal_damage():
-	pass
+#
+#func inflict_damage():
+	#pass
 
 
 func recoil():

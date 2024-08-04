@@ -1,14 +1,16 @@
-[gd_scene load_steps=20 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=23 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
 [ext_resource type="PackedScene" uid="uid://b77jedwrj1ivk" path="res://system/character/character_components/scenes/movement_character_component.tscn" id="4_82axv"]
 [ext_resource type="PackedScene" uid="uid://fqgl5ifq4wpx" path="res://data/game/weapons/assault_rifle/assault_rifle.tscn" id="4_vgofx"]
+[ext_resource type="Script" path="res://system/character/character_components/scripts/damagable_character_component.gd" id="5_g7ms4"]
 [ext_resource type="PackedScene" uid="uid://cuqb74qx3uace" path="res://system/character/character_components/scenes/aim_look_character_component.tscn" id="5_j250e"]
 [ext_resource type="Script" path="res://system/character/character_head/scripts/character_head.gd" id="5_jve6r"]
 [ext_resource type="Script" path="res://system/character/interface/scripts/interface.gd" id="6_kesv3"]
 [ext_resource type="PackedScene" uid="uid://b10fudv2fkjol" path="res://system/character/character_components/scenes/crouch_character_component.tscn" id="7_045xv"]
 [ext_resource type="PackedScene" uid="uid://dqt5gsqb2mko0" path="res://system/character/character_components/scenes/multiplayer_character_component.tscn" id="8_27gby"]
+[ext_resource type="Script" path="res://system/components/damagable/damagable.gd" id="9_0f1yi"]
 [ext_resource type="PackedScene" uid="uid://d1b2fjotboxcw" path="res://system/character/character_components/scenes/model_character_component.tscn" id="9_40cnx"]
 [ext_resource type="Script" path="res://system/character/character_component/scripts/character_component_connector.gd" id="9_fwi4e"]
 [ext_resource type="Script" path="res://system/character/character_components/scripts/weapons_character_component.gd" id="9_orpfo"]
@@ -25,6 +27,10 @@ roughness = 0.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_1nrd0"]
 material = SubResource("StandardMaterial3D_8vujk")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfavl"]
+radius = 0.317057
+height = 1.83298
 
 [sub_resource type="SphereMesh" id="SphereMesh_ovss0"]
 
@@ -108,6 +114,22 @@ script = ExtResource("9_fwi4e")
 [node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
 visible = false
 character_movement_component = NodePath("../MovementCharacterComponent")
+
+[node name="DamagableCharacterComponent" type="Node3D" parent="."]
+script = ExtResource("5_g7ms4")
+
+[node name="Area3D" type="Area3D" parent="DamagableCharacterComponent"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("9_0f1yi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagableCharacterComponent/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916, 0)
+shape = SubResource("CapsuleShape3D_qfavl")
+
+[node name="CharacterComponentConnector" type="Node" parent="DamagableCharacterComponent"]
+script = ExtResource("9_fwi4e")
 
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
