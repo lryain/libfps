@@ -3,6 +3,8 @@ class_name Weapon
 
 var character : Character
 
+var hit_detection_exclude: Array[PhysicsBody3D]
+
 #@export_category("Base stats")
 @export var full_auto: bool = true
 @export var base_damage: int = 15
@@ -60,7 +62,8 @@ func set_trigger(pressed:bool):
 func cast_ray(from : Vector3, to : Vector3):
 	var hits = []
 	var ray_targets = []
-	var exclude = [character]
+	assert(hit_detection_exclude.is_empty() == false, "Hit detection exclude array is empty, but the gun is trying to shoot")
+	var exclude = [character] + hit_detection_exclude
 
 	var space_state = get_world_3d().direct_space_state
 	while true:

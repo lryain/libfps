@@ -21,28 +21,34 @@ var armor_hp : int
 
 #enum HitResult {NONE, DAMAGE_INFLICTED, CHARACTER_DESTROYED} # CORE_HIT, ARMOR_HIT, CORE_DESTROYED, ARMOR_DESTROYED}
 
+## Returns a list of hitboxes so that other components (Weapons) can exclude them from collision detection
+func get_hitboxes() -> Array[PhysicsBody3D]:
+	if not is_node_ready():
+		await ready
+	return [$HitBox] # TODO later we'll have a list of hitboxes, maybe they'll have their own class etc.
+
 
 func hit(attacker_pid: int, damage_hp: int):
 	var armor_damage_hp
 	if armor_hp > 0:
 		armor_damage_hp = max(0, armor_hp - damage_hp)
 		armor_hp -= armor_damage_hp
-	
+
 		#return HitResult.DAMAGE_INFLICTED
-		
+
 	var core_damage_hp = max(0, core_hp - (damage_hp - armor_damage_hp))
 	core_hp -= (damage_hp - armor_damage_hp)
-	
+
 	damage_recieved.emit(attacker_pid, core_damage_hp, armor_damage_hp)
-	
+
 	assert(core_damage_hp + armor_damage_hp == damage_hp, "Armor and Core damage does not add up!")
-	
+
 	if armor_hp == 0:
 		print(character.name + "'s armor is gone!")
 		armor_destroyed.emit(attacker_pid)
 	#else:
 		#return
-		
+
 	if core_hp <= 0:
 		print(character.name, "'s core is gone! Character terminated!")
 		core_destroyed.emit(attacker_pid)
@@ -52,10 +58,9 @@ func hit(attacker_pid: int, damage_hp: int):
 		#return HitResult.DAMAGE_INFLICTED
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
-	pass # Replace with function body.
-
+#func _ready():
+	#pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+#func _process(delta):
+	#pass

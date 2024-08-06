@@ -62,7 +62,7 @@ radius = 0.3
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent")]
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent")]
 
 [node name="CharacterHead" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
@@ -118,6 +118,9 @@ character_movement_component = NodePath("../MovementCharacterComponent")
 [node name="DamagableCharacterComponent" type="Node3D" parent="."]
 script = ExtResource("5_g7ms4")
 
+[node name="CharacterComponentConnector" type="Node" parent="DamagableCharacterComponent"]
+script = ExtResource("9_fwi4e")
+
 [node name="HitBox" type="StaticBody3D" parent="DamagableCharacterComponent"]
 collision_layer = 4
 collision_mask = 0
@@ -127,9 +130,6 @@ script = ExtResource("9_0f1yi")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamagableCharacterComponent/HitBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916, 0)
 shape = SubResource("CapsuleShape3D_qfavl")
-
-[node name="CharacterComponentConnector" type="Node" parent="DamagableCharacterComponent"]
-script = ExtResource("9_fwi4e")
 
 [node name="AimLookCharacterComponent" parent="." instance=ExtResource("5_j250e")]
 
