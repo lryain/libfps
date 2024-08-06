@@ -70,21 +70,21 @@ func cast_ray(from : Vector3, to : Vector3):
 
 		var ray = space_state.intersect_ray(ray_params)
 		ray_targets.append(ray_params.to)
-		
+
 		if ray == {}:
 			return  { "hits" : hits, "targets": ray_targets }
-		
+
 		print(ray)
-		
+
 		# Add cube
 		var cube_obj = MeshInstance3D.new()
-		
+
 		var mesh = BoxMesh.new()
 		cube_obj.mesh = mesh
 		mesh.size = Vector3.ONE * 0.1
 		get_tree().root.add_child(cube_obj)
 		cube_obj.global_position = ray.position
-		
+
 		if ray.collider is Node3D:
 			hits.append(ray)
 			ray_params.from = ray.position
@@ -92,7 +92,7 @@ func cast_ray(from : Vector3, to : Vector3):
 			ray_params.exclude = exclude
 		else:
 			return  { "hits" : hits, "targets": ray_targets }
-			
+
 		#break
 
 
