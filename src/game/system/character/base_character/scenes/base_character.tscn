@@ -118,13 +118,13 @@ character_movement_component = NodePath("../MovementCharacterComponent")
 [node name="DamagableCharacterComponent" type="Node3D" parent="."]
 script = ExtResource("5_g7ms4")
 
-[node name="Area3D" type="Area3D" parent="DamagableCharacterComponent"]
+[node name="HitBox" type="StaticBody3D" parent="DamagableCharacterComponent"]
 collision_layer = 4
 collision_mask = 0
-monitoring = false
+input_ray_pickable = false
 script = ExtResource("9_0f1yi")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagableCharacterComponent/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamagableCharacterComponent/HitBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916, 0)
 shape = SubResource("CapsuleShape3D_qfavl")
 
