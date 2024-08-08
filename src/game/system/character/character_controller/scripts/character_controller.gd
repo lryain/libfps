@@ -22,7 +22,6 @@ class_name CharacterController
 @export var max_pitch: float = 89
 @export var min_pitch: float = -89
 
-
 var multiplayer_character_component: MultiplayerCharacterComponent
 
 const ACTIONS : Array[StringName] = [
@@ -38,6 +37,7 @@ const ACTIONS : Array[StringName] = [
 	&"crouch",
 	&"hold_crouch",
 	&"run",
+	&"weapon_trigger_primary",
 	&"change_camera",
 ]
 

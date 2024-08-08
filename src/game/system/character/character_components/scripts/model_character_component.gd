@@ -50,7 +50,6 @@ func aim_seek_request(value) -> void:
 		#locomotion_travel_to.rpc_id(- int(str(character.name)), state)
 
 
-
 func _init() -> void:
 	await ready
 

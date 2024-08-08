@@ -31,6 +31,14 @@ const ACTIONS : Array[StringName] = [
 	&"look_down",
 	&"look_left",
 	&"look_right",
+	&"weapon_trigger_primary",
+	#&"weapon_trigger_secondary",
+	#&"weapon_reload",
+	#&"weapon_select_previous"
+	#&"weapon_select_primary",
+	#&"weapon_select_secondary",
+	#&"weapon_select_tertiary",
+
 	#&"change_camera",
 ]
 
