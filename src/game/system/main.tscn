@@ -11,6 +11,12 @@ map_scene_path = "res://data/game/maps/city.tscn"
 
 [node name="Main" type="Node"]
 
+[node name="Server" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_e16pd")
+game_config = SubResource("Resource_0lbuy")
+spatial_origin_position = Vector3(2048, 2048, 2048)
+
 [node name="Menu" parent="." node_paths=PackedStringArray("client", "server") instance=ExtResource("1_nl5cs")]
 unique_name_in_owner = true
 client = NodePath("../Client")
@@ -19,9 +25,3 @@ server = NodePath("../Server")
 [node name="Client" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("4_vktoc")
-
-[node name="Server" type="Node" parent="."]
-unique_name_in_owner = true
-script = ExtResource("2_e16pd")
-game_config = SubResource("Resource_0lbuy")
-spatial_origin_position = Vector3(2048, 0, 0)

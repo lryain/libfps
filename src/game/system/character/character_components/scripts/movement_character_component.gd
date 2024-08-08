@@ -257,7 +257,7 @@ func enter_state(last_state: StringName) -> void:
 			character.velocity += impulse
 			slide_impulse_ready = false
 
-			await  get_tree().create_timer(sliding_impulse_cooldown, false, false, false).timeout
+			await get_tree().create_timer(sliding_impulse_cooldown, false, false, false).timeout
 
 			slide_impulse_ready = true
 		_:

@@ -14,7 +14,7 @@ var map : Node3D
 
 
 func _ready() -> void:
-	Logger.set_multiplayer(multiplayer)
+	Logger.set_multiplayer(multiplayer) # tell the Logger singleton what network peer this game state is bound to for better log readability
 	%LoadingScreen.show()
 
 	# only the server is allowed so spawn or despawn characters
@@ -22,6 +22,9 @@ func _ready() -> void:
 	%CharacterSpawner.spawn_function = _spawn_function
 	%Characters.set_multiplayer_authority(1)
 	%Characters.position = spatial_origin_position
+
+	if is_server: # no need to render characters if we're a server
+		%Characters.hide()
 
 	%CharacterSpawner.add_spawnable_scene("res://system/character/base_character/scenes/base_character.tscn")
 	#if is_server:
@@ -44,6 +47,10 @@ func load_map():
 	add_child(map_instance)
 	map_instance.global_position = spatial_origin_position
 	map = map_instance
+
+	if is_server: # no need to render the map if we're running a server
+		map.hide()
+
 	time_msec = Time.get_ticks_msec() - time_msec
 	Logger.log(["Map loaded and spawned in", time_msec, "msec"], Logger.MessageType.SUCCESS)
 	await get_tree().create_timer(REFLECTION_PROBE_RENDERING_TIMEOUT).timeout

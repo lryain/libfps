@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bjr3dtee28hyv"]
+[gd_scene load_steps=5 format=3 uid="uid://bu0iy1ltjsqd2"]
 
 [ext_resource type="Script" path="res://system/dedicated.gd" id="1_1nede"]
 [ext_resource type="PackedScene" uid="uid://mrvlpxyv4t4i" path="res://system/networking/server/server.tscn" id="2_e2swj"]

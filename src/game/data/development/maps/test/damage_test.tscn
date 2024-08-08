@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cfmlhgh2vqpmq"]
+[gd_scene load_steps=10 format=3 uid="uid://b3bk4yl8hy11l"]
 
 [ext_resource type="PackedScene" uid="uid://fqgl5ifq4wpx" path="res://data/game/weapons/assault_rifle/assault_rifle.tscn" id="1_h2vp5"]
 [ext_resource type="PackedScene" uid="uid://16untlcgak5j" path="res://data/development/props/damagable_cube.tscn" id="2_k4qgx"]
@@ -24,6 +24,7 @@ length = 0.001
 
 [sub_resource type="Animation" id="Animation_308g7"]
 resource_name = "shoot"
+loop_mode = 1
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -58,7 +59,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.550002, 4.3064, -18.9285)
 shape = SubResource("BoxShape3D_0de4v")
 
 [node name="Box" parent="." instance=ExtResource("2_k4qgx")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2.2755, 3.28677)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_2kelv")

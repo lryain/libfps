@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=24 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://system/character/character_component/scripts/character_component_connector.gd" id="9_fwi4e"]
 [ext_resource type="Script" path="res://system/character/character_components/scripts/weapons_character_component.gd" id="9_orpfo"]
 [ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/resources/fonts/light_narrow.tres" id="11_6f5ns"]
+[ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="16_m6xx4"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2uuju"]
 top_radius = 0.0
@@ -211,6 +212,8 @@ no_depth_test = true
 text = "player name"
 font = ExtResource("11_6f5ns")
 font_size = 64
+
+[node name="HUD" parent="." instance=ExtResource("16_m6xx4")]
 
 [editable path="ModelCharacterComponent"]
 [editable path="ModelCharacterComponent/Bot01"]
