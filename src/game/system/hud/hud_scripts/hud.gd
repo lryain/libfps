@@ -1,1 +1,3 @@
-extends Node
+class_name HUD
+extends CanvasLayer
+

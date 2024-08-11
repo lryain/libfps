@@ -49,7 +49,7 @@ radius = 0.3
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent")]
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent"), NodePath("../HUDCharacterComponent/HUD")]
 
 [node name="CharacterHead" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
@@ -177,7 +177,13 @@ text = "player name"
 font = ExtResource("11_6f5ns")
 font_size = 64
 
-[node name="HUD" parent="." instance=ExtResource("16_m6xx4")]
+[node name="HUDCharacterComponent" type="Node" parent="."]
+script = ExtResource("16_1u7d5")
+
+[node name="HUD" parent="HUDCharacterComponent" instance=ExtResource("16_m6xx4")]
+
+[node name="CharacterComponentConnector" type="Node" parent="HUDCharacterComponent"]
+script = ExtResource("9_fwi4e")
 
 [editable path="ModelCharacterComponent"]
 [editable path="ModelCharacterComponent/Bot01"]

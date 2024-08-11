@@ -1,0 +1,3 @@
+extends CharacterComponent
+class_name HUDCharacterComponent
+

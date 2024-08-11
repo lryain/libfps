@@ -1,7 +1,7 @@
 extends Node3D
 class_name Weapon
 
-const MAX_RAYCAST_ITERATIONS = 16
+const MAX_RAYCAST_ITERATIONS = 4
 
 var character : Character
 
@@ -12,7 +12,7 @@ var hit_detection_exclude: Array[PhysicsBody3D]
 @export var base_damage: int = 15
 @export var rounds_per_minute: int = 400
 @export var magazine_size: int = 30
-@export var reload_time_seconds: int = 3
+@export var reload_time_seconds: float = 2.0
 @export var bullet_random_spread_degrees: float = 0.1
 #@export_category("Recoil")
 @export var recoil_amount: float = 1

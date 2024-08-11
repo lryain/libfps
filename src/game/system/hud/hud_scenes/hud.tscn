@@ -162,7 +162,7 @@ horizontal_alignment = 1
 
 [node name="TargetLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -178,7 +178,7 @@ horizontal_alignment = 1
 
 [node name="ObjectiveLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -194,7 +194,7 @@ horizontal_alignment = 1
 
 [node name="KillLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -210,7 +210,7 @@ horizontal_alignment = 1
 
 [node name="VictimLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -226,7 +226,7 @@ horizontal_alignment = 1
 
 [node name="DeathLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
@@ -242,7 +242,7 @@ horizontal_alignment = 1
 
 [node name="DeathCauseLabel" type="Label" parent="."]
 modulate = Color(1, 1, 1, 0.25098)
-anchors_preset = -1
+anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
