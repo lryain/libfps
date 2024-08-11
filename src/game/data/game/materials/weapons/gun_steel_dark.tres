@@ -5,6 +5,6 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_j82tg")
-shader_parameter/base_color = Vector4(0.02, 0.02, 0.024, 1)
+shader_parameter/base_color = Color(0.1728, 0.17544, 0.18, 1)
 shader_parameter/metallic = 1.0
 shader_parameter/roughness = 0.59

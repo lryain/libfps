@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btvvwosnhqg4i"
-path.bptc="res://.godot/imported/dev_textures_albedo.png-8609efee279d809c7b7d31330553ca52.bptc.ctex"
+path.bptc="res://.godot/imported/dev_textures_albedo.png-12f34877e75ea49c8939fb7f37889814.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://data/development/textures/environment/dev_textures_albedo.png"
-dest_files=["res://.godot/imported/dev_textures_albedo.png-8609efee279d809c7b7d31330553ca52.bptc.ctex"]
+source_file="res://data/game/textures/environment/dev_textures_albedo.png"
+dest_files=["res://.godot/imported/dev_textures_albedo.png-12f34877e75ea49c8939fb7f37889814.bptc.ctex"]
 
 [params]
 

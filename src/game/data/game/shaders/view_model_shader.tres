@@ -8,11 +8,11 @@ uniform vec4 base_color: source_color = vec4(1.0);
 uniform float metallic: hint_range(0,1) = 0;
 uniform float roughness: hint_range(0,1) = 0.5;
 
-uniform float fov : hint_range(20, 120) = 75;
+//uniform float fov : hint_range(20, 120) = 75;
 
 void vertex() {
 	// change viewmodel FOV
-	PROJECTION_MATRIX[0][0] = (1.0 / tan(fov * 0.5 * PI / 180.0)) / (VIEWPORT_SIZE.x / VIEWPORT_SIZE.y);
+	//PROJECTION_MATRIX[0][0] = (1.0 / tan(fov * 0.5 * PI / 180.0)) / (VIEWPORT_SIZE.x / VIEWPORT_SIZE.y);
 }
 
 void fragment() {

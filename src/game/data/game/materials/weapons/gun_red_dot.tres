@@ -5,6 +5,6 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_jiv5h")
-shader_parameter/base_color = Vector4(1, 1, 1, 0.045)
+shader_parameter/base_color = Color(1, 0, 0, 0.294118)
 shader_parameter/metallic = 1.0
 shader_parameter/roughness = 0.05

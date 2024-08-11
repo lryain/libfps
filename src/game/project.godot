@@ -52,6 +52,7 @@ theme/lcd_subpixel_layout=0
 [importer_defaults]
 
 scene={
+"import_script/path": "res://system/import/scene_import_postprocess.gd",
 "meshes/light_baking": 2
 }
 
