@@ -28,7 +28,7 @@ animation/import=true
 animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
-import_script/path=""
+import_script/path="res://system/import/scene_import_postprocess.gd"
 _subresources={
 "materials": {
 "gun_black": {
@@ -38,10 +38,6 @@ _subresources={
 "gun_grey": {
 "use_external/enabled": true,
 "use_external/path": "res://data/game/materials/weapons/gun_grey.tres"
-},
-"gun_metal_2": {
-"use_external/enabled": true,
-"use_external/path": "res://data/game/materials/weapons/gun_metal_2.tres"
 },
 "gun_red_dot": {
 "use_external/enabled": true,
@@ -54,50 +50,6 @@ _subresources={
 "gun_steel_dark": {
 "use_external/enabled": true,
 "use_external/path": "res://data/game/materials/weapons/gun_steel_dark.tres"
-}
-},
-"nodes": {
-"PATH:AssaultRifle/Chassis": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/AmmoDisplay": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Barrel": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/ChargingHandle": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/ChargingHandle/Cube_005": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/GasTube": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Handle": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Rail": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Rail/RedDot": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Rail/RedDot/RedDotScreen": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Stock": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/Trigger": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/Chassis/TriggerGuard": {
-"mesh_instance/layers": 2
-},
-"PATH:AssaultRifle/assault_rifle_magazine/Magazine": {
-"mesh_instance/layers": 2
 }
 }
 }

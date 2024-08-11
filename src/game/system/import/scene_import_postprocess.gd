@@ -81,10 +81,13 @@ func find_materials_in_path(path: String):
 
 func iterate(node):
 	if not is_instance_valid(node):
+		push_error("Node is invalid: ", node)
+		#var rich_error = "[color=ff0000][b]ERROR[/b][/color] [color=ff00ff]while importing MeshInstance [b]%s[/b] in scene %s: [/color][color=00ff00]\"[/color][b][color=ffffff]%s[/color][/b][color=00ff00]\" node is invalid!" % [node.name.strip_edges(), get_source_file(), res_name]
+		#print_rich(rich_error)
 		return
 	var mesh_instance = node as MeshInstance3D
 	if mesh_instance:
-		#print("Procesing %s" %[str(mesh_instance.name)])
+		print("Procesing %s" %[str(mesh_instance.name)])
 		var surface_count = mesh_instance.mesh.get_surface_count()
 		#print("Mesh has %d surfaces" % [surface_count])
 		for i in range(surface_count):
@@ -107,7 +110,7 @@ func iterate(node):
 				mesh_instance.mesh.surface_set_material(i, mat)
 
 	else:
-		#print("Node %s is not a MeshInstance" % [node.name])
+		print("Node %s is not a MeshInstance" % [node.name])
 		pass
 
 	for child in node.get_children():

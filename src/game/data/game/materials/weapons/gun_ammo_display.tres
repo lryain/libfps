@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://2skxkw0dvlad"]
+
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/viewmodel_shader.tres" id="1_wbf2b"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wbf2b")
+shader_parameter/base_color = Color(0.130445, 0.245954, 0.371094, 1)
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 0.092

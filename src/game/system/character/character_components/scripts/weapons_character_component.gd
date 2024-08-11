@@ -29,12 +29,25 @@ func _init() -> void:
 	hit_detection_exclude = await damagable_character_component.get_hitboxes()
 	assert(hit_detection_exclude.is_empty() == false, "hit detection is empty")
 
-	if weapons.is_empty():
-		return
+	assert(not weapons.is_empty(), "WeaponsCharacterComponent found Weapon list to be empty: " + var_to_str(weapons))
+	#if weapons.is_empty():
+		#return
 
 	for w in weapons:
 		w.character = character
 		w.hit_detection_exclude = hit_detection_exclude
+
+	#ensure the character is ready
+	if not character.is_node_ready():
+		await character.ready
+
+
+func _ready():
+	if is_instance_valid(multiplayer_character_component):
+		if multiplayer_character_component.role == multiplayer_character_component.MultiplayerRole.LOCAL:
+			%WeaponsRoot.scale.z = 0.5;
+		else:
+			%WeaponsRoot.scale.z = 1.0;
 
 
 func _unhandled_input(event: InputEvent) -> void:

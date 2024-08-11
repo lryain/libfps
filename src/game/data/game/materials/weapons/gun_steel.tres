@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b5kvbuocxa3km"]
 
-[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_h51fi"]
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/viewmodel_shader.tres" id="1_h51fi"]
 
 [resource]
 render_priority = 0

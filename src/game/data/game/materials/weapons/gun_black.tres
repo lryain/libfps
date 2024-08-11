@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://wsifigrhm735"]
 
-[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_lr30i"]
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/viewmodel_shader.tres" id="1_lr30i"]
 
 [resource]
 render_priority = 0
@@ -8,3 +8,4 @@ shader = ExtResource("1_lr30i")
 shader_parameter/base_color = Color(0.0507812, 0.0507812, 0.0507812, 1)
 shader_parameter/metallic = 0.05
 shader_parameter/roughness = 0.51
+shader_parameter/z_multiplier = 0.1
