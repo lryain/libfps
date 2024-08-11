@@ -18,7 +18,8 @@ ground_horizon_color = Color(0.207843, 0.258824, 0.368627, 1)
 sky_material = SubResource("ProceduralSkyMaterial_d8n8d")
 
 [sub_resource type="Environment" id="Environment_wop46"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
 sky = SubResource("Sky_aw38f")
 ambient_light_source = 3
 reflected_light_source = 2

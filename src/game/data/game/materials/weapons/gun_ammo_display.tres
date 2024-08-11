@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://boa4nggeiwep8"]
+
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_fgldu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fgldu")
+shader_parameter/base_color = Color(1, 0.312906, 0.238171, 1)
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.076
+shader_parameter/fov = 75.0

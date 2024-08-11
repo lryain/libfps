@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=24 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -15,7 +15,10 @@
 [ext_resource type="Script" path="res://system/character/character_component/scripts/character_component_connector.gd" id="9_fwi4e"]
 [ext_resource type="Script" path="res://system/character/character_components/scripts/weapons_character_component.gd" id="9_orpfo"]
 [ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/resources/fonts/light_narrow.tres" id="11_6f5ns"]
+[ext_resource type="Script" path="res://system/character/character_components/scripts/hud_character_component.gd" id="16_1u7d5"]
 [ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="16_m6xx4"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ghgd7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfavl"]
 radius = 0.317057
@@ -33,6 +36,13 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ki0wk"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_qkk4h"]
+viewport_path = NodePath("CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer/SubViewport")
+
 [node name="BaseCharacter" type="CharacterBody3D" node_paths=PackedStringArray("camera")]
 collision_layer = 3
 collision_mask = 3
@@ -49,7 +59,7 @@ radius = 0.3
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
 script = ExtResource("6_kesv3")
-implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent"), NodePath("../HUDCharacterComponent/HUD")]
+implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent"), NodePath("../HUDCharacterComponent")]
 
 [node name="CharacterHead" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
@@ -59,13 +69,58 @@ offset = 0.0
 [node name="CameraContainer" type="Node3D" parent="CharacterHead"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.296469, 0.0168309)
 
-[node name="AssaultRifle" parent="CharacterHead/CameraContainer" instance=ExtResource("4_vgofx")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.191822, -0.0325507, -0.300613)
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterHead/CameraContainer"]
+layer = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CharacterHead/CameraContainer/CanvasLayer"]
+light_mask = 0
+material = SubResource("CanvasItemMaterial_ghgd7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="SubViewport" type="SubViewport" parent="CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+mesh_lod_threshold = 436.0
+use_hdr_2d = true
+scaling_3d_mode = 0
+scaling_3d_scale = 1.0
+fsr_sharpness = 0.0
+vrs_mode = 1
+canvas_item_default_texture_filter = 0
+gui_snap_controls_to_pixels = false
+canvas_cull_mask = 4293918720
+size = Vector2i(683, 384)
+size_2d_override = Vector2i(640, 480)
+size_2d_override_stretch = true
+render_target_clear_mode = 1
+
+[node name="Node3D" type="Node3D" parent="CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.64714, 0.02473)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer/SubViewport/Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.095, -0.105)
+cull_mask = 11
+current = true
+fov = 71.8
+near = 0.041
+far = 0.58
+
+[node name="AssaultRifle" parent="CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer/SubViewport" instance=ExtResource("4_vgofx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.141787, 1.46131, -0.234016)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="CharacterHead/CameraContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.141787, -0.0422162, -0.250847)
+remote_path = NodePath("../CanvasLayer/SubViewportContainer/SubViewport/AssaultRifle")
 
 [node name="ThirdPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00103236, 0.432311, 2.09723)
-visible = false
 
 [node name="FirstPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
@@ -73,18 +128,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.143609, 0.00789914)
 
 [node name="Camera" type="Camera3D" parent="CharacterHead/CameraContainer/FirstPerson"]
 unique_name_in_owner = true
+cull_mask = 1048567
 fov = 95.0
 metadata/third_person = false
+
+[node name="RemoteTransform3D2" type="RemoteTransform3D" parent="CharacterHead/CameraContainer/FirstPerson/Camera"]
+remote_path = NodePath("../../../CanvasLayer/SubViewportContainer/SubViewport/Node3D")
 
 [node name="WeaponsCharacterComponent" type="Node3D" parent="." node_paths=PackedStringArray("weapons")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.196972, 1.27802, -0.290937)
 script = ExtResource("9_orpfo")
-weapons = [NodePath("../CharacterHead/CameraContainer/AssaultRifle")]
+weapons = [NodePath("../CharacterHead/CameraContainer/CanvasLayer/SubViewportContainer/SubViewport/AssaultRifle")]
 
 [node name="CharacterComponentConnector" type="Node" parent="WeaponsCharacterComponent"]
 script = ExtResource("9_fwi4e")
 
 [node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
+visible = false
 character_movement_component = NodePath("../MovementCharacterComponent")
 
 [node name="DamagableCharacterComponent" type="Node3D" parent="."]
@@ -136,37 +196,57 @@ cull_mask = 1
 [node name="ModelCharacterComponent" parent="." instance=ExtResource("9_40cnx")]
 
 [node name="Head" parent="ModelCharacterComponent/Bot01/Bot01" index="0"]
-transform = Transform3D(0.9999, 0.000159236, 0.0141629, -0.00212966, 0.990259, 0.139219, -0.0140028, -0.139235, 0.99016, -0.0100119, 1.75285, -0.0332971)
+transform = Transform3D(0.9999, 0.000159236, 0.0141629, -0.00212966, 0.990259, 0.139219, -0.0140027, -0.139235, 0.99016, -0.0100119, 1.75285, -0.0332971)
 
 [node name="RightHand" parent="ModelCharacterComponent/Bot01/Bot01" index="1"]
-transform = Transform3D(-0.831617, 0.475709, -0.286556, -0.0687284, 0.423867, 0.903113, 0.55108, 0.770739, -0.3198, -0.239115, 1.43457, 0.248679)
+transform = Transform3D(-0.831617, 0.475709, -0.286556, -0.0687281, 0.423867, 0.903113, 0.551081, 0.770738, -0.3198, -0.239115, 1.43457, 0.248679)
 
 [node name="LeftHand" parent="ModelCharacterComponent/Bot01/Bot01" index="2"]
-transform = Transform3D(0.176377, -0.693414, 0.698619, 0.938276, 0.332979, 0.0936153, -0.297539, 0.638986, 0.709343, -0.0080009, 1.40312, 0.519488)
+transform = Transform3D(0.176377, -0.693414, 0.698619, 0.938276, 0.332979, 0.0936153, -0.297539, 0.638986, 0.709343, -0.00800085, 1.40312, 0.519488)
 
 [node name="Skeleton3D" parent="ModelCharacterComponent/Bot01/Bot01" index="3"]
 bones/0/position = Vector3(-9.89737e-10, 0.967152, -0.0552)
 bones/0/rotation = Quaternion(0.124684, -0.132985, 0.0168662, 0.983099)
+bones/2/scale = Vector3(1, 1, 1)
 bones/3/rotation = Quaternion(-0.0126376, 1.192e-07, -1.50652e-09, 0.99992)
 bones/4/rotation = Quaternion(-0.0212594, 0.140634, 0.00999346, 0.989783)
 bones/5/rotation = Quaternion(-0.00960915, 1.2804e-07, 2.22479e-09, 0.999954)
 bones/6/rotation = Quaternion(-0.0103561, 4.28619e-17, -4.07007e-16, 0.999946)
 bones/7/rotation = Quaternion(-0.497826, -0.454255, -0.428508, 0.601834)
+bones/7/scale = Vector3(1, 1, 1)
 bones/8/rotation = Quaternion(-0.274025, 0.520488, -0.580124, 0.563434)
 bones/9/rotation = Quaternion(0.319028, -0.517923, -0.623881, 0.490663)
+bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.0316019, -0.0228432, 0.00127268, 0.999239)
 bones/11/rotation = Quaternion(-0.0429756, -0.00389134, -0.114312, 0.992507)
+bones/12/scale = Vector3(1, 1, 1)
 bones/14/rotation = Quaternion(-0.562648, 0.39189, 0.417004, 0.596621)
+bones/14/scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(-0.184319, -0.778966, 0.420444, 0.427159)
 bones/16/rotation = Quaternion(0.813451, 0.101352, 0.303746, 0.485554)
+bones/16/scale = Vector3(1, 1, 1)
 bones/17/rotation = Quaternion(0.192849, 0.0475221, 0.011716, 0.980007)
+bones/18/rotation = Quaternion(-0.0429756, 0.00389132, 0.114312, 0.992507)
 bones/19/rotation = Quaternion(0.28209, -0.00380144, 0.0861259, 0.955507)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/rotation = Quaternion(-0.0753675, -7.82306e-09, 0.0158437, 0.99703)
+bones/20/scale = Vector3(1, 1, 1)
+bones/21/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
+bones/22/rotation = Quaternion(-1.01016e-07, 0.686636, 0.727002, 5.18396e-08)
+bones/23/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
+bones/24/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
 bones/25/rotation = Quaternion(0.924573, 0.0327867, -0.222651, 0.307436)
+bones/25/scale = Vector3(1, 1, 1)
 bones/26/rotation = Quaternion(0.24466, 0.00655832, 0.00755252, 0.969557)
+bones/28/scale = Vector3(1, 1, 1)
+bones/29/scale = Vector3(1, 1, 1)
 bones/30/rotation = Quaternion(0.996026, -0.00552532, 0.0739583, 0.0493116)
+bones/30/scale = Vector3(1, 1, 1)
 bones/31/rotation = Quaternion(0.156029, 0.00776314, -0.00757009, 0.987693)
 bones/32/rotation = Quaternion(-0.571999, -0.00503182, -0.0118647, 0.820153)
 bones/33/rotation = Quaternion(0.0107451, 0.923955, -0.382351, -0.000484449)
+bones/33/scale = Vector3(1, 1, 1)
+bones/34/scale = Vector3(1, 1, 1)
 
 [node name="Label3D" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10486, 0)
@@ -177,10 +257,18 @@ text = "player name"
 font = ExtResource("11_6f5ns")
 font_size = 64
 
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_ki0wk")
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_qkk4h")
+
 [node name="HUDCharacterComponent" type="Node" parent="."]
 script = ExtResource("16_1u7d5")
 
 [node name="HUD" parent="HUDCharacterComponent" instance=ExtResource("16_m6xx4")]
+visible = false
 
 [node name="CharacterComponentConnector" type="Node" parent="HUDCharacterComponent"]
 script = ExtResource("9_fwi4e")
