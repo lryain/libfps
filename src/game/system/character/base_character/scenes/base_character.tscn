@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://lra00ytjib80"]
+[gd_scene load_steps=20 format=3 uid="uid://lra00ytjib80"]
 
 [ext_resource type="Script" path="res://system/character/base_character/scripts/base_character.gd" id="1_oxk08"]
 [ext_resource type="PackedScene" uid="uid://cicwjmll41cbw" path="res://system/character/character_components/scenes/character_debug_character_component.tscn" id="2_hhdja"]
@@ -17,23 +17,9 @@
 [ext_resource type="FontVariation" uid="uid://vu13274jw8ji" path="res://data/system/ui/resources/fonts/light_narrow.tres" id="11_6f5ns"]
 [ext_resource type="PackedScene" uid="uid://dmcbd8uvm7h76" path="res://system/hud/hud_scenes/hud.tscn" id="16_m6xx4"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_2uuju"]
-top_radius = 0.0
-bottom_radius = 0.4
-height = 0.5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vujk"]
-metallic = 1.0
-roughness = 0.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_1nrd0"]
-material = SubResource("StandardMaterial3D_8vujk")
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfavl"]
 radius = 0.317057
 height = 1.83298
-
-[sub_resource type="SphereMesh" id="SphereMesh_ovss0"]
 
 [sub_resource type="Gradient" id="Gradient_jy2a8"]
 offsets = PackedFloat32Array(0, 0.270661, 0.414256, 0.559917, 0.719008, 0.878099, 1)
@@ -54,7 +40,7 @@ wall_min_slide_angle = 0.0872665
 floor_max_angle = 0.802851
 floor_snap_length = 1.0
 script = ExtResource("1_oxk08")
-camera = NodePath("CharacterHead/CameraContainer/Camera")
+camera = NodePath("CharacterHead/CameraContainer/FirstPerson/Camera")
 snap_distance = 0.1
 release_speed = 5.0
 step_distance = 0.25
@@ -79,30 +65,16 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.191822, -0.0325507, -
 [node name="ThirdPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00103236, 0.432311, 2.09723)
+visible = false
 
 [node name="FirstPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
-
-[node name="Camera" type="Camera3D" parent="CharacterHead/CameraContainer"]
-unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.143609, 0.00789914)
+
+[node name="Camera" type="Camera3D" parent="CharacterHead/CameraContainer/FirstPerson"]
+unique_name_in_owner = true
 fov = 95.0
 metadata/third_person = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterHead/CameraContainer/Camera"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -0.250584)
-visible = false
-layers = 2
-gi_mode = 0
-mesh = SubResource("CylinderMesh_2uuju")
-skeleton = NodePath("../..")
-
-[node name="ChromeBall" type="MeshInstance3D" parent="CharacterHead/CameraContainer/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000377655, -0.201661, -2.07262)
-visible = false
-layers = 3
-mesh = SubResource("SphereMesh_1nrd0")
-skeleton = NodePath("../ReflectionProbes/ReflectionProbe")
 
 [node name="WeaponsCharacterComponent" type="Node3D" parent="." node_paths=PackedStringArray("weapons")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.196972, 1.27802, -0.290937)
@@ -113,7 +85,6 @@ weapons = [NodePath("../CharacterHead/CameraContainer/AssaultRifle")]
 script = ExtResource("9_fwi4e")
 
 [node name="CharacterDebugCharacterComponent" parent="." node_paths=PackedStringArray("character_movement_component") instance=ExtResource("2_hhdja")]
-visible = false
 character_movement_component = NodePath("../MovementCharacterComponent")
 
 [node name="DamagableCharacterComponent" type="Node3D" parent="."]
@@ -149,13 +120,6 @@ falling_friction_exp = 0.75
 [node name="CrouchCharacterComponent" parent="." instance=ExtResource("7_045xv")]
 
 [node name="MultiplayerCharacterComponent" parent="." instance=ExtResource("8_27gby")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.365003, 0, 0, 0, 0.365003, 0, 0, 0, 0.365003, 0, 0, 0)
-visible = false
-layers = 2
-gi_mode = 0
-mesh = SubResource("SphereMesh_ovss0")
 
 [node name="BlobShadow" type="Decal" parent="."]
 transform = Transform3D(-0.912616, 0, -7.97834e-08, 0, 0.912616, 0, 7.97834e-08, 0, -0.912616, 0, 0.055464, 0)
