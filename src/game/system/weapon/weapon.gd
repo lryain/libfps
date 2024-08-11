@@ -43,6 +43,11 @@ func shoot():
 	if can_shoot():
 		trigger = true
 		$Muzzle/MuzzleFlash.flash()
+		%ShellEmitter.emitting = true
+		var tween = create_tween()
+		tween.tween_property(%ShellEmitter, "emitting", false, 0).set_delay(0.05)
+		tween.play()
+
 	else:
 		reload()
 		return
