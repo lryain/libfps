@@ -2,7 +2,7 @@ extends CharacterComponent
 class_name AimLookCharacterComponent
 
 @export_group("Mouse settings")
-@export_range(0, 100) var mouse_sensitivity: float = 0.05
+@export_range(0, 100) var mouse_sensitivity: float = 0.075
 @export_group("Joypad settings")
 @export var joypad_sensitivity:float = 2
 
@@ -17,6 +17,8 @@ var transmit_remote_input : bool = false
 
 func _init():
 	await ready
+
+	joypad_sensitivity_curve.bake()
 
 	var interface = Interface.get_interface(character) as Interface
 
@@ -41,7 +43,6 @@ func _init():
 func _ready():
 	character = get_parent() # assuming we're a direct child of Character
 	await character.ready
-
 	var path: String = str(get_tree().current_scene.get_path()) + "/" + str(get_tree().current_scene.get_path_to(self))
 	assert(character.head, "AimLookCharacterComponent requires the Character to have a CharacterHead as a child of Character. " + " (Path: " + path + ")" )
 
@@ -60,17 +61,20 @@ func _unhandled_input(event)-> void:
 		if event is InputEventMouseButton:
 			if event.button_index == 1:
 				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+				get_viewport().set_input_as_handled()
 
 		return
 
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_cancel"):
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			get_viewport().set_input_as_handled()
 
 		return
 
 	if event is InputEventMouseMotion:
 		mouse_aim_look(event)
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta):
@@ -97,6 +101,7 @@ func mouse_aim_look(event: InputEventMouseMotion)-> void:
 	#character.clamp_pitch() # this is done automatically in the character controller now
 
 
+# WARNING this function sometimes causes ~20ms lag spikes
 func joypad_aim_look(delta)-> void:
 	var joypad_input:Vector2 = Input.get_vector(
 	"look_left",
@@ -105,7 +110,7 @@ func joypad_aim_look(delta)-> void:
 	"look_up"
 	)
 	var joypad_input_lenght:float = joypad_input.length()
-	var sensitivity_curve_multiplier:float = joypad_sensitivity_curve.sample(joypad_input_lenght)
+	var sensitivity_curve_multiplier:float = joypad_sensitivity_curve.sample_baked(joypad_input_lenght)
 	var motion:Vector2 = Vector2(joypad_input.x, joypad_input.y)
 
 	motion *= joypad_sensitivity
