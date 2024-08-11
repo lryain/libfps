@@ -1,10 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://c67vudtmxphrh"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b8lrfyi75y3bp"]
+
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_jiv5h"]
 
 [resource]
-resource_name = "gun_red_dot"
-transparency = 1
-cull_mode = 2
-albedo_color = Color(0.40625, 0.40625, 0.40625, 0.0431373)
-metallic = 0.93
-roughness = 0.0
-emission_enabled = true
+render_priority = 0
+shader = ExtResource("1_jiv5h")
+shader_parameter/base_color = Vector4(1, 1, 1, 0.045)
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.05

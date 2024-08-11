@@ -1,7 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://brsa5h5ts5vqc"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://wsifigrhm735"]
+
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_lr30i"]
 
 [resource]
-resource_name = "gun_black"
-cull_mode = 2
-albedo_color = Color(0, 0, 0, 1)
-roughness = 0.598901
+render_priority = 0
+shader = ExtResource("1_lr30i")
+shader_parameter/base_color = Vector4(0.01, 0.01, 0.01, 1)
+shader_parameter/metallic = 0.05
+shader_parameter/roughness = 0.51

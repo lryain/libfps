@@ -1,8 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cpxoapdux40j"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dvppo8vkhttb7"]
+
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/view_model_shader.tres" id="1_por5a"]
 
 [resource]
-resource_name = "gun_metal_2"
-cull_mode = 2
-albedo_color = Color(0.137434, 0.137434, 0.137434, 1)
-metallic = 1.0
-roughness = 0.598901
+render_priority = 0
+shader = ExtResource("1_por5a")
+shader_parameter/base_color = Vector4(0.1, 0.1, 0.1, 1)
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.53
