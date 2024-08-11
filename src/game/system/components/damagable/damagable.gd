@@ -5,7 +5,6 @@ extends StaticBody3D
 
 signal damaged(damage_hp: int)
 
-
 func damage(damage_hp: int):
-	print("Damage called on damagable", name)
+	print("Damage called on damagable", name, " hp: ", damage_hp)
 	damaged.emit(damage_hp)

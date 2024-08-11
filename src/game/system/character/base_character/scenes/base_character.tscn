@@ -35,6 +35,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [node name="BaseCharacter" type="CharacterBody3D" node_paths=PackedStringArray("camera")]
+process_priority = -2
 collision_layer = 3
 collision_mask = 3
 wall_min_slide_angle = 0.0872665
@@ -49,10 +50,12 @@ height = 1.8
 radius = 0.3
 
 [node name="Interface" type="Node" parent="." node_paths=PackedStringArray("implements")]
+process_priority = -2
 script = ExtResource("6_kesv3")
 implements = [NodePath("../AimLookCharacterComponent"), NodePath("../MovementCharacterComponent"), NodePath("../CrouchCharacterComponent"), NodePath("../MultiplayerCharacterComponent"), NodePath("../ModelCharacterComponent"), NodePath("../WeaponsCharacterComponent"), NodePath("../DamagableCharacterComponent"), NodePath("../HUDCharacterComponent/HUD")]
 
 [node name="CharacterHead" type="Node3D" parent="."]
+process_priority = -1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 script = ExtResource("5_jve6r")
 offset = 0.0
@@ -60,12 +63,15 @@ offset = 0.0
 [node name="CameraContainer" type="Node3D" parent="CharacterHead"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.296469, 0.0168309)
 
-[node name="WeaponRoot" type="Node3D" parent="CharacterHead/CameraContainer"]
+[node name="ViewWeaponRoot" type="Node3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0.115, 0, -0.147)
 
-[node name="AssaultRifle" parent="CharacterHead/CameraContainer/WeaponRoot" instance=ExtResource("4_vgofx")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.164083, 0.00297558, -0.300613)
+[node name="AssaultRifle" parent="CharacterHead/CameraContainer/ViewWeaponRoot" instance=ExtResource("4_vgofx")]
+
+[node name="WorldWeaponsRoot" type="Node3D" parent="CharacterHead/CameraContainer"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.145267, -0.254471)
 
 [node name="ThirdPerson" type="Marker3D" parent="CharacterHead/CameraContainer"]
 unique_name_in_owner = true
@@ -81,10 +87,12 @@ unique_name_in_owner = true
 fov = 95.0
 metadata/third_person = false
 
+[node name="MultiplayerCharacterComponent" parent="." instance=ExtResource("8_27gby")]
+
 [node name="WeaponsCharacterComponent" type="Node3D" parent="." node_paths=PackedStringArray("weapons")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.196972, 1.27802, -0.290937)
 script = ExtResource("9_orpfo")
-weapons = [NodePath("../CharacterHead/CameraContainer/WeaponRoot/AssaultRifle")]
+weapons = [NodePath("../CharacterHead/CameraContainer/ViewWeaponRoot/AssaultRifle")]
 
 [node name="CharacterComponentConnector" type="Node" parent="WeaponsCharacterComponent"]
 script = ExtResource("9_fwi4e")
@@ -123,8 +131,6 @@ falling_friction = 1.0
 falling_friction_exp = 0.75
 
 [node name="CrouchCharacterComponent" parent="." instance=ExtResource("7_045xv")]
-
-[node name="MultiplayerCharacterComponent" parent="." instance=ExtResource("8_27gby")]
 
 [node name="BlobShadow" type="Decal" parent="."]
 transform = Transform3D(-0.912616, 0, -7.97834e-08, 0, 0.912616, 0, 7.97834e-08, 0, -0.912616, 0, 0.055464, 0)

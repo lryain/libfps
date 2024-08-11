@@ -43,12 +43,27 @@ func _init() -> void:
 
 
 func _ready():
-	if is_instance_valid(multiplayer_character_component):
-		if multiplayer_character_component.role == multiplayer_character_component.MultiplayerRole.LOCAL:
-			%WeaponsRoot.scale.z = 0.5;
-		else:
-			%WeaponsRoot.scale.z = 1.0;
+	if not multiplayer.has_multiplayer_peer():
+		return
 
+	while not is_instance_valid(multiplayer_character_component):
+		await get_tree().process_frame
+
+	if not multiplayer_character_component.is_node_ready():
+		await multiplayer_character_component.ready
+
+	# Depending on whether this component works in first person perspective
+	# We need to apply a different transform to the weapons
+	for i in weapons:
+		if multiplayer_character_component.is_local_player:
+			%ViewWeaponRoot.add_child(i)
+		else:
+			%WorldWeaponRoot.add_child(i)
+
+		# reset weapon's transform so it does not interfere with the new inherited one
+		i.position = Vector3.ZERO
+		i.scale = Vector3.ONE
+		i.rotation_degrees = Vector3.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	#Logger.log(["Local Input Map:", InputMap.get_actions()])

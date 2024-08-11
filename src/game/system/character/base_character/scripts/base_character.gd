@@ -19,19 +19,22 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if is_instance_valid(multiplayer_character_component):
-		# ensure multiplayercomponent is ready
-		if not multiplayer_character_component.is_node_ready():
-			await multiplayer_character_component.ready
+	if not multiplayer.has_multiplayer_peer():
+		return
 
-#
+	while not is_instance_valid(multiplayer_character_component):
+		await get_tree().process_frame
+
+		# ensure multiplayercomponent is ready
+	if not multiplayer_character_component.is_node_ready():
+		await multiplayer_character_component.ready
+
 	var color = Color.from_ok_hsl(randf(), 0.96,0.6,1)
-	if multiplayer_character_component:
-		Logger.log("Setting color!")
-		Logger.log(["Base Character checks multiplayer_role: ", multiplayer_character_component.MultiplayerRole.keys()[multiplayer_character_component.multiplayer_role]])
-		if multiplayer_character_component.multiplayer_role == MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
-			#set_accent_color.rpc(color) # Random accent color
-			Logger.log("Sending request to change character model color")
+	Logger.log("Setting color!")
+	Logger.log(["Base Character checks multiplayer_role: ", multiplayer_character_component.MultiplayerRole.keys()[multiplayer_character_component.multiplayer_role]])
+	if multiplayer_character_component.multiplayer_role == MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
+		#set_accent_color.rpc(color) # Random accent color
+		Logger.log("Sending request to change character model color")
 #
 	#set_accent_color(color)
 

@@ -9,13 +9,20 @@ enum MultiplayerRole {
 	SERVER, ## takes in player's local control and state, processes it and distributes to otehr peers
 	}
 
-var multiplayer_role : MultiplayerRole#:
-	#get: print_debug("multiplayer_role was read!"); return multiplayer_role;
+signal multiplayer_role_changed(role: MultiplayerRole)
 
+var multiplayer_role : MultiplayerRole:
+	set(value):
+		multiplayer_role = value
+		multiplayer_role_changed.emit(value)
+		is_local_player = value == MultiplayerRole.LOCAL
+
+		request_ready()
 
 var player_id : int :
 	get: return int(str(character.name))
 
+var is_local_player : bool = false
 
 ## Actions that are tracked and replicated by the multiplayer component
 const ACTIONS : Array[StringName] = [
