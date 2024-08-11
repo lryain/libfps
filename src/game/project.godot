@@ -20,6 +20,12 @@ config/icon="res://icon.svg"
 Panku="*res://addons/panku_console/console.tscn"
 Logger="*res://system/logger.gd"
 
+[debug]
+
+multirun/number_of_windows=3
+multirun/add_custom_args=true
+multirun/window_args=["--dedicated --max_fps 30 --window_pos 2560x1", "--join localhost --max_fps 30 --window_pos 1x120", "--join localhost --max_fps 30 --window_pos 1370x120"]
+
 [display]
 
 window/size/viewport_width=1366
@@ -30,7 +36,7 @@ window/vsync/vsync_mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/liblast_tools/plugin.cfg", "res://addons/panku_console/plugin.cfg")
+enabled=PackedStringArray("res://addons/liblast_tools/plugin.cfg", "res://addons/multirun/plugin.cfg", "res://addons/panku_console/plugin.cfg")
 
 [file_customization]
 

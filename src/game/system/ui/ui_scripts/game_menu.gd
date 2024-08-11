@@ -14,6 +14,28 @@ func _ready() -> void:
 		username = "Player"
 	%PlayerName.text = username
 
+	var args : PackedStringArray = []
+	args = OS.get_cmdline_args()
+
+	print("Found commandline arguments: ",args)
+
+	if args.has("--join"):
+		hide()
+		var i = args.find("--join")
+		var address: String = args[i + 1]
+		Logger.log("Found --join commandline argument. Joining server %s..." % [address], Logger.MessageType.INFO)
+		client.address = address
+		client.client_name = username
+		client.connect_to_server()
+		DisplayServer.window_set_title("CLIENT")
+
+	#if args.has("--screen"):
+		#var i = args.find("--screen")
+#
+		#var screen_id: int = args[i + 1] as int
+		#if screen_id:
+			#Logger.log(["Found --screen commandline argument. Setting window's active screen to %s..." % [screen_id]], Logger.MessageType.INFO)
+			#DisplayServer.window_set_current_screen(screen_id)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
