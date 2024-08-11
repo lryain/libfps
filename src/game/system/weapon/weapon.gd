@@ -122,14 +122,15 @@ func cast_ray(from : Vector3, to : Vector3):
 			return  { "hits" : hits, "targets": ray_targets }
 
 
-		# Add cube
-		var cube_obj = MeshInstance3D.new()
+		# Spawn impact effect
+		var impact_scene = preload("res://data/game/vfx/bullet_impact.tscn").instantiate()
 
-		var mesh = BoxMesh.new()
-		cube_obj.mesh = mesh
-		mesh.size = Vector3.ONE * 0.1
-		get_tree().root.add_child(cube_obj)
-		cube_obj.global_position = ray.position
+		get_tree().root.add_child(impact_scene)
+		impact_scene.global_position = ray.position
+		if is_equal_approx(ray.normal.dot(Vector3.UP), 1):
+			impact_scene.look_at(ray.position + ray.normal, Vector3.FORWARD)
+		else:
+			impact_scene.look_at(ray.position + ray.normal, Vector3.UP)
 
 		if ray.collider is Node3D:
 			hits.append(ray)
