@@ -8,4 +8,3 @@ shader = ExtResource("1_lr30i")
 shader_parameter/base_color = Color(0.0507812, 0.0507812, 0.0507812, 1)
 shader_parameter/metallic = 0.05
 shader_parameter/roughness = 0.51
-shader_parameter/z_multiplier = 0.1

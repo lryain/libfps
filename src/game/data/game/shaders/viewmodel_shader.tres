@@ -2,8 +2,7 @@
 
 [resource]
 code = "shader_type spatial;
-render_mode cull_back, specular_schlick_ggx, blend_mix, alpha_to_coverage, depth_prepass_alpha;
-
+render_mode cull_back, specular_schlick_ggx, blend_mix, depth_prepass_alpha, alpha_to_coverage_and_one;
 uniform vec4 base_color: source_color = vec4(1.0);
 uniform float metallic: hint_range(0,1) = 0;
 uniform float roughness: hint_range(0,1) = 0.5;
@@ -27,6 +26,9 @@ void fragment() {
 	}
 	METALLIC = metallic;
 	ROUGHNESS = roughness;
+
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	ALPHA_HASH_SCALE = 1.0;
 
 	// forces the model to be rendered last
 	if (viewmodel == true) {

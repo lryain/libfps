@@ -1,7 +1,10 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bexmeimo61pl4"]
 
-[ext_resource type="Shader" uid="uid://duh6mwrvphurl" path="res://system/import/missing_material_shader.tres" id="1_ow6hl"]
+[ext_resource type="Shader" uid="uid://cflwwj5neibbi" path="res://data/game/shaders/viewmodel_shader.tres" id="1_jh2li"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_ow6hl")
+shader = ExtResource("1_jh2li")
+shader_parameter/base_color = Color(0.0507812, 0.0507812, 0.0507812, 1)
+shader_parameter/metallic = 0.05
+shader_parameter/roughness = 0.51
