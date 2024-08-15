@@ -66,6 +66,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.04825e-06, 0.000120983, -1.
 script = ExtResource("2_gb1ln")
 
 [node name="RecoilPattern" parent="." index="1"]
+visible = false
 polygon = PackedVector2Array(0, -177, 17, -207, -10, -215, -27, -296, -24, -398, 10, -482, 61, -522, 131, -555, 150, -587, 123, -601, -3, -601, -135, -585, -165, -566, -79, -565, 44, -579, 68, -606, 26, -629, 0, -583)
 metadata/_edit_lock_ = true
 
@@ -202,6 +203,7 @@ metadata/_edit_lock_ = true
 
 [node name="assault_rifle" parent="." index="5" instance=ExtResource("2_wpfej")]
 transform = Transform3D(-1.5, 0, -2.26494e-07, 0, 1.5, 0, 2.26494e-07, 0, -1.5, 0, 0, 0)
+metadata/_edit_lock_ = true
 
 [node name="AssaultRifle_LOD0" parent="assault_rifle/assault_rifle" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.96753e-05, 0.00150739, 0.0671909)
@@ -283,7 +285,7 @@ visibility_range_end_margin = 15.0
 [node name="SlideLOD0" parent="assault_rifle/assault_rifle/Slide" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.08236e-05, -0.016123, -0.0883252)
 layers = 2
-visibility_range_end = 1.5
+visibility_range_end = 2.0
 visibility_range_end_margin = 1.0
 visibility_range_fade_mode = 1
 surface_material_override/0 = ExtResource("6_o5b00")
@@ -296,5 +298,9 @@ visibility_range_end = 100.0
 visibility_range_end_margin = 25.0
 visibility_range_fade_mode = 1
 surface_material_override/0 = ExtResource("6_o5b00")
+
+[node name="AdsCamera" parent="." index="6"]
+visible = false
+metadata/_edit_lock_ = true
 
 [editable path="assault_rifle"]

@@ -68,14 +68,14 @@ func shoot():
 @rpc("call_local","any_peer","reliable")
 func set_trigger(pressed:bool):
 	if multiplayer.has_multiplayer_peer():
+
 		var rpc_pid = multiplayer.get_remote_sender_id()
-		#match rpc_pid:
-			#0:	Logger.log(["set_trigger: local call"])
-			#1:	Logger.log(["set_trigger: server's remote call"])
-			#_:	Logger.log(["set_trigger: illegal remote call from", rpc_pid])
+		match rpc_pid:
+			0:	Logger.log(["set_trigger: local call"])
+			1:	Logger.log(["set_trigger: server's remote call"])
+			_:	Logger.log(["set_trigger: illegal remote call from", rpc_pid])
 #
 		#Logger.log(["Are we authority?", is_multiplayer_authority()])
-
 
 	if pressed:
 		if full_auto:

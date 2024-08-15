@@ -24,7 +24,7 @@ Logger="*res://system/logger.gd"
 
 multirun/number_of_windows=3
 multirun/add_custom_args=true
-multirun/window_args=["--join localhost --max_fps 30 --window_pos 1x120", "--dedicated --max_fps 30 --window_pos 2560x1", "--join localhost --max_fps 30 --window_pos 1370x120"]
+multirun/window_args=["--join localhost --max_fps 30 --window_pos 1x120", "--dedicated --map test_01 --max_fps 30 --window_pos 2560x1", "--join localhost --max_fps 30 --window_pos 1370x120"]
 
 [display]
 

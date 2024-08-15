@@ -66,6 +66,27 @@ func _ready():
 		i.rotation_degrees = Vector3.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
+	match multiplayer_character_component.multiplayer_role:
+		MultiplayerCharacterComponent.MultiplayerRole.LOCAL:
+			pass
+		MultiplayerCharacterComponent.MultiplayerRole.REMOTE:
+			pass
+		MultiplayerCharacterComponent.MultiplayerRole.SERVER:
+			pass
+
+	if Input.is_action_just_pressed(&"weapon_trigger_primary"): # LOCAL action
+		weapons[0].set_trigger(event.is_pressed())
+		weapons[0].set_trigger.rpc_id(1, event.is_pressed())
+		#get_viewport().set_input_as_handled()
+	elif Input.is_action_just_released(&"weapon_trigger_primary"):
+		weapons[0].set_trigger.rpc_id(1, event.is_pressed())
+		weapons[0].set_trigger(event.is_pressed())
+		#get_viewport().set_input_as_handled()
+	else:
+		#Logger.log(["unhandled input event", event])
+		pass
+
+
 	#Logger.log(["Local Input Map:", InputMap.get_actions()])
 
 	#for i in InputMap.get_actions():
@@ -73,14 +94,4 @@ func _unhandled_input(event: InputEvent) -> void:
 			#Logger.log(["Action", i, "was just pressed"])
 	#print(character.get_action_name(&"weapon_trigger_primary"))
 
-	if Input.is_action_just_pressed(&"weapon_trigger_primary"): # LOCAL action
-		weapons[0].set_trigger.rpc_id(1, event.is_pressed())
-		weapons[0].set_trigger(event.is_pressed())
-		get_viewport().set_input_as_handled()
-	elif Input.is_action_just_released(&"weapon_trigger_primary"):
-		weapons[0].set_trigger.rpc_id(1, event.is_pressed())
-		weapons[0].set_trigger(event.is_pressed())
-		get_viewport().set_input_as_handled()
-	else:
-		#Logger.log(["unhandled input event", event])
-		pass
+
