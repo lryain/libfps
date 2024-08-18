@@ -11,5 +11,13 @@ config_version=5
 [application]
 
 config/name="Liblast Core Prototype"
+run/main_scene="res://ecs_prototype.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
+
+[file_customization]
+
+folder_colors={
+"res://data/": "green",
+"res://system/": "red"
+}
