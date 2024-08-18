@@ -16,7 +16,12 @@ To work with Liblast you will need a minimum set of tools:
 Downloading an archive of the source code will not work, because we're using Git LFS to store binary files
 
 ```bash
-git clone git@codeberg.org:Liblast/Liblast.git # download the project repository
+# The HTTPS URL will work for everyone
+git clone https://codeberg.org/Liblast/Liblast.git # download the project repository
+
+# Use the SSH URL only if you are a collaborator in the repository
+# git clone git@codeberg.org:Liblast/Liblast.git # download the project repository
+
 cd Liblast # enter the repository
 git lfs install # ensure Git LFS is set up in the repository
 git lfs pull # ensure Git LFS objects are ready
