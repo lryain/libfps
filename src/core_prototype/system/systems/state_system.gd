@@ -21,9 +21,9 @@ func _on_store_button_pressed() -> void:
 	await get_tree().physics_frame
 	world_state.tick = Engine.get_physics_frames()
 	for i in get_tree().get_nodes_in_group("state_component"):
-		world_state["entity_states"][i.get_path()] = i.get_state()
+		world_state["entity_states"][i.get_path()] = i.get_state_packed()
 	
-	print(world_state)
+	print("The world state is %d bytes in size." % [var_to_bytes(world_state).size()])
 
 
 func _on_restore_button_pressed() -> void:
@@ -33,5 +33,5 @@ func _on_restore_button_pressed() -> void:
 	while j > 0:
 		await get_tree().physics_frame
 		for i in world_state["entity_states"].keys():
-			get_tree().root.get_node(i).set_state(world_state["entity_states"][i])
+			get_tree().root.get_node(i).set_state_packed(world_state["entity_states"][i])
 		j -= 1

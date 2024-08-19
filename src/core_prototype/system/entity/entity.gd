@@ -25,6 +25,7 @@ func _init():
 }
 
 
+
 func get_state() -> Dictionary:
 	for i in state_definition.keys():
 		state[i] = parent.get(state_definition[i] as StringName)
@@ -37,6 +38,17 @@ func set_state(_state: Dictionary):
 	for i in state_definition.keys():
 		state[i] = _state[i]
 		parent[state_definition[i]] = _state[i]
+
+
+func get_state_packed() -> PackedByteArray:
+	var _state = get_state()
+	var buf: PackedByteArray = var_to_bytes(_state)
+	return buf
+
+
+func set_state_packed(buf: PackedByteArray):
+	var _state : Dictionary = bytes_to_var(buf)
+	set_state(_state)
 
 
 func _process_tick():
