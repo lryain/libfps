@@ -5,6 +5,7 @@ extends EntityComponent
 
 var parent_zone : Zone
 
+
 @export var active : bool = false:
 	set(value):
 		active = value
@@ -21,9 +22,8 @@ var parent_zone : Zone
 		else:
 			debug_indicator.dot_color = Color.RED
 
+
 @export var target_entities : Array[Node3D]
-
-
 func activate(_body):
 	if active:
 		return
@@ -36,12 +36,12 @@ func deactivate(_body):
 	if parent_zone.bodies_count == 0:
 		if active:
 			active = false
-	
+
 
 func _ready():
 	if not debug_indicator:
 		return
-	debug_indicator.global_position = get_parent().global_position
+	debug_indicator.global_position = get_parent().global_position + Vector3.DOWN * 1.0
 	debug_indicator.label_text = "Trigger"
 	
 	parent_zone = get_parent() as Zone

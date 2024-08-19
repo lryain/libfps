@@ -3,6 +3,7 @@ extends Geometry
 
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
+
 var move_progress : float = 0.0:
 	set(value):
 		move_progress = value
@@ -15,6 +16,9 @@ var start_position : Vector3
 var target_position : Vector3
 @export var target_offset : Vector3
 
+signal is_active
+signal start_reached # reached?
+signal target_reached
 
 @export var active : bool = false:
 	set(value):
@@ -47,5 +51,12 @@ func _physics_process(delta: float) -> void:
 		move_progress += delta / move_duration_seconds;
 	elif not active and move_progress > 0:
 		move_progress -= delta / move_duration_seconds;
-		
+	
+	if move_progress == 0:
+		start_reached.emit() 
+	
+	if move_progress == 1:
+		target_reached.emit()
+	
+	
 	move_progress = clampf(move_progress, 0, 1)

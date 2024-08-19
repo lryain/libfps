@@ -3,7 +3,7 @@ extends Area3D
 ## Zone designates part of the game world to keep track of bodies within and process components on them
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
-@export var affects_characters : bool = true
+@export var affects_characters_only : bool = true
 
 var bodies_count : int = 0:
 	set(value):
@@ -21,14 +21,14 @@ var bodies : Array[PhysicsBody3D]
 
 
 func _on_body_entered(body: PhysicsBody3D):
-	if affects_characters and body is not Character:
+	if affects_characters_only and body is not Character:
 		return
 	bodies.append(body)
 	bodies_count += 1
 
 
 func _on_body_exited(body: PhysicsBody3D):
-	if affects_characters and body is not Character:
+	if affects_characters_only and body is not Character:
 		return
 	if bodies.has(body):
 		bodies.erase(body)

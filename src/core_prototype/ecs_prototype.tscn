@@ -1,11 +1,16 @@
-[gd_scene load_steps=18 format=3 uid="uid://d28oushvladss"]
+[gd_scene load_steps=25 format=3 uid="uid://c06bvblelrmvr"]
 
+[ext_resource type="Script" path="res://system/systems/state_system.gd" id="1_6q306"]
 [ext_resource type="Script" path="res://system/entity/character/character.gd" id="1_v8cx3"]
 [ext_resource type="Script" path="res://system/entity/geometry/mover.gd" id="2_5mm11"]
 [ext_resource type="Script" path="res://system/entity/geometry/geometry.gd" id="2_cg1hg"]
 [ext_resource type="Script" path="res://system/effect/zone/zone.gd" id="2_lcjs0"]
+[ext_resource type="Script" path="res://system/entity/entity.gd" id="2_sywvh"]
 [ext_resource type="Script" path="res://system/components/trigger_component.gd" id="2_visgm"]
-[ext_resource type="PackedScene" path="res://system/helpers/debug_indicator.tscn" id="3_ivv46"]
+[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://system/helpers/debug_indicator.tscn" id="3_ivv46"]
+[ext_resource type="Script" path="res://system/components/sound_component.gd" id="6_hhbq0"]
+[ext_resource type="AudioStream" uid="uid://cp1fgyxpyekh2" path="res://audio/sfx/open_door.wav" id="7_mq5kf"]
+[ext_resource type="AudioStream" uid="uid://gnv3ae6nkegn" path="res://audio/sfx/close_door.wav" id="8_7huxq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ppuhv"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -36,6 +41,12 @@ size = Vector3(4, 2, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_hgaax"]
 size = Vector3(4, 2, 0.1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_7lsck"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vq1rg"]
+size = Vector3(0.5, 0.5, 0.5)
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_j7bfw"]
 points = PackedVector3Array(-8, -0.125, -8, -8, 0.125, -8, 8, -0.125, -8, -8, -0.125, 8, -8, 0.125, 8, 8, 0.125, -8, 8, -0.125, 8, 8, 0.125, 8)
 
@@ -51,7 +62,22 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_nf4cp")
 
-[node name="System" type="Node" parent="."]
+[node name="StateSystem" type="Node" parent="."]
+script = ExtResource("1_6q306")
+
+[node name="StoreButton" type="Button" parent="StateSystem"]
+offset_left = 32.0
+offset_top = 23.0
+offset_right = 149.0
+offset_bottom = 55.0
+text = "Store State"
+
+[node name="RestoreButton" type="Button" parent="StateSystem"]
+offset_left = 201.0
+offset_top = 23.0
+offset_right = 318.0
+offset_bottom = 55.0
+text = "Restore State"
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 3.09086e-08, 1.28027e-08, -3.31087e-08, 0.969248, 0.246086, -4.80286e-09, -0.246086, 0.969248, -0.085, 2.75372, 9.91002)
@@ -61,6 +87,8 @@ fov = 43.0
 
 [node name="Player1" type="CharacterBody3D" parent="Entities"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2949, 0)
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_v8cx3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/Player1"]
@@ -69,15 +97,27 @@ shape = SubResource("CapsuleShape3D_ge61t")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/Player1"]
 mesh = SubResource("CapsuleMesh_b4t07")
 
+[node name="StateComponent" type="Node" parent="Entities/Player1"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"velocity"
+}
+
 [node name="Zone1Entity" type="Area3D" parent="Entities"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.46625, 1.00465, 0.173504)
+collision_layer = 6
+collision_mask = 6
 script = ExtResource("2_lcjs0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/Zone1Entity"]
 shape = SubResource("BoxShape3D_aaty5")
 
 [node name="DoorTriggerZoneEntity" type="Area3D" parent="Entities"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98275, 0.613224, -0.000403404)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2253, 0.613224, -0.000403404)
+collision_layer = 6
+collision_mask = 6
 script = ExtResource("2_lcjs0")
 
 [node name="DebugIndicator" parent="Entities/DoorTriggerZoneEntity" instance=ExtResource("3_ivv46")]
@@ -89,9 +129,32 @@ shape = SubResource("BoxShape3D_aaty5")
 
 [node name="TriggerComponent" type="Node" parent="Entities/DoorTriggerZoneEntity" node_paths=PackedStringArray("target_entities")]
 script = ExtResource("2_visgm")
-target_entities = [NodePath("../../Door")]
+target_entities = [NodePath("../../Door2")]
 
 [node name="DebugIndicator" parent="Entities/DoorTriggerZoneEntity/TriggerComponent" instance=ExtResource("3_ivv46")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98275, 0.613224, -0.000403404)
+top_level = true
+label_text = "Zone"
+
+[node name="DoorTriggerZoneEntity2" type="Area3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98275, 0.613224, -0.000403404)
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("2_lcjs0")
+affects_characters_only = false
+
+[node name="DebugIndicator" parent="Entities/DoorTriggerZoneEntity2" instance=ExtResource("3_ivv46")]
+label_text = "Zone"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Entities/DoorTriggerZoneEntity2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_aaty5")
+
+[node name="TriggerComponent" type="Node" parent="Entities/DoorTriggerZoneEntity2" node_paths=PackedStringArray("target_entities")]
+script = ExtResource("2_visgm")
+target_entities = [NodePath("../../Door")]
+
+[node name="DebugIndicator" parent="Entities/DoorTriggerZoneEntity2/TriggerComponent" instance=ExtResource("3_ivv46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98275, 0.613224, -0.000403404)
 top_level = true
 label_text = "Zone"
@@ -115,6 +178,226 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 
 shape = SubResource("BoxShape3D_hgaax")
 
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Entities/Door"]
+volume_db = -16.0
+script = ExtResource("6_hhbq0")
+streams = Array[AudioStream]([ExtResource("7_mq5kf"), ExtResource("8_7huxq")])
+
+[node name="StateComponent" type="Node" parent="Entities/Door"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"actve": &"active",
+"mv_prgs": &"move_progress"
+}
+
+[node name="Door2" type="StaticBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.27562, 1, 0)
+script = ExtResource("2_5mm11")
+target_offset = Vector3(0, 2.5, 0)
+move_duration_seconds = 0.25
+
+[node name="DebugIndicator" parent="Entities/Door2" instance=ExtResource("3_ivv46")]
+label_text = "Door"
+
+[node name="Door" type="MeshInstance3D" parent="Entities/Door2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0v4o3")
+mesh = SubResource("BoxMesh_8edql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/Door2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_hgaax")
+
+[node name="ActivateSound" type="AudioStreamPlayer3D" parent="Entities/Door2"]
+volume_db = -16.0
+script = ExtResource("6_hhbq0")
+streams = Array[AudioStream]([ExtResource("7_mq5kf"), ExtResource("8_7huxq")])
+
+[node name="StateComponent" type="Node" parent="Entities/Door2"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"actve": &"active",
+"mv_prgs": &"move_progress"
+}
+
+[node name="RigidBody" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1508, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody2" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.44311, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody2"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody2"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody2"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody3" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0152824, 1.77419, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody3"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody3"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody3"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody4" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0677, 1.1508, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody4"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody4"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody4"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody5" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0677, 2.44311, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody5"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody5"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody5"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody6" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05242, 1.77419, 1.49538)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody6"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody6"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody6"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody7" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.996213, 1.17922, 1.50542)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody7"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody7"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody7"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody8" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.996213, 2.47153, 1.50542)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody8"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody8"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody8"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
+
+[node name="RigidBody9" type="RigidBody3D" parent="Entities"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0115, 1.80261, 1.50542)
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/RigidBody9"]
+mesh = SubResource("BoxMesh_7lsck")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Entities/RigidBody9"]
+shape = SubResource("BoxShape3D_vq1rg")
+
+[node name="StateComponent" type="Node" parent="Entities/RigidBody9"]
+script = ExtResource("2_sywvh")
+state_definition = {
+"avel": &"angular_velocity",
+"pos": &"position",
+"rot": &"rotation",
+"vel": &"linear_velocity"
+}
 
 [node name="GeometryFloor" type="StaticBody3D" parent="Entities"]
 script = ExtResource("2_cg1hg")
@@ -125,3 +408,6 @@ shape = SubResource("ConvexPolygonShape3D_j7bfw")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Entities/GeometryFloor"]
 material_override = SubResource("StandardMaterial3D_0v4o3")
 mesh = SubResource("BoxMesh_6c6gf")
+
+[connection signal="pressed" from="StateSystem/StoreButton" to="StateSystem" method="_on_store_button_pressed"]
+[connection signal="pressed" from="StateSystem/RestoreButton" to="StateSystem" method="_on_restore_button_pressed"]

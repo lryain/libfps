@@ -1,13 +1,20 @@
 class_name Entity
-extends Node3D
+extends Node
+
+@onready var parent : Node = get_parent()
 
 @export var is_static : bool = false
 @export var is_networked : bool = true
-#@export_category("Networking")
-#@export_range(0, ) var networking_priority : float
+@export_category("Networking")
+@export_range(0, 64) var networking_priority : int
+
 
 ## current state of the WorldObject
-var _state : Dictionary
+var state : Dictionary
+
+
+func _init():
+	add_to_group("state_component", true)
 
 
 ## State Definition describes what fields does the state dictionary contain, and maps node properties to them
@@ -18,15 +25,18 @@ var _state : Dictionary
 }
 
 
-func _get_state() -> Dictionary:
+func get_state() -> Dictionary:
 	for i in state_definition.keys():
-		_state[i] = get(state_definition[i] as StringName)
-	return _state
+		state[i] = parent.get(state_definition[i] as StringName)
+	return state
 
 
-func _set_state(state: Dictionary):
-	for i in state.keys():
-		_state[i] = state[i]
+func set_state(_state: Dictionary):
+	#await get_tree().physics_frame
+	print("Entity under %s recieved state update %s" % [parent.name, _state])
+	for i in state_definition.keys():
+		state[i] = _state[i]
+		parent[state_definition[i]] = _state[i]
 
 
 func _process_tick():
