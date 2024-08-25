@@ -8,18 +8,20 @@ const LF_VERSION = {
 	&"patch" : 0,
 }
 
-const LF_COMPONENT_PATHS : Dictionary = {
-	&"lfCommands" : "res://system/core/components/lf_commands.gd",
-	&"lfCVars" : "res://system/core/components/lf_cvars.gd",
-	&"lfLogger" : "res://system/core/components/lf_logger.gd",
-	&"lfGame" : "res://system/core/components/lf_game.gd",
-	&"lfServer" : "res://system/core/components/lf_server.gd",
-	&"lfClient" : "res://system/core/components/lf_client.gd",
-	&"lfResources" : "res://system/core/components/lf_resources.gd",
-	&"lfStats" : "res://system/core/components/lf_stats.gd",
-	&"lfStorage" : "res://system/core/components/lf_storage.gd",
-	&"lfUser" : "res://system/core/components/lf_user.gd",
-}
+@export var lf_components_path = "res://system/core/components/"
+
+@export var lf_component_paths : Array = [
+	"lf_commands.gd",
+	"lf_cvars.gd",
+	"lf_logger.gd",
+	"lf_game.gd",
+	"lf_server.gd",
+	"lf_client.gd",
+	"lf_resources.gd",
+	"lf_stats.gd",
+	"lf_storage.gd",
+	"lf_user.gd",
+]
 
 const LF_LOG_PREFIX: String = "[color=ffdd44]"
 const LF_LOG_ERROR_PREFIX: String = "[color=ff4444]"
@@ -35,7 +37,7 @@ static func lf_log(message):
 static func lf_log_error(message):
 	var stack = get_stack()
 	stack.remove_at(0) # remove this level
-	var stack_str : String
+	var stack_str : String = ""
 	for i in stack:
 		stack_str += "\n%d: %s:%d @ %s" % [stack.find(i), i.source, i.line, i.function]
 	print_rich(LF_LOG_ERROR_PREFIX, message, LF_LOG_ERROR_STACK_PREFIX, stack_str)
@@ -51,27 +53,31 @@ func _init() -> void:
 			]
 			
 	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
+	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 	
-	lf_log("framework v.%s" % [lf_ver])
-	if not game_ver.is_empty():
-		lf_log("game v.%s" % [game_ver])
+	lf_log("liblast framework v. %s" % [lf_ver])
+	
+	if game_name:
+		lf_log("%s" % [game_name])
+	if game_ver:
+		lf_log("v. %s" % [game_ver])
 	
 	lf_log("loading core components...")
 	
 	var errors : int = 0
 	
-	for i in LF_COMPONENT_PATHS.keys():
-		#lf_log(i)
-		var component = load(LF_COMPONENT_PATHS[i])
+	for i in lf_component_paths:
+		var component = load(lf_components_path.path_join(i)) as Script
 		if component:
-			lf_components[i] = component
+			var component_name = component.get_global_name()
 			lf_log("LOAD\t%s" % [i])
 			var node = Node.new()
 			node.set_script(component)
-			node.name = i
+			node.name = component_name
 			add_child(node)
+			lf_components[component_name] = node
 		else:
-			lf_log_error("FAILED to load %s component from path %s " % [i, LF_COMPONENT_PATHS[i]])
+			lf_log_error("FAILED to load component from path %s " % [[i]])
 			errors += 1
 	
 	assert(errors == 0, "%d errors occured while loading core framework components" % [errors])
