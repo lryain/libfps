@@ -83,3 +83,9 @@ func _init() -> void:
 		services[i].services = services
 	
 	assert(errors == 0, "%d errors occured while loading core framework components" % [errors])
+
+
+func _ready():
+	var menu = load("res://system/ui/main_menu.tscn").instantiate()
+	menu.services = services
+	add_child(menu)
