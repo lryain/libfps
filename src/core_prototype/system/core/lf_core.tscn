@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://chrqwkosd45rc"]
-
-[ext_resource type="Script" path="res://system/core/lf_core.gd" id="1_fkpty"]
-
-[node name="Core" type="Node"]
-script = ExtResource("1_fkpty")

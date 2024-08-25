@@ -1,5 +1,9 @@
-extends Node
+extends Node3D
 class_name Map
 
-@export var map_name : String
-@export var map_description : PackedStringArray
+@export var content_uuid : PackedByteArray
+@export var metadata : ContentMetadata
+
+#func _ready():
+	#metadata.map_hash = hash(self)
+  

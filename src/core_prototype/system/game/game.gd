@@ -1,6 +1,6 @@
 ## Handles map, game state, network
-class_name lfGame
-extends lfCoreComponent
+class_name Game
+
 
 enum MultiplayerRole {SINGLE, CLIENT, SERVER, DEDICATED_SERVER}
 

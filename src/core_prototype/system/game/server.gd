@@ -1,3 +1,3 @@
 ## Provides a generalized interface to the framework's core
-class_name lfServer
-extends lfCoreComponent
+class_name Server
+extends Node
