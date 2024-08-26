@@ -1,11 +1,12 @@
-extends Control
+extends CanvasLayer
 
 var services : Dictionary
 var game : Game
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	assert(services.size() > 1, "No core services available")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,4 +15,4 @@ func _process(delta: float) -> void:
 
 
 func _on_play_pressed() -> void:
-	game = services.Commands.host()
+	game = services.Commands.play("res://data/maps/test_map.tscn")

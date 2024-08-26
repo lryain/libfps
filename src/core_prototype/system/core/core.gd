@@ -11,6 +11,7 @@ const LF_VERSION = {
 
 @export var services_path = "res://system/core/services/"
 
+# or @export var service_paths : GDScript (use inspector)
 @export var service_paths : Array = [
 	"commands.gd",
 	"cvars.gd",
@@ -39,6 +40,14 @@ static func lf_log_error(message):
 	for i in stack:
 		stack_str += "\n%d: %s:%d @ %s" % [stack.find(i), i.source, i.line, i.function]
 	print_rich(LF_LOG_ERROR_PREFIX, message, LF_LOG_ERROR_STACK_PREFIX, stack_str)
+
+
+func spawn_main_menu():
+	var main_menu = load("res://system/ui/main_menu.tscn").instantiate()
+	main_menu.name = "MainMenu"
+	main_menu.services = services
+	add_child(main_menu)
+	
 
 
 func _init() -> void:
@@ -78,14 +87,12 @@ func _init() -> void:
 			lf_log_error("FAILED to load component from path %s " % [[i]])
 			errors += 1
 	
-	# pass reference to other components
+	assert(errors == 0, "%d errors occured while loading core framework components" % [errors])
+	
+	# pass service references to other services
 	for i in services.keys():
 		services[i].services = services
 	
-	assert(errors == 0, "%d errors occured while loading core framework components" % [errors])
-
-
-func _ready():
-	var menu = load("res://system/ui/main_menu.tscn").instantiate()
-	menu.services = services
-	add_child(menu)
+	spawn_main_menu()
+	
+	 #pass the core services to all direct children of the core
