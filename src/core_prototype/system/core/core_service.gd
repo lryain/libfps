@@ -7,9 +7,9 @@ var services : Dictionary
 #@onready var uuid := UUID.new()
 
 
-func _init():
-	# TODO Untie this from Core
-	Core.lf_log("[color=4488ff]INIT\t%s" % [self.get_script().get_global_name()])
+#func _init():
+	## TODO Untie this from Core
+	#Core.lf_log("[color=4488ff]INIT\t%s" % [self.get_script().get_global_name()])
 
 
 func _ready() -> void:

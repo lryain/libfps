@@ -14,5 +14,6 @@ func _process(delta: float) -> void:
 	pass
 
 
-func _on_play_pressed() -> void:
-	game = services.Commands.play("res://data/maps/test_map.tscn")
+func _on_game_index_pressed(index):
+	if index == 0:
+		game = services.Commands.play("res://data/maps/test_map.tscn")

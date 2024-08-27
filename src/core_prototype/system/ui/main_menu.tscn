@@ -13,27 +13,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="screen"]
+[node name="Panel" type="Panel" parent="screen"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="MenuBar" type="MenuBar" parent="screen/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 18.0
-offset_right = 16.0
-offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="screen/CenterContainer"]
-layout_mode = 2
+[node name="game" type="PopupMenu" parent="screen/Panel/MenuBar"]
+item_count = 2
+item_0/text = "play"
+item_1/text = "quit"
+item_1/id = 1
 
-[node name="start_local_game" type="Button" parent="screen/CenterContainer/VBoxContainer"]
-layout_mode = 2
-text = "Start local game"
+[node name="network" type="PopupMenu" parent="screen/Panel/MenuBar"]
+auto_translate_mode = 1
+item_count = 2
+item_0/text = "join server"
+item_1/text = "host server"
+item_1/id = 1
 
-[node name="host_game" type="Button" parent="screen/CenterContainer/VBoxContainer"]
-layout_mode = 2
-text = "Host local game"
+[node name="user" type="PopupMenu" parent="screen/Panel/MenuBar"]
+auto_translate_mode = 1
+item_count = 2
+item_0/text = "character"
+item_1/text = "crosshair"
+item_1/id = 1
 
-[connection signal="pressed" from="screen/CenterContainer/VBoxContainer/start_local_game" to="." method="_on_play_pressed"]
+[connection signal="index_pressed" from="screen/Panel/MenuBar/game" to="." method="_on_game_index_pressed"]

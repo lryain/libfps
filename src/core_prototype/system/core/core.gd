@@ -47,7 +47,6 @@ func spawn_main_menu():
 	main_menu.name = "MainMenu"
 	main_menu.services = services
 	add_child(main_menu)
-	
 
 
 func _init() -> void:
@@ -77,7 +76,7 @@ func _init() -> void:
 		var component = load(services_path.path_join(i)) as Script
 		if component:
 			var component_name = component.get_global_name()
-			lf_log("[color=44ffff]LOAD\t%s" % [i])
+			#lf_log("[color=44ffff]LOAD\t%s" % [i])
 			var node = Node.new()
 			node.set_script(component)
 			node.name = component_name
