@@ -1,0 +1,186 @@
+[gd_scene load_steps=23 format=3 uid="uid://inqcj5w1gnl8"]
+
+[ext_resource type="Script" path="res://system/map/map.gd" id="1_f8pe1"]
+[ext_resource type="Script" path="res://system/systems/map_metadata.gd" id="2_vgyxn"]
+[ext_resource type="Script" path="res://system/effect/zone/zone.gd" id="3_8y20b"]
+[ext_resource type="PackedScene" uid="uid://boik23bviyebv" path="res://system/entity/character/character.tscn" id="3_f5p3q"]
+[ext_resource type="PackedScene" uid="uid://chsig3c4t7pbk" path="res://system/helpers/debug_indicator.tscn" id="4_dq4jt"]
+[ext_resource type="Script" path="res://system/components/trigger_component.gd" id="5_6a0td"]
+[ext_resource type="Script" path="res://system/entity/geometry/mover.gd" id="6_0wii7"]
+[ext_resource type="Script" path="res://system/components/sound_component.gd" id="7_wshji"]
+[ext_resource type="AudioStream" uid="uid://cp1fgyxpyekh2" path="res://audio/sfx/open_door.wav" id="8_5r0oo"]
+[ext_resource type="AudioStream" uid="uid://gnv3ae6nkegn" path="res://audio/sfx/close_door.wav" id="9_n47og"]
+[ext_resource type="Script" path="res://system/entity/entity.gd" id="10_fb6is"]
+
+[sub_resource type="Resource" id="Resource_6jrby"]
+script = ExtResource("2_vgyxn")
+content_uuid = PackedByteArray()
+content_sha256 = PackedByteArray()
+authors = PackedStringArray()
+license = ""
+description = ""
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4uuk4"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_mj584"]
+sky_material = SubResource("ProceduralSkyMaterial_4uuk4")
+
+[sub_resource type="Environment" id="Environment_a3wmt"]
+background_mode = 2
+sky = SubResource("Sky_mj584")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aaty5"]
+size = Vector3(3, 3, 4.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0v4o3"]
+albedo_color = Color(0.370364, 0.370364, 0.370364, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8edql"]
+size = Vector3(4, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hgaax"]
+size = Vector3(4, 4, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2v62o"]
+transparency = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6c6gf"]
+size = Vector3(32, 0.25, 32)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mv2s6"]
+points = PackedVector3Array(-16, -0.125, -16, -16, 0.125, -16, 16, -0.125, -16, -16, -0.125, 16, -16, 0.125, 16, 16, 0.125, -16, 16, -0.125, 16, 16, 0.125, 16)
+
+[node name="Map" type="Node3D"]
+script = ExtResource("1_f8pe1")
+metadata = SubResource("Resource_6jrby")
+
+[node name="Character" parent="." instance=ExtResource("3_f5p3q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31036, 7.1402)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a3wmt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 8.75567, 6.76715, 7.46852)
+fov = 90.0
+
+[node name="DoorTriggerZoneEntity2" type="Area3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.24538, 0.613224, -0.737163)
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("3_8y20b")
+affects_characters_only = false
+
+[node name="DebugIndicator" parent="DoorTriggerZoneEntity2" instance=ExtResource("4_dq4jt")]
+label_text = "Zone"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="DoorTriggerZoneEntity2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_aaty5")
+
+[node name="TriggerComponent" type="Node" parent="DoorTriggerZoneEntity2" node_paths=PackedStringArray("target_entities")]
+script = ExtResource("5_6a0td")
+target_entities = [NodePath("../../Door"), NodePath("../../Door2")]
+
+[node name="DebugIndicator" parent="DoorTriggerZoneEntity2/TriggerComponent" instance=ExtResource("4_dq4jt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98275, 0.613224, -0.000403404)
+top_level = true
+label_text = "Zone"
+
+[node name="Door" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.24579, 2, -0.754413)
+script = ExtResource("6_0wii7")
+target_offset = Vector3(2, 0, 0)
+move_duration_seconds = 0.25
+
+[node name="DebugIndicator" parent="Door" instance=ExtResource("4_dq4jt")]
+label_text = "Door"
+
+[node name="Door" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0v4o3")
+mesh = SubResource("BoxMesh_8edql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_hgaax")
+
+[node name="ActivateSound" type="AudioStreamPlayer3D" parent="Door"]
+volume_db = -16.0
+script = ExtResource("7_wshji")
+streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
+
+[node name="StateComponent" type="Node" parent="Door"]
+script = ExtResource("10_fb6is")
+state_definition = {
+"actve": &"active",
+"mv_prgs": &"move_progress"
+}
+
+[node name="Door2" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.245788, 2, -0.754413)
+script = ExtResource("6_0wii7")
+target_offset = Vector3(-2, 0, 0)
+move_duration_seconds = 0.25
+
+[node name="DebugIndicator" parent="Door2" instance=ExtResource("4_dq4jt")]
+label_text = "Door"
+
+[node name="Door" type="MeshInstance3D" parent="Door2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_0v4o3")
+mesh = SubResource("BoxMesh_8edql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_hgaax")
+
+[node name="ActivateSound" type="AudioStreamPlayer3D" parent="Door2"]
+volume_db = -16.0
+script = ExtResource("7_wshji")
+streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
+
+[node name="StateComponent" type="Node" parent="Door2"]
+script = ExtResource("10_fb6is")
+state_definition = {
+"actve": &"active",
+"mv_prgs": &"move_progress"
+}
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.24579, 2.72959, -6.51746)
+size = Vector3(11.5522, 6, 15)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165161, -0.509697, 1.43051e-06)
+operation = 2
+size = Vector3(11, 5, 13)
+material = SubResource("StandardMaterial3D_2v62o")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.72388, -0.750685, -0.0122809)
+operation = 2
+size = Vector3(3, 4, 6)
+material = SubResource("StandardMaterial3D_2v62o")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.24579, 0, 2.24559)
+
+[node name="floor_mesh" type="MeshInstance3D" parent="StaticBody3D"]
+material_override = SubResource("StandardMaterial3D_0v4o3")
+mesh = SubResource("BoxMesh_6c6gf")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_mv2s6")
