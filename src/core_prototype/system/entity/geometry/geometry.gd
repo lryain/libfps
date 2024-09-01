@@ -1,2 +1,2 @@
 class_name Geometry
-extends StaticBody3D
+extends PhysicsBody3D

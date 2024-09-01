@@ -17,6 +17,28 @@ class Cvar:
 	##
 	pass
 
+static func run_command(input : String):
+	# Split the input string into command and arguments
+	var input_parts : Array = input.strip_edges().split(" ")
+	var command_name : String = input_parts[0]
+	var args : Array = input_parts.slice(1, input_parts.size())
+	
+	# Check if the command exists in the console_commands dictionary
+	if command_name in console_commands:
+		var command: Command = console_commands[command_name]
+		
+		# Check if the required number of arguments is met
+		if args.size() >= command.required:
+			# Execute the function with the arguments
+			command.function.callv(args)
+		else:
+			# Handle the case where not enough arguments were provided
+			print("Error: The command requires at least %d arguments." % command.required)
+	else:
+		# Handle the case where the command does not exist
+		print("Error: Command '%s' not recognized." % command_name)
+
+
 
 
 func add_base_commands():
@@ -33,12 +55,12 @@ func add_base_commands():
 	#add_command("commands", commands, 0)
 	#add_command("calc", calculate, 1)
 
+static var console_commands := {}
 
+func _ready():
+	add_base_commands()
 
-
-var console_commands := {}
-
-func add_command(command_name : String, function : Callable, arguments = [], required: int = 0, description : String = "") -> void:
+static func add_command(command_name : String, function : Callable, arguments = [], required: int = 0, description : String = "") -> void:
 	if arguments is int:
 		# Legacy call using an argument number
 		var param_array : PackedStringArray
@@ -53,13 +75,12 @@ func add_command(command_name : String, function : Callable, arguments = [], req
 			str_args.append(str(argument))
 		console_commands[command_name] = Command.new(function, str_args, required, description)
 
-
-func remove_command(command_name : String) -> void:
+static func remove_command(command_name : String) -> void:
 	console_commands.erase(command_name)
 
 
 func quit():
-	pass
+	get_tree().quit()
 
 func clear():
 	pass

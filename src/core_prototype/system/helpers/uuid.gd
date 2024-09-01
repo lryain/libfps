@@ -1,6 +1,6 @@
 ## Generates a 128-bit UUID based on current time, local machine unique ID, a random number and the program elapsed time
 class_name UUID
-extends RefCounted
+extends Resource
 
 var uuid : PackedByteArray
 

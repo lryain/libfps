@@ -16,6 +16,7 @@ collision_mask = 7
 mesh = SubResource("BoxMesh_7lsck")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+visible = false
 shape = SubResource("BoxShape3D_vq1rg")
 
 [node name="StateComponent" type="Node" parent="."]

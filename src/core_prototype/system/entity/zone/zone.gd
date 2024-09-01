@@ -13,6 +13,7 @@ var bodies_count : int = 0:
 			return
 		debug_indicator.label_text = "Zone bodies: %d" % [bodies_count]
 		if value > 0:
+			
 			debug_indicator.dot_color = Color.GREEN
 		else:
 			debug_indicator.dot_color = Color.RED

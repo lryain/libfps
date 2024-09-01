@@ -16,7 +16,7 @@ const LF_VERSION = {
 	"commands.gd",
 	"cvars.gd",
 	"logger.gd",
-	"resources.gd",
+	"pool.gd",
 	"stats.gd",
 	"storage.gd",
 	"user.gd",
@@ -28,7 +28,7 @@ const LF_LOG_ERROR_STACK_PREFIX: String = "[color=444444]"
 
 var services : Dictionary
 
-
+## TODO decouple log to Logger?
 static func lf_log(message):
 	print_rich(LF_LOG_PREFIX, message)
 
@@ -43,14 +43,14 @@ static func lf_log_error(message):
 
 
 func spawn_main_menu():
-	var main_menu = load("res://system/ui/main_menu.tscn").instantiate()
+	var main_menu = load("res://system/gui/gui.tscn").instantiate()
 	main_menu.name = "MainMenu"
 	main_menu.services = services
 	add_child(main_menu)
 
 
 func _init() -> void:
-	lf_log("[b]initializing Liblast Framework Core[/b]")
+	lf_log("[b]initializing...[/b]")
 	
 	var lf_ver : String = "%d.%d.%d" % [
 			LF_VERSION.major,
@@ -61,7 +61,7 @@ func _init() -> void:
 	var game_ver = ProjectSettings.get_setting_with_override("application/config/version")
 	var game_name = ProjectSettings.get_setting_with_override("application/config/name")
 	
-	lf_log("liblast framework v. %s" % [lf_ver])
+	lf_log("Liblast framework v. %s" % [lf_ver])
 	
 	if game_name:
 		lf_log("%s" % [game_name])

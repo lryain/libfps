@@ -17,6 +17,8 @@ var map : Map
 var game_state : Dictionary
 var players : Dictionary
 
+var characters_root : Node
+
 
 func load_and_spawn_map():
 	map = load(map_path).instantiate()
@@ -24,22 +26,37 @@ func load_and_spawn_map():
 	add_child(map)
 
 
+func spawn_character(owner_pid: int = 1) -> Character:
+	if not is_node_ready():
+		await ready
+	
+	var char = preload("res://system/entity/character/character.tscn").instantiate()
+	char.global_transform = map.get_spawn_transform()
+	char.services = services
+	
+	return char
+
+
 func _init(role: Role, params: Dictionary):
 	match role:
-		Role.SINGLE:
+		Role.SINGLE: # TODO spawns a private server and local character
 			multiplayer_peer = OfflineMultiplayerPeer.new()
 			map_path = params.map
 			load_and_spawn_map()
-		Role.CLIENT:
+		Role.CLIENT: # TODO spawns a local client and
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_client(params.address, params.port)
-		Role.SERVER:
+		Role.SERVER: # TODO spawns a public server and local character
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_server(params.port)
 			load_and_spawn_map()
-		Role.DEDICATED_SERVER:
+		Role.DEDICATED_SERVER: # TODO spawns a pulbic server only
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			load_and_spawn_map()
 		_:
 			assert(false, "Game created with unknown role")
 	
+	
+	var characters_root = Node.new()
+	characters_root.name = "Characters"
+	add_child(characters_root)
