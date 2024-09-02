@@ -2,13 +2,13 @@
 class_name DebugIndicator
 extends Node3D
 
+
 @export var label_text : String = "Debugindicator":
 	set(value):
 		#if value == label_text:
-			#return
+			#return`
 		label_text = value
 		$Label3D.text = label_text
-		
 		
 @export var dot_color : Color = Color.WHITE:
 	set(value):

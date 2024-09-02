@@ -39,18 +39,18 @@ func spawn_character(owner_pid: int = 1) -> Character:
 
 func _init(role: Role, params: Dictionary):
 	match role:
-		Role.SINGLE: # TODO spawns a private server and local character
+		Role.SINGLE:
 			multiplayer_peer = OfflineMultiplayerPeer.new()
 			map_path = params.map
 			load_and_spawn_map()
-		Role.CLIENT: # TODO spawns a local client and
+		Role.CLIENT:
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_client(params.address, params.port)
-		Role.SERVER: # TODO spawns a public server and local character
+		Role.SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			multiplayer_peer.create_server(params.port)
 			load_and_spawn_map()
-		Role.DEDICATED_SERVER: # TODO spawns a pulbic server only
+		Role.DEDICATED_SERVER:
 			multiplayer_peer = ENetMultiplayerPeer.new()
 			load_and_spawn_map()
 		_:

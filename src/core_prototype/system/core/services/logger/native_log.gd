@@ -1,5 +1,12 @@
+## TODO : copyright properly
+## based on panku native logger used under MIT
+## thank you panku console !
+## Copyright (c) 2022-present, Feo (k2kra) Wu 
+## https://github.com/Ark2000/PankuConsole/blob/master/addons/panku_console/modules/native_logger/godot_log_monitor.gd
+
+
 extends Node
-class_name Log
+class_name NativeLog
 #Monitor built-in logs
 
 signal error_msg_received(msg:String)

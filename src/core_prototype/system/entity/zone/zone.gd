@@ -1,6 +1,7 @@
+## Zone designates part of the game world to keep track of bodies within and process components on them
+## Zone is an area in which Sensor can measure things.
 class_name Zone
 extends Area3D
-## Zone designates part of the game world to keep track of bodies within and process components on them
 @onready var debug_indicator : DebugIndicator = get_node_or_null("DebugIndicator")
 
 @export var affects_characters_only : bool = true
