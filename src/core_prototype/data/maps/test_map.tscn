@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://inqcj5w1gnl8"]
+[gd_scene load_steps=32 format=3 uid="uid://inqcj5w1gnl8"]
 
 [ext_resource type="Script" path="res://system/map/map.gd" id="1_f8pe1"]
 [ext_resource type="Script" path="res://system/systems/map_metadata.gd" id="2_vgyxn"]
@@ -9,8 +9,6 @@
 [ext_resource type="Script" path="res://system/components/trigger_component.gd" id="5_6a0td"]
 [ext_resource type="Script" path="res://system/entity/geometry/mover.gd" id="6_0wii7"]
 [ext_resource type="Script" path="res://system/components/sound_component.gd" id="7_wshji"]
-[ext_resource type="AudioStream" uid="uid://cp1fgyxpyekh2" path="res://audio/sfx/open_door.wav" id="8_5r0oo"]
-[ext_resource type="AudioStream" uid="uid://gnv3ae6nkegn" path="res://audio/sfx/close_door.wav" id="9_n47og"]
 [ext_resource type="Script" path="res://system/entity/entity.gd" id="10_fb6is"]
 [ext_resource type="PackedScene" uid="uid://c0olf3y7whfjq" path="res://system/entity/seat/seat.tscn" id="13_05dsv"]
 [ext_resource type="PackedScene" uid="uid://ca2he5ebqos37" path="res://system/entity/vehicle/car.tscn" id="14_3hgvy"]
@@ -166,7 +164,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad"]
 script = ExtResource("10_fb6is")
@@ -220,7 +217,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad8"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad8"]
 script = ExtResource("10_fb6is")
@@ -274,7 +270,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad2"]
 script = ExtResource("10_fb6is")
@@ -329,7 +324,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad3"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad3"]
 script = ExtResource("10_fb6is")
@@ -383,7 +377,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad4"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad4"]
 script = ExtResource("10_fb6is")
@@ -437,7 +430,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad5"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad5"]
 script = ExtResource("10_fb6is")
@@ -491,7 +483,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/jump_pads/JumpPad6"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/jump_pads/JumpPad6"]
 script = ExtResource("10_fb6is")
@@ -586,7 +577,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -616,7 +606,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -675,7 +664,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building/exterior/doorway2/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building/exterior/doorway2/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -705,7 +693,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building/exterior/doorway2/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building/exterior/doorway2/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -778,7 +765,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building2/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building2/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -808,7 +794,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building2/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building2/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -881,7 +866,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building6/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building6/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -911,7 +895,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building6/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building6/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -970,7 +953,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building6/exterior/doorway2/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building6/exterior/doorway2/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1000,7 +982,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building6/exterior/doorway2/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building6/exterior/doorway2/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1073,7 +1054,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building7/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building7/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1103,7 +1083,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building7/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building7/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1176,7 +1155,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building3/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building3/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1206,7 +1184,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building3/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building3/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1279,7 +1256,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building4/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building4/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1309,7 +1285,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building4/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building4/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1382,7 +1357,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building5/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building5/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1412,7 +1386,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building5/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building5/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1519,7 +1492,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building8/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building8/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1549,7 +1521,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building8/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building8/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1622,7 +1593,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building9/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building9/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1652,7 +1622,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building9/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building9/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1725,7 +1694,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building10/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building10/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1755,7 +1723,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/building10/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/building10/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1834,7 +1801,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1864,7 +1830,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1923,7 +1888,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower/exterior/doorway2/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower/exterior/doorway2/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -1953,7 +1917,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower/exterior/doorway2/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower/exterior/doorway2/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -1984,7 +1947,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower/JumpPad7"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower/JumpPad7"]
 script = ExtResource("10_fb6is")
@@ -2086,7 +2048,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower2/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower2/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -2116,7 +2077,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower2/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower2/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -2175,7 +2135,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower2/exterior/doorway2/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower2/exterior/doorway2/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -2205,7 +2164,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower2/exterior/doorway2/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower2/exterior/doorway2/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -2236,7 +2194,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower2/JumpPad7"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower2/JumpPad7"]
 script = ExtResource("10_fb6is")
@@ -2344,7 +2301,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower3/exterior/doorway/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower3/exterior/doorway/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -2374,7 +2330,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower3/exterior/doorway/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower3/exterior/doorway/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -2433,7 +2388,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower3/exterior/doorway2/DoubleDoors/Door"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower3/exterior/doorway2/DoubleDoors/Door"]
 script = ExtResource("10_fb6is")
@@ -2463,7 +2417,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower3/exterior/doorway2/DoubleDoors/Door2"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower3/exterior/doorway2/DoubleDoors/Door2"]
 script = ExtResource("10_fb6is")
@@ -2494,7 +2447,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/tower3/JumpPad7"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/tower3/JumpPad7"]
 script = ExtResource("10_fb6is")
@@ -2548,7 +2500,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/JumpPad8"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/JumpPad8"]
 script = ExtResource("10_fb6is")
@@ -2602,7 +2553,6 @@ shape = SubResource("BoxShape3D_hgaax")
 [node name="ActivateSound" type="AudioStreamPlayer3D" parent="Geometry/JumpPad9"]
 volume_db = -16.0
 script = ExtResource("7_wshji")
-streams = Array[AudioStream]([ExtResource("8_5r0oo"), ExtResource("9_n47og")])
 
 [node name="StateComponent" type="Node" parent="Geometry/JumpPad9"]
 script = ExtResource("10_fb6is")
@@ -2643,3 +2593,4 @@ transform = Transform3D(0.998408, 0, 0.0563965, 0, 1, 0, -0.0563965, 0, 0.998408
 
 [node name="vehicle" parent="." instance=ExtResource("14_3hgvy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.70753, 1.94147, -2.52475)
+script = null

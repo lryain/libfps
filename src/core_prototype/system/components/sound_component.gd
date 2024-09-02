@@ -11,8 +11,10 @@ func _ready():
 	if target is Mover:
 		target.connect("start_reached", start)
 		target.connect("target_reached", finished)
-	
+
 func start():
+	if streams.is_empty():
+		return
 	stream = streams[0]
 	play()
 
