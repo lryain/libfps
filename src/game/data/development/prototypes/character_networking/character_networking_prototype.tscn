@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" path="res://data/development/prototypes/character_networking/character_networking_prototype.gd" id="1_m16m3"]
 [ext_resource type="Script" path="res://data/development/prototypes/character_networking/player_character.gd" id="2_dthjf"]
-[ext_resource type="Material" uid="uid://w2aaskxbtt4l" path="res://data/development/materials/environment/material_dev_glass.tres" id="2_fs0jw"]
-[ext_resource type="Material" uid="uid://bb40u3ewa3v64" path="res://data/development/materials/environment/material_dev_blue.tres" id="2_pjqls"]
+[ext_resource type="Material" uid="uid://w2aaskxbtt4l" path="res://data/game/materials/prototyping/material_dev_glass.tres" id="2_fs0jw"]
+[ext_resource type="Material" uid="uid://bb40u3ewa3v64" path="res://data/game/materials/prototyping/material_dev_blue.tres" id="2_pjqls"]
 [ext_resource type="Script" path="res://data/development/prototypes/character_networking/ServerCharacter.gd" id="3_odw8d"]
-[ext_resource type="Material" uid="uid://2uodigvvter" path="res://data/development/materials/environment/material_dev_orange.tres" id="4_6abbk"]
+[ext_resource type="Material" uid="uid://2uodigvvter" path="res://data/game/materials/prototyping/material_dev_orange.tres" id="4_6abbk"]
 [ext_resource type="Script" path="res://data/development/prototypes/character_networking/PeerCharacter.gd" id="4_t6eir"]
-[ext_resource type="Material" uid="uid://g5pdptgsxd2i" path="res://data/development/materials/environment/material_dev_green.tres" id="6_6lwns"]
+[ext_resource type="Material" uid="uid://g5pdptgsxd2i" path="res://data/game/materials/prototyping/material_dev_green.tres" id="6_6lwns"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qlkvd"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -250,10 +250,12 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1000, 150)
 layout_mode = 2
+current_tab = 0
 tab_focus_mode = 1
 
 [node name="Passive" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
 layout_mode = 2
+metadata/_tab_index = 0
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Passive"]
 layout_mode = 2
@@ -270,6 +272,7 @@ text = "ordered - SERVER tracks packet timing and skips packets arriving out of 
 [node name="Active" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
 visible = false
 layout_mode = 2
+metadata/_tab_index = 1
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode/Active"]
 layout_mode = 2
@@ -288,6 +291,7 @@ text = "snap position"
 [node name="Authoritative" type="VBoxContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel/ServerMode"]
 visible = false
 layout_mode = 2
+metadata/_tab_index = 2
 
 [node name="Latency" type="PanelContainer" parent="Panel/VBoxContainer/ServerSide/ControlPanel"]
 visible = false
