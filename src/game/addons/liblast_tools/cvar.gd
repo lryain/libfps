@@ -1,4 +1,4 @@
-class_name Cvar extends Resource
+class_name _Cvar extends Resource
 
 enum CvarType {BOOL, INT, FLOAT, STRING, MAX}
 
