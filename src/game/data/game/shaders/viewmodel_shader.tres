@@ -7,7 +7,7 @@ uniform vec4 base_color: source_color = vec4(1.0);
 uniform float metallic: hint_range(0,1) = 0;
 uniform float roughness: hint_range(0,1) = 0.5;
 
-const float z_multiplier = 1.0 / pow(10.0, 5);
+const float z_multiplier = 1.0 / 3.0;
 
 instance uniform bool viewmodel = true;
 
@@ -32,7 +32,7 @@ void fragment() {
 
 	// forces the model to be rendered last
 	if (viewmodel == true) {
-		DEPTH = FRAGCOORD.z * z_multiplier;
+		DEPTH = FRAGCOORD.z / z_multiplier;
 	}
 }
 

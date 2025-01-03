@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://32w5f4nk1a3o"]
+[gd_scene load_steps=22 format=4 uid="uid://32w5f4nk1a3o"]
 
 [ext_resource type="PackedScene" uid="uid://balchsbp88occ" path="res://system/map/map.tscn" id="1_jkea4"]
 [ext_resource type="LightmapGIData" uid="uid://bwi16wp62uav2" path="res://data/game/maps/city.lmbake" id="2_b0272"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c3neqnlj6ig6y" path="res://data/game/maps/city.glb" id="3_wniyd"]
 [ext_resource type="Script" path="res://data/game/maps/rotator.gd" id="4_64f1b"]
 [ext_resource type="Material" uid="uid://n3x055x24qll" path="res://data/game/materials/prototyping/material_dev_dark.tres" id="5_4m6gn"]
-[ext_resource type="Material" path="res://data/game/materials/wall_steel_panels_01.tres" id="7_wrr8h"]
+[ext_resource type="Material" uid="uid://n2ywaw34vl3s" path="res://data/game/materials/wall_steel_panels_01.tres" id="7_wrr8h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d8n8d"]
 sky_top_color = Color(0.301961, 0.368627, 0.509804, 1)
@@ -113,12 +113,12 @@ _surfaces = [{
 "aabb": AABB(-8, 0, -8, 16, 1e-05, 16),
 "format": 34359742465,
 "index_count": 24,
-"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 4, 0, 3, 0, 0, 0, 4, 0, 5, 0, 3, 0, 6, 0, 5, 0, 4, 0, 6, 0, 7, 0, 5, 0, 2, 0, 7, 0, 6, 0, 2, 0, 1, 0, 7, 0),
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAFAAQABgAHAAUAAgAHAAYAAgABAAcA"),
 "name": "material_dev_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 8,
-"vertex_data": PackedByteArray(106, 22, 147, 191, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 193, 106, 22, 147, 191, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 193)
+"vertex_data": PackedByteArray("ahaTvwAAAAAZRZE/AAAAwQAAAAAAAADBahaTvwAAAAD5W5a/AAAAwQAAAAAAAABBqIqUPwAAAAAZRZE/AAAAQQAAAAAAAABBqIqUPwAAAAD5W5a/AAAAQQAAAAAAAADB")
 }]
 blend_shape_mode = 0
 
@@ -127,16 +127,16 @@ resource_name = "city_Plane"
 lightmap_size_hint = Vector2i(3278, 3278)
 _surfaces = [{
 "aabb": AABB(-8, 0, -8, 16, 1e-05, 16),
-"attribute_data": PackedByteArray(12, 25, 89, 62, 104, 69, 73, 63, 68, 61, 219, 62, 56, 39, 18, 63, 68, 23, 192, 191, 146, 174, 191, 191, 1, 241, 31, 57, 1, 241, 31, 57, 12, 25, 89, 62, 128, 211, 85, 62, 68, 61, 219, 62, 243, 107, 218, 62, 68, 23, 192, 191, 183, 40, 32, 64, 1, 241, 31, 57, 1, 246, 127, 63, 204, 22, 74, 63, 104, 69, 73, 63, 227, 143, 18, 63, 56, 39, 18, 63, 94, 244, 31, 64, 183, 40, 32, 64, 1, 246, 127, 63, 1, 246, 127, 63, 204, 22, 74, 63, 128, 211, 85, 62, 227, 143, 18, 63, 243, 107, 218, 62, 94, 244, 31, 64, 146, 174, 191, 191, 1, 246, 127, 63, 1, 241, 31, 57),
+"attribute_data": PackedByteArray("DBlZPmhFST9EPds+OCcSP0QXwL+Srr+/AfEfOQHxHzkMGVk+gNNVPkQ92z7za9o+RBfAv7coIEAB8R85AfZ/P8wWSj9oRUk/448SPzgnEj9e9B9AtyggQAH2fz8B9n8/zBZKP4DTVT7jjxI/82vaPl70H0CSrr+/AfZ/PwHxHzk="),
 "format": 34359742519,
 "index_count": 24,
-"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 4, 0, 3, 0, 0, 0, 4, 0, 5, 0, 3, 0, 6, 0, 5, 0, 4, 0, 6, 0, 7, 0, 5, 0, 2, 0, 7, 0, 6, 0, 2, 0, 1, 0, 7, 0),
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAFAAQABgAHAAUAAgAHAAYAAgABAAcA"),
 "material": ExtResource("5_4m6gn"),
 "name": "material_dev_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 8,
-"vertex_data": PackedByteArray(106, 22, 147, 191, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 193, 106, 22, 147, 191, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 25, 69, 145, 63, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 65, 168, 138, 148, 63, 0, 0, 0, 0, 249, 91, 150, 191, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 193, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191, 255, 127, 255, 255, 255, 255, 255, 191)
+"vertex_data": PackedByteArray("ahaTvwAAAAAZRZE/AAAAwQAAAAAAAADBahaTvwAAAAD5W5a/AAAAwQAAAAAAAABBqIqUPwAAAAAZRZE/AAAAQQAAAAAAAABBqIqUPwAAAAD5W5a/AAAAQQAAAAAAAADB/3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////vw==")
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8186c")
