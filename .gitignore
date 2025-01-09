@@ -1,2 +1,4 @@
 
-/src/core_prototype/addons
+/src/game/addons
+/src/game/demo/addons
+.plugged
