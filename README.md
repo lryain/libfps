@@ -56,6 +56,17 @@ You do need to have `git`, `git-lfs`, `unzip` and `wget` available on your syste
 
 ```bash
 #!/bin/bash
+required_commands=("git" "git-lfs" "unzip" "wget")
+missing_commands=()
+for cmd in "${required_commands[@]}"; do
+    if ! command -v "$cmd" &> /dev/null; then
+        echo "Command '$cmd' is missing."
+        missing_commands+=("$cmd")
+    fi
+done
+if [ ${#missing_commands[@]} -gt 0 ]; then
+    exit 1
+fi
 # get game code
 git clone https://codeberg.org/Liblast/Liblast.git
 cd Liblast
