@@ -86,10 +86,9 @@ cd addons
 wget "https://github.com/godot-jolt/godot-jolt/releases/download/v0.12.0-stable/godot-jolt_v0.12.0-stable.zip"
 unzip "godot-jolt_v0.12.0-stable.zip"
 rm "godot-jolt_v0.12.0-stable.zip"
-git clone "https://github.com/Ark2000/PankuConsole.git"
-mv -v PankuConsole/addons/panku_console/ .
-rm -rf PankuConsole/
 cd ..
+# install addons
+./godot --headless -s plug.gd install
 # import assets
 ./godot --headless --import
 # run game
