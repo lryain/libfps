@@ -3,7 +3,7 @@ extends "res://addons/gd-plug/plug.gd"
 func _plugging():
 	plug("https://codeberg.org/Liblast/liblast-framework.git", {"include": ["addons/liblast_framework/"]})
 	plug("https://github.com/gd-3d/gltf-extension-library.git", {"install_root": "addons/gltf_extension_library", "include": ["."]})
-	plug("https://github.com/gd-3d/bless-godot.git", {"install_root": "addons/bless_godot", "include": ["."], "dev": true})
+	plug("https://github.com/gd-3d/bless-godot.git", {"install_root": "addons/bless_godot", "include": ["."]})
 	plug("https://github.com/Ark2000/PankuConsole.git", {"dev": true})
 	plug("https://github.com/EinRainerZufall/godot_tree_table.git", {"dev": true})
 	plug("https://github.com/anthonyec/godot_little_camera_preview.git", {"dev": true})
