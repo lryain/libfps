@@ -34,13 +34,11 @@ Import and open it.
 #### 4. Install required Add-ons
 After the project imports and opens in the editor, head over to Godot's Asset Library and install the following add-ons:
 - Godot Jolt by mihe
-- Panku Console by k2kra
+- gd-plug by imjp94
+- gd-plug-ui by imjp94
 
-#### 5. Install recommended Add-ons
-The following add-ons aren't necessary, but might make your life easier:
-- Little Camera Preview by anthonyec - helps a lot with adjusting camera positions
-- TODO Manager (Godot 4) by OrigamiPete - helps keeping track of actionable comments in the source code
-- Project Time Tracker by victormajida - helps track how much time are you spending on the project
+#### 5. Install the rest of the Add-ons
+There should be A new gd-plug tab next to the plugins tab in the project settings. Use it to install the rest of the dependent addons.
 
 #### 6. Reload the project
 Godot will ask you to restart the editor after you install each add-on, but you can safely do that once after all add-ons are set up.
