@@ -75,7 +75,6 @@ unzip "godot-jolt_v0.12.0-stable.zip"
 rm "godot-jolt_v0.12.0-stable.zip"
 git clone "https://github.com/imjp94/gd-plug.git"
 mv -v gd-plug/addons/gd-plug/ .
-rm -rf gd-plug
 cd ..
 # install addons
 ./godot --headless -s plug.gd install
