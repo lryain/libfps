@@ -10,4 +10,3 @@ func _plugging():
 	plug("https://github.com/OrigamiDev-Pete/TODO_Manager.git", {"dev": true})
 	plug("https://github.com/victormajida/project-time-tracker", {"dev": true})
 	plug("https://github.com/imjp94/gd-plug-ui.git", {"dev": true})
-	pass

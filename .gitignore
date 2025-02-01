@@ -1,4 +1,5 @@
 
-/src/game/addons
-/src/game/demo/addons
+src/game/addons/*
+!src/game/addons/gd-plug/
+/src/game/demo/addons/
 .plugged
